@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brown Butter Sage Gnocchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and calm
+   IDEA a trattoria recipe card propped beside the stove, the skillet seen from above
+   PICTURE an animated top-down skillet that changes with every step: oven first, plate last
+   COLOUR sage-green ground, cast-iron black, brown-butter amber, tomato-red accent
+   TYPE Young Serif display + Figtree text
+   LAYOUT laptop: title across, skillet left, step card right, step strip under; phone: title, skillet, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+#scene .bob{transform-box:fill-box;transform-origin:center;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(6deg)}}
+.cl{fill:#e9c27a}
+#scene[data-s="2"] .cl{animation:cl 8s ease-in forwards}
+@keyframes cl{from{fill:#f7f0dc}to{fill:#e9c27a}}
+#scene .toss,#scene .bub,#scene .melt,#scene .fall,#scene .blis,#scene .swirl,#scene .steam,#scene .wave{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+#pool{fill:#a5672a;opacity:.8}
+#scene[data-s="3"] #pool,#scene[data-s="5"] #pool{fill:#e8c67a;opacity:.5}
+#scene[data-s="6"] #pool{animation:brown 7s ease-in forwards}
+@keyframes brown{from{fill:#f4dc7c}to{fill:#a5672a}}
+.pc{fill:#b4553b}
+#scene[data-s="3"] .pc{animation:crisp 7s ease-in forwards}
+@keyframes crisp{from{fill:#eda59b}to{fill:#b4553b}}
+.leaf{fill:#4f6e3f}
+#scene[data-s="6"] .leaf{animation:leaf 6s 2.5s ease-in both}
+@keyframes leaf{from{fill:#8ab274}to{fill:#4f6e3f}}
+.mu{fill:#c79563}
+#scene[data-s="4"] .mu{animation:mu 6s ease-in both}
+@keyframes mu{from{fill:#f0e3c9}to{fill:#c79563}}
+.gn{fill:#f1dcaa;stroke:#cf8f3a}
+#scene[data-s="5"] .gn{animation:gn 6s ease-in both}
+@keyframes gn{from{stroke:#efe0b8}to{stroke:#cf8f3a}}
+#scene[data-s="5"] .toss,#scene[data-s="7"] .toss{animation:toss 1.8s ease-in-out infinite}
+@keyframes toss{0%,60%,100%{transform:none}30%{transform:translateY(-9px) rotate(10deg)}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+#scene[data-s="6"] .melt{animation:melt 5s ease-in forwards}
+@keyframes melt{to{transform:scale(.1);opacity:0}}
+.steam,.wave{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.pour{stroke-dasharray:240;stroke-dashoffset:240}
+#scene[data-s="4"] .pour{animation:pour 3s ease-in-out forwards}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.swirl{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coil{animation:coil 1.4s ease-in-out infinite alternate}
+@keyframes coil{from{opacity:.5}to{opacity:1}}
+.blis{animation:blis 2.6s ease-in-out infinite}
+@keyframes blis{50%{transform:scale(.92,.8)}}
+#scene[data-s="8"] .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Brown butter sage gnocchi with pancetta, mushrooms and roasted tomatoes</h1>
+      <p>Serves 2 to 3. About 45 minutes. The tomatoes roast and the garlic confit bubbles while you get the skillet going.</p>
+    </div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 8</div>
+        <h2 id="ct">Roast the tomatoes</h2>
+        <p id="cd">Preheat oven to 400°F (200°C). Toss the halved cherry tomatoes with a drizzle of olive oil, salt, and pepper. Spread on a baking sheet and roast 15–20 minutes until blistered and slightly collapsed. Set aside.</p>
+        <p class="cue"><b>Look for:</b> <span id="cc">blistered skins, slightly collapsed</span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr"><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Tomatoes</button>
+      <button type="button" data-i="1"><b>2</b>Garlic confit</button>
+      <button type="button" data-i="2"><b>3</b>Pancetta</button>
+      <button type="button" data-i="3"><b>4</b>Mushrooms</button>
+      <button type="button" data-i="4"><b>5</b>Gnocchi</button>
+      <button type="button" data-i="5"><b>6</b>Butter, garlic and sage</button>
+      <button type="button" data-i="6"><b>7</b>Finish</button>
+      <button type="button" data-i="7"><b>8</b>Serve</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.notes{display:grid;gap:14px}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li><label><input type="checkbox" id="i0"><span><b>1 lb (about 450–500 g)</b>frozen gnocchi from a good Italian shop. Do not thaw.</span></label></li>
+        <li><label><input type="checkbox" id="i1"><span><b>3–4 oz</b>pancetta, diced</span></label></li>
+        <li><label><input type="checkbox" id="i2"><span><b>8 oz</b>mushrooms (cremini, mixed wild or button), sliced</span></label></li>
+        <li><label><input type="checkbox" id="i3"><span><b>1 pint</b>cherry tomatoes, halved</span></label></li>
+        <li><label><input type="checkbox" id="i4"><span><b>6 tbsp</b>unsalted butter</span></label></li>
+        <li><label><input type="checkbox" id="i5"><span><b>8–10</b>fresh sage leaves</span></label></li>
+        <li><label><input type="checkbox" id="i6"><span><b>1 head</b>garlic, cloves peeled, for the confit (you'll mash about 7)</span></label></li>
+        <li><label><input type="checkbox" id="i7"><span><b>2–3 tbsp</b>dry Marsala, secco style, not sweet</span></label></li>
+        <li><label><input type="checkbox" id="i8"><span><b>2–3 tbsp</b>chicken stock</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>To finish</b>freshly grated Parmesan or Pecorino Romano</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>To finish</b>lemon zest and black pepper</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>About ½ cup</b>olive oil, to cover the garlic, plus a drizzle for the tomatoes</span></label></li>
+        <li><label><input type="checkbox" id="i12"><span><b>To taste</b>salt, pepper and flaky salt</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Why the tomatoes</h3><p>The roasted tomatoes bring the acidity that cuts the richness, so no peas or fennel needed.</p></div>
+      <div class="note"><h3>The garlic confit method</h3><p>Adapted from Melina Hammer's crispy gnocchi reel: crisp the mushrooms and gnocchi first, then brown the butter and stir in mashed garlic confit before the sage.</p></div>
+      <div class="note"><h3>Using enamelled cast iron</h3><p>Warm the pan gently, cook at medium to medium-high at most and use a wooden or silicone spoon to protect the enamel. A 26–30 cm skillet gives the gnocchi room to crisp.</p></div>
+      <div class="note"><h3>Leftover confit</h3><p>Keep extra cloves covered in their oil in the fridge and use them within 4 days. Never leave garlic in oil at room temperature, because it can grow botulism.</p></div>
+      <div class="note"><h3>Sides that work</h3><p>Lemony arugula salad, roasted asparagus with lemon zest, or crusty garlic bread.</p></div>
+      <div class="note"><h3>To drink</h3><p>A light Pinot Noir.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Roast the tomatoes",d:"Preheat oven to 400°F (200°C). Toss the halved cherry tomatoes with a drizzle of olive oil, salt, and pepper. Spread on a baking sheet and roast 15–20 minutes until blistered and slightly collapsed. Set aside.",c:"blistered skins, slightly collapsed",n:["Cherry tomatoes, halved","Olive oil","Salt and pepper"],tm:{l:"Tomatoes roasting",m:15,note:"Check at 15 min, up to 20. Start the garlic confit meanwhile."}},
+{t:"Make the garlic confit",d:"Put the peeled garlic cloves in a small saucepan with a pinch of salt and pour in enough olive oil to cover them (about ½ cup). Bring to a bare simmer over low heat and let it bubble gently for 15 minutes, until the cloves are soft and pale gold. Take it off the heat and let the garlic cool in the oil.",c:"tiny bubbles only; cloves soft enough to crush, pale gold, not browned",n:["1 head garlic, peeled","About ½ cup olive oil","Pinch of salt","Small saucepan"],tm:{l:"Garlic confit",m:15,note:"Keep the heat low. Start the pancetta while it cools."}},
+{t:"Start the pancetta",d:"Let your enamelled skillet warm over medium heat for 2–3 minutes (enamel doesn't like a blast of heat when it's empty), then cook the pancetta until the fat renders and the pieces are crispy. Remove with a slotted spoon and set aside, leaving the fat in the pan.",c:"fat rendered, pieces crisp",n:["3–4 oz pancetta, diced","Slotted spoon"]},
+{t:"Brown the mushrooms",d:"Keep the heat at medium to medium-high and add the mushrooms to the pancetta fat, with a little confit oil if the pan looks dry. Cook until browned on all sides, about 5–6 minutes. Add the dry Marsala, scrape up the browned bits and let it reduce for a minute. Tip the mushrooms into a large bowl.",c:"mushrooms browned all over, Marsala reduced",n:["8 oz mushrooms, sliced","2–3 tbsp dry Marsala","Large bowl"],tm:{l:"Marsala reducing",m:1,note:"After the Marsala goes in."}},
+{t:"Crisp the gnocchi",d:"Drop the heat to medium. Add a tablespoon of the garlic confit oil, then the gnocchi straight from the freezer. Leave them for a minute so they release from the enamel, then cook, stirring often with a wooden or silicone spoon, until hot through and golden and crisp in spots, 4–6 minutes. Add more oil if the pan feels dry. Move the gnocchi to the bowl with the mushrooms.",c:"hot through, golden and crisp in spots",n:["1 lb frozen gnocchi, not thawed","1 tbsp garlic confit oil"],tm:{l:"Gnocchi",m:5,note:"4–6 min."}},
+{t:"Brown the butter, garlic and sage",d:"Give the skillet a quick wipe with a paper towel so the browned bits don't scorch. Melt the butter over medium heat. Once the foaming dies down, keep swirling as tiny bubbles form and the butter turns nutty brown. Mash about 7 confit cloves and stir them in, then add the sage leaves and stir again.",c:"a nutty smell, hazelnut colour and brown specks. On dark enamel, spoon a drop onto a white plate to check.",n:["6 tbsp unsalted butter","About 7 confit cloves, mashed","8–10 sage leaves"]},
+{t:"Finish",d:"Tip the gnocchi, mushrooms and pancetta back into the pan and toss to coat. Add 2–3 tbsp chicken stock and toss so the butter and stock come together into a glossy sauce. Gently fold in the roasted cherry tomatoes. Season with black pepper.",c:"a glossy sauce clinging to the gnocchi",n:["Gnocchi and mushrooms","Crispy pancetta","2–3 tbsp chicken stock","Roasted tomatoes","Black pepper"]},
+{t:"Serve",d:"Plate immediately. Finish with shaved or grated cheese, lemon zest, extra black pepper and a pinch of flaky salt.",c:"plated while it is still hot",n:["Parmesan or Pecorino","Lemon zest","Black pepper","Flaky salt"]}
+];
+const V={oven:[1],conf:[2],pan:[3,4,5,6,7],pool:[3,4,5,6,7],sage:[6,7],gar:[6,7],mush:[4,7],pce:[3,7],gno:[5,7],tomp:[7],butter:[6],bub:[3,4,5,6],mars:[4],steam:[4,5,7],side:[4,5,6],bowl:[5,6],bowlm:[5,6],bowlg:[6],plate:[8]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=11;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<5000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const gno=(p,t)=>`<g ${at(p[0],p[1],p[2])}><g class="${t?"toss":""}" style="animation-delay:${f(rnd()*1.5)}s"><rect class="gn" x="-17" y="-11" width="34" height="22" rx="10" stroke-width="2.5"/><path d="M-9 -8v16M-3 -9v18M3 -9v18M9 -8v16" stroke="#c49a57" stroke-width="1.4" opacity=".55"/></g></g>`;
+const tom=(p,s)=>`<g ${at(p[0],p[1],p[2],s)}><circle r="15" fill="#c92e1a"/><circle r="11" fill="#ef6446"/><path d="M-6 -3q3 -4 6 0M1 4q3 -4 6 0" stroke="#f6c86a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="10" cy="-6" r="2.6" fill="#5a1a10" opacity=".55"/><ellipse cx="-6" cy="-9" rx="4" ry="2" fill="#fff" opacity=".35"/></g>`;
+const mush=p=>`<g ${at(p[0],p[1],p[2])}><path class="mu" d="M-16 2C-16 -14 16 -14 16 2C10 4 6 4 5 4L4 14H-4L-5 4C-6 4 -10 4 -16 2Z" stroke="#7a4b2a" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+const pc=p=>`<g ${at(p[0],p[1],p[2])}><rect class="pc" x="-7" y="-6" width="14" height="12" rx="3"/><rect x="-7" y="1" width="14" height="3" fill="#f6e3d3" opacity=".7"/></g>`;
+const leaf=(p,s)=>`<g ${at(p[0],p[1],p[2],s)}><path class="leaf" d="M-26 0Q-4 -14 26 0Q-4 14 -26 0Z"/><path d="M-24 0H24" stroke="#d3e0c3" stroke-width="1.2" opacity=".6"/></g>`;
+const fall=(p,shape)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" style="animation-delay:${f(.2+rnd()*1.4)}s">${shape}</g></g>`;
+const CX=250,CY=225;
+let h=`<defs><radialGradient id="iron" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3c3c3e"/><stop offset="1" stop-color="#141415"/></radialGradient><radialGradient id="glow" cx=".5" cy=".25" r=".95"><stop offset="0" stop-color="#ffb24d"/><stop offset=".6" stop-color="#e0601f"/><stop offset="1" stop-color="#77290d"/></radialGradient><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient></defs>`;
+let coil="M130 162";for(let i=0;i<12;i++)coil+=" q14 -10 28 0";
+let ov=`<g id="g-oven" class="L"><rect x="70" y="24" width="460" height="416" rx="28" fill="#2a2a2d"/><rect x="70" y="24" width="460" height="70" rx="28" fill="#3a3a3e"/><rect x="70" y="70" width="460" height="24" fill="#3a3a3e"/>`;
+for(const x of [130,180,420,470])ov+=`<circle cx="${x}" cy="59" r="14" fill="#cfcfd2"/><rect x="${x-2}" y="46" width="4" height="11" rx="2" fill="#56565a"/>`;
+ov+=`<rect x="250" y="44" width="100" height="30" rx="6" fill="#111"/><text x="300" y="65" text-anchor="middle" fill="#ff8b3d" font-size="17" font-weight="700" font-family="Figtree,sans-serif">400°F</text><rect x="140" y="106" width="320" height="12" rx="6" fill="#c9c9cc"/><rect x="110" y="132" width="380" height="272" rx="20" fill="url(#glow)"/><path class="coil" d="${coil}" stroke="#ffe08a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 336H482" stroke="#3a1a0c" stroke-width="3" opacity=".6"/><rect x="140" y="318" width="320" height="12" rx="3" fill="#47474c"/>`;
+for(let r=0;r<2;r++)for(let i=0;i<8;i++){const x=166+i*38+(r?19:0)-(r?10:0),y=r?316:306;ov+=`<g class="blis" style="animation-delay:${f(rnd()*2)}s"><ellipse cx="${x}" cy="${y}" rx="16" ry="9" fill="#c92e1a"/><ellipse cx="${x}" cy="${y-2}" rx="11" ry="5" fill="#ef6446"/><circle cx="${x+8}" cy="${y-3}" r="2" fill="#5a1a10" opacity=".6"/></g>`}
+for(const x of [190,260,330,400])ov+=`<path class="wave" style="animation-delay:${f(rnd()*3)}s" d="M${x} 290q7 -10 0 -20t0 -20" stroke="#ffe7b0" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
+ov+=`</g>`;
+h+=`<g id="g-pan" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="182" ry="180" fill="#000" opacity=".18"/><path d="M405 210L582 198Q596 222 582 246L405 240Z" fill="#cf4a17"/><path d="M420 214L575 205" stroke="#f39a6c" stroke-width="2"/><circle cx="582" cy="222" r="6" fill="${"#5c7952"}" opacity=".6"/><circle cx="${CX}" cy="${CY}" r="178" fill="#e0561f"/><circle cx="${CX}" cy="${CY}" r="162" fill="url(#iron)"/><path d="M${CX-150} ${CY-70}A166 166 0 0 1 ${CX+40} ${CY-162}" stroke="#f8b08a" stroke-width="3" fill="none" opacity=".8"/></g>`;
+h+=`<g id="g-pool" class="L"><circle id="pool" cx="${CX}" cy="${CY}" r="150"/></g>`;
+h+=`<g id="g-sage" class="L">${disc(8,105,CX,CY,50).map(p=>leaf(p)).join("")}</g>`;
+h+=`<g id="g-gar" class="L">${disc(9,110,CX,CY,30).map(p=>`<g ${at(p[0],p[1],p[2])}><path d="M-10 -3Q-4 -11 5 -7Q12 -2 8 6Q2 11 -6 7Q-12 3 -10 -3Z" fill="#e7bd6a" stroke="#b98a3c" stroke-width="1.5"/></g>`).join("")}</g>`;
+h+=`<g id="g-mush" class="L">${disc(16,130,CX,CY,34).map(mush).join("")}</g>`;
+h+=`<g id="g-pce" class="L">${disc(26,130,CX,CY,20).map(pc).join("")}</g>`;
+h+=`<g id="g-gno" class="L">${disc(18,122,CX,CY,38).map(p=>gno(p,1)).join("")}</g>`;
+h+=`<g id="g-tomp" class="L">${disc(11,128,CX,CY,34).map(p=>tom(p,.85)).join("")}</g>`;
+h+=`<g id="g-butter" class="L"><g transform="translate(${CX} ${CY})"><g class="melt"><rect x="-38" y="-24" width="76" height="48" rx="6" fill="#f2d36a"/><rect x="-38" y="-24" width="76" height="14" rx="6" fill="#f9e7a3"/></g></g></g>`;
+h+=`<g id="g-bub" class="L">${disc(26,140,CX,CY,14).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff3d6" stroke-width="1.5" style="animation-delay:${f(rnd()*1.3)}s"/>`).join("")}</g>`;
+h+=`<g id="g-mars" class="L"><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a20 20 0 1 1 30 10a42 42 0 1 1 -62 -22a64 64 0 1 1 92 24" fill="none" stroke="#6e2a16" stroke-width="9" opacity=".4" stroke-linecap="round"/></g></g><path class="pour" d="M${CX} -10C${CX} 60 ${CX+6} 130 ${CX} 210" stroke="#7b2f1a" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-steam" class="L">${[170,215,260,305,345].map(x=>`<path class="steam" style="animation-delay:${f(rnd()*3)}s" d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+h+=`<g id="g-side" class="L"><circle cx="528" cy="382" r="56" fill="url(#dish)"/><circle cx="528" cy="382" r="40" fill="#fbfaf7" stroke="#e2ddd3"/>${disc(12,28,528,382,11).map(pc).join("")}</g>`;
+const BX=520,BY=92;
+h+=`<g id="g-bowl" class="L"><circle cx="${BX+4}" cy="${BY+6}" r="62" fill="#000" opacity=".15"/><circle cx="${BX}" cy="${BY}" r="62" fill="url(#dish)"/><circle cx="${BX}" cy="${BY}" r="46" fill="#fbfaf7" stroke="#e2ddd3"/></g>`;
+h+=`<g id="g-bowlm" class="L"><g transform="translate(${BX} ${BY}) scale(.55)">${disc(9,60,0,0,30).map(mush).join("")}</g></g>`;
+h+=`<g id="g-bowlg" class="L"><g transform="translate(${BX} ${BY}) scale(.55)">${disc(8,58,0,0,34).map(p=>gno(p,0)).join("")}</g></g>`;
+const PX=290,PY=230;
+let pl=`<g id="g-plate" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="198" ry="194" fill="#000" opacity=".18"/><circle cx="${PX}" cy="${PY}" r="196" fill="url(#dish)"/><circle cx="${PX}" cy="${PY}" r="150" fill="#fbfaf7" stroke="#e2ddd3" stroke-width="2"/><circle cx="${PX}" cy="${PY}" r="112" fill="#a5672a" opacity=".3"/>`;
+pl+=disc(14,92,PX,PY,36).map(p=>gno(p,0)).join("")+disc(7,95,PX,PY,30).map(mush).join("")+disc(9,100,PX,PY,30).map(p=>tom(p,.85)).join("")+disc(12,96,PX,PY,16).map(pc).join("")+disc(5,80,PX,PY,40).map(p=>leaf(p,.8)).join("");
+pl+=disc(46,104,PX,PY,6).map(p=>fall(p,`<rect x="-3.5" y="-1.6" width="7" height="3.2" rx="1" fill="#f6eed6" stroke="#d6c79c" stroke-width=".6"/>`)).join("");
+pl+=disc(14,96,PX,PY,12).map(p=>fall(p,`<path d="M-6 0q3 -4 6 0t6 0" stroke="#f2c230" stroke-width="2.6" fill="none" stroke-linecap="round"/>`)).join("");
+pl+=disc(50,112,PX,PY,5).map(p=>fall(p,`<circle r="1.7" fill="#2a2420"/>`)).join("");
+pl+=`</g>`;
+const KX=300,KY=232;
+let cf=`<g id="g-conf" class="L"><rect x="0" y="${KY-14}" width="170" height="28" rx="12" fill="#2b2b2e"/><ellipse cx="${KX+8}" cy="${KY+12}" rx="156" ry="154" fill="#000" opacity=".18"/><circle cx="${KX}" cy="${KY}" r="152" fill="#a3a7ad"/><circle cx="${KX}" cy="${KY}" r="140" fill="#6f7379"/><circle cx="${KX}" cy="${KY}" r="130" fill="#d6a43c" opacity=".92"/><path d="M${KX-110} ${KY-50}A120 120 0 0 1 ${KX+20} ${KY-118}" stroke="#ffe7a8" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+cf+=disc(18,100,KX,KY,34).map(p=>`<g ${at(p[0],p[1],p[2])}><g class="bob" style="animation-delay:${f(rnd()*2.4)}s"><path class="cl" d="M-15 5C-15 -8 3 -13 15 -2C9 7 -5 11 -15 5Z" stroke="#c49a52" stroke-width="1.5"/><path d="M-9 2Q0 -4 10 -1" stroke="#fff" stroke-width="1.2" fill="none" opacity=".5"/></g></g>`).join("");
+cf+=disc(24,118,KX,KY,14).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*2.5)}" fill="none" stroke="#fff3d6" stroke-width="1.5" style="animation-delay:${f(rnd()*1.3)}s"/>`).join("")+`</g>`;
+h+=pl+cf+ov;
+sv.innerHTML=h;
+
+let cur=0,play=null,ac=null;
+const T=[];
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${s.tm.m} min timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store("gnocchi-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load("gnocchi-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("gnocchi-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(+load("gnocchi-step")||0);
+}
+</script>
+</body>
+</html>

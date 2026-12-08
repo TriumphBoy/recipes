@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Recipes</title>
+<meta name="claude:search" content="A private family recipe website home page with a card for each recipe: brown butter sage gnocchi, Tuscan orzo with chicken and Instant Pot beef stroganoff. Sage-green cookbook style with illustrated plates and a recipe search. Each card opens an animated step-by-step cooking guide with timers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.hero{background:var(--sage);color:#f4f7f0}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p{margin:12px 0 0;max-width:44ch;color:#dbe6d3;font-size:18px}
+.how{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;max-width:440px}
+.how li{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.how b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#2a1a05;font-size:12px;margin-right:6px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:clamp(18px,3vw,28px)}
+.bar h2{font-size:clamp(26px,3vw,34px)}
+.search{min-height:44px;width:min(100%,320px);border:1px solid var(--line);border-radius:99px;padding:0 18px;font:inherit;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(16px,2.4vw,28px);list-style:none;margin:0;padding:0}
+.rc a{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.rc a:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.th{position:relative;aspect-ratio:600/460;background:var(--sage2)}
+.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.rc .body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}
+.rc h3{font-size:24px}
+.rc p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:6px 0 0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+.rc[hidden]{display:none}
+.none{color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Family Recipes</h1>
+      <p>Dishes we love, cooked step by step. Each recipe has an animated guide, built-in timers and a checklist for your ingredients.</p>
+    </div>
+    <ul class="how" aria-label="How to use">
+      <li><b>1</b>Pick a recipe</li>
+      <li><b>2</b>Tap Next step or Play all</li>
+      <li><b>3</b>Start a timer when it beeps, move on</li>
+    </ul>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Recipes</h2>
+      <input class="search" id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients">
+    </div>
+    <ul class="grid" id="grid">
+      <li class="rc" data-k="pasta gnocchi pancetta mushrooms tomatoes sage butter marsala skillet">
+        <a href="gnocchi/index.html">
+          <div class="th"><iframe src="gnocchi/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="body">
+            <h3>Brown butter sage gnocchi</h3>
+            <p>Crispy gnocchi with pancetta, mushrooms, roasted cherry tomatoes and garlic confit.</p>
+            <ul class="tags"><li>Serves 2–3</li><li>45 min</li><li>8 steps</li><li>Skillet</li></ul>
+          </div>
+        </a>
+      </li>
+      <li class="rc" data-k="chicken orzo pasta tuscan spinach mushrooms tomatoes parmesan cream one pan skillet">
+        <a href="tuscan-orzo/index.html">
+          <div class="th"><iframe src="tuscan-orzo/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="body">
+            <h3>One pan Tuscan orzo with chicken</h3>
+            <p>Seared chicken on creamy tomato, mushroom and spinach orzo, all in one skillet.</p>
+            <ul class="tags"><li>Serves 4</li><li>40 min</li><li>11 steps</li><li>One pan</li></ul>
+          </div>
+        </a>
+      </li>
+      <li class="rc" data-k="beef steak stroganoff flank hanger egg noodles mushrooms boursin red wine instant pot pressure cooker bbq grill">
+        <a href="beef-stroganoff/index.html">
+          <div class="th"><iframe src="beef-stroganoff/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="body">
+            <h3>Instant Pot beef stroganoff</h3>
+            <p>Grilled flank steak folded into a red wine, mushroom and Boursin sauce with egg noodles.</p>
+            <ul class="tags"><li>Serves 4</li><li>1 hour</li><li>9 steps</li><li>Instant Pot + BBQ</li></ul>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <p class="none" id="none" hidden>No recipes match that search.</p>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">A private family collection. Please don't share the link outside the family.</div></footer>
+
+<script>
+{
+const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none");
+q.addEventListener("input",()=>{
+  const t=q.value.trim().toLowerCase();let n=0;
+  cards.forEach(c=>{const hit=!t||(c.textContent+" "+c.dataset.k).toLowerCase().includes(t);c.hidden=!hit;if(hit)n++});
+  none.hidden=n>0;
+});
+}
+</script>
+</body>
+</html>

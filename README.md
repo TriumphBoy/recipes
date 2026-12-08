@@ -1,4 +1,4 @@
-# Family Recipes
+# Miv Recipes
 
 A private recipe site with animated step-by-step guides, hosted on Cloudflare Workers and protected by Cloudflare Access.
 

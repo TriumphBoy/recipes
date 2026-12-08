@@ -31,8 +31,11 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(16px,2.4vw,28px);list-style:none;margin:0;padding:0}
 .rc a{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .rc a:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
-.th{position:relative;aspect-ratio:600/460;background:var(--sage2)}
-.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.th{position:relative;aspect-ratio:4/3;background:var(--sage2);overflow:hidden}
+.th img,.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.th img{object-fit:cover;transition:transform .4s}
+.rc a:hover .th img{transform:scale(1.03)}
+.th iframe{pointer-events:none}
 .rc .body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}
 .rc h3{font-size:24px}
 .rc p{margin:0;color:var(--mut)}
@@ -68,7 +71,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
     <ul class="grid" id="grid">
       <li class="rc" data-k="pasta gnocchi pancetta mushrooms tomatoes sage butter marsala skillet">
         <a href="gnocchi/index.html">
-          <div class="th"><iframe src="gnocchi/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="th"><img src="gnocchi/gnocchi.jpg" alt="Brown butter sage gnocchi, plated" data-f="gnocchi/index.html#thumb" loading="lazy"></div>
           <div class="body">
             <h3>Brown butter sage gnocchi</h3>
             <p>Crispy gnocchi with pancetta, mushrooms, roasted cherry tomatoes and garlic confit.</p>
@@ -78,7 +81,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
       </li>
       <li class="rc" data-k="chicken orzo pasta tuscan spinach mushrooms tomatoes parmesan cream one pan skillet">
         <a href="tuscan-orzo/index.html">
-          <div class="th"><iframe src="tuscan-orzo/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="th"><img src="tuscan-orzo/tuscan-orzo.jpg" alt="Tuscan orzo with chicken, plated" data-f="tuscan-orzo/index.html#thumb" loading="lazy"></div>
           <div class="body">
             <h3>One pan Tuscan orzo with chicken</h3>
             <p>Seared chicken on creamy tomato, mushroom and spinach orzo, all in one skillet.</p>
@@ -88,7 +91,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
       </li>
       <li class="rc" data-k="beef steak stroganoff flank hanger egg noodles mushrooms boursin red wine instant pot pressure cooker bbq grill">
         <a href="beef-stroganoff/index.html">
-          <div class="th"><iframe src="beef-stroganoff/index.html#thumb" title="Picture of the finished dish" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div>
+          <div class="th"><img src="beef-stroganoff/beef-stroganoff.jpg" alt="Instant Pot beef stroganoff, plated" data-f="beef-stroganoff/index.html#thumb" loading="lazy"></div>
           <div class="body">
             <h3>Instant Pot beef stroganoff</h3>
             <p>Grilled flank steak folded into a red wine, mushroom and Boursin sauce with egg noodles.</p>
@@ -105,6 +108,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <script>
 {
+/* each card shows public/<recipe>/<recipe>.jpg; until that photo exists, it shows the recipe's animated final step */
+const art=i=>{const f=document.createElement("iframe");f.src=i.dataset.f;f.title="Picture of the finished dish";f.tabIndex=-1;f.setAttribute("aria-hidden","true");i.replaceWith(f)};
+document.querySelectorAll(".th img").forEach(i=>{if(i.complete&&!i.naturalWidth)art(i);else i.addEventListener("error",()=>art(i))});
 const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none");
 q.addEventListener("input",()=>{
   const t=q.value.trim().toLowerCase();let n=0;

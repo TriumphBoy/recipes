@@ -10,7 +10,7 @@ A recipe site with animated step-by-step guides, hosted on Cloudflare Workers.
 
 ## Adding a recipe
 
-1. Add a folder `public/<new-recipe>/` with its `index.html`.
+1. Add a folder `public/<new-recipe>/` with its `index.html` (keep the three favicon `<link>` tags in its `<head>`, pointing to `../`).
 2. Copy one of the `<li class="rc">` cards in `public/index.html` and update it. The card picture is drawn automatically from the recipe page's last step.
 3. Commit and push. Cloudflare redeploys automatically.
 

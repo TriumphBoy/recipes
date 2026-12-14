@@ -157,6 +157,7 @@ button{font:inherit;cursor:pointer}
     <div>
       <h2>Ingredients</h2>
       <p class="mut">Tick things off as you prep.</p>
+      <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><span class="seg"><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></span><p class="pn" hidden>Amounts in the steps are still for the original recipe (1×).</p></div>
       <ul class="ing" id="ing">
         <li class="grp">For the sauce</li>
         <li><label><input type="checkbox" id="i0"><span><b>½ cup (125 mL)</b>low-sodium soy sauce</span></label></li>
@@ -300,5 +301,6 @@ if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.
 else go(+load("beefpeas-step")||0);
 }
 </script>
+<script src="../portions.js"></script>
 </body>
 </html>

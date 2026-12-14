@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Instant Pot Honey Garlic Pork Tenderloin and Potatoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and calm (companion to the stroganoff page)
+   IDEA a recipe card propped beside the stove, the cooking seen from above
+   PICTURE an animated top-down scene for every step: a cutting board first, then the Instant Pot, a plate last
+   COLOUR sage-green ground, stainless steel, honey amber, seared-pork brown
+   TYPE Young Serif display + Figtree text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+#scene .fall,#scene .melt,#scene .swirl,#scene .steam,#scene .bub,#scene .lidin,#scene .rise,#liq{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+/* pork */
+.pk{fill:#9a5a30}
+.pkraw{fill:#e8a6a0}
+#scene[data-s="2"] .pk{animation:sear 7s 1s ease-in both}
+@keyframes sear{from{fill:#e8a6a0}to{fill:#9a5a30}}
+.crust{opacity:.75}
+#scene[data-s="2"] .crust{animation:crust 3s 4s ease-in both}
+@keyframes crust{from{opacity:0}to{opacity:.75}}
+#liq{fill:#b7782a;opacity:.95}
+#scene[data-s="3"] #liq{animation:spread 3s .6s ease-out both}
+@keyframes spread{from{transform:scale(.1)}to{transform:none}}
+#scene[data-s="8"] #liq{animation:thick 6s 2s ease-in both}
+@keyframes thick{from{fill:#b7782a}to{fill:#8d5418}}
+.pour{stroke-dasharray:260;stroke-dashoffset:260}
+#scene[data-s="3"] #g-hpour .pour,#scene[data-s="8"] #g-cpour .pour{animation:pour 3s ease-in-out forwards}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.press{stroke-dasharray:1056;stroke-dashoffset:1056}
+#scene[data-s="6"] .press{animation:press 6s 1.4s linear forwards}
+@keyframes press{to{stroke-dashoffset:0}}
+#scene[data-s="7"] .press{stroke-dashoffset:0;animation:release 6s 1s linear forwards}
+@keyframes release{to{stroke-dashoffset:1056}}
+.vsteam{opacity:0;transform-box:fill-box;transform-origin:center}
+#scene[data-s="7"] .vsteam{animation:vs 1.6s 7s ease-out infinite}
+@keyframes vs{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate(40px,-70px) scale(1.6);opacity:0}}
+.pin{transition:transform 1s}
+#scene[data-s="7"] .pin{animation:pin 1s 6.4s ease-in both}
+@keyframes pin{to{fill:#c9cdd1}}
+.swirlw{opacity:0}
+#scene[data-s="3"] .swirlw,#scene[data-s="8"] .swirlw{animation:swf 6s 1.8s ease-in-out both}
+@keyframes swf{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
+.swirl{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+#scene[data-s="1"] #g-spk .fall,#scene[data-s="3"] #g-gar .fall,#scene[data-s="4"] #g-ppork .fall,#scene[data-s="5"] #g-tat .fall,#scene[data-s="9"] #g-plate .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+#scene[data-s="6"] #g-lid .lidin{animation:lidin 1s .2s ease-out both}
+@keyframes lidin{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Instant Pot honey garlic pork tenderloin and potatoes</h1>
+      <p>Serves 4. About 40 minutes, most of it hands-off. Sear the pork, pour in a sweet honey garlic sauce, add baby potatoes and pressure cook everything together for just 2 minutes.</p>
+    </div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 9</div>
+        <h2 id="ct">Season the pork</h2>
+        <p id="cd"></p>
+        <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Season</button>
+      <button type="button" data-i="1"><b>2</b>Sear</button>
+      <button type="button" data-i="2"><b>3</b>Sauce</button>
+      <button type="button" data-i="3"><b>4</b>Pork in</button>
+      <button type="button" data-i="4"><b>5</b>Potatoes</button>
+      <button type="button" data-i="5"><b>6</b>Pressure</button>
+      <button type="button" data-i="6"><b>7</b>Release</button>
+      <button type="button" data-i="7"><b>8</b>Thicken</button>
+      <button type="button" data-i="8"><b>9</b>Serve</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{column-span:all;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">Pork and potatoes</li>
+        <li><label><input type="checkbox"><span><b>1 (450–680 g / 1–1½ lb)</b>pork tenderloin, trimmed</span></label></li>
+        <li><label><input type="checkbox"><span><b>450 g (1 lb)</b>baby or creamer potatoes (15–20), big ones halved</span></label></li>
+        <li><label><input type="checkbox"><span><b>A little</b>oil, for the pork and potatoes</span></label></li>
+        <li><label><input type="checkbox"><span><b>To taste</b>salt and pepper</span></label></li>
+        <li><label><input type="checkbox"><span><b>A spray</b>nonstick cooking spray</span></label></li>
+        <li class="grp">Honey garlic sauce</li>
+        <li><label><input type="checkbox"><span><b>⅔ cup</b>liquid honey</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ cup</b>water</span></label></li>
+        <li><label><input type="checkbox"><span><b>2 tbsp</b>low-sodium soy sauce</span></label></li>
+        <li><label><input type="checkbox"><span><b>2 tbsp</b>minced garlic</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 tbsp</b>apple cider vinegar</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ tsp</b>salt</span></label></li>
+        <li><label><input type="checkbox"><span><b>⅛ tsp</b>black pepper</span></label></li>
+        <li class="grp">To thicken (optional)</li>
+        <li><label><input type="checkbox"><span><b>Equal parts</b>cornstarch and cold water (about 1 tbsp each)</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Is it done?</h3><p>The pork should read at least 63°C (145°F) in the thickest part. If it's under, seal the lid and pressure cook for 1 more minute.</p></div>
+      <div class="note"><h3>Pot size</h3><p>A 6-quart Instant Pot needs at least 1 cup of liquid, which this sauce covers. An 8-quart needs 2 cups, so scale the sauce up.</p></div>
+      <div class="note"><h3>Potatoes</h3><p>You can set the potatoes on a trivet or in a steamer basket to keep them out of the sauce, but they're fine sitting right in it.</p></div>
+      <div class="note"><h3>Leftovers</h3><p>Keeps 3–4 days in the fridge. The pork freezes for up to 6 months (thaw in the fridge at least 5 hours), but the potatoes don't freeze well.</p></div>
+      <div class="note"><h3>Source</h3><p>From <a href="https://www.thereciperebel.com/instant-pot-honey-garlic-pork-tenderloin-potatoes/">The Recipe Rebel</a> (Ashley Fehr), which also has oven and slow cooker versions.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Season the pork",d:"Cut the tenderloin in half crosswise so it fits in the pot. Rub it with a little oil and season all over with salt and pepper.",c:"two even pieces, lightly coated",n:["1 pork tenderloin","A little oil","Salt and pepper"]},
+{t:"Sear the pork",d:"Set the Instant Pot to Sauté and give the inside a light spray of nonstick spray. Brown the pork about 2 minutes per side. Lift it out and turn the pot off.",c:"golden brown on every side (it won't be cooked through yet)",n:["Nonstick spray","Sauté setting"],tm:{l:"Searing",s:240,note:"About 2 min per side."}},
+{t:"Make the sauce",d:"Whisk together the honey, water, soy sauce, garlic, vinegar, salt and pepper. Pour it into the pot and scrape up every browned bit from the bottom. This is what keeps the Burn warning away.",c:"a clean pot bottom under the honey sauce",n:["⅔ cup honey","½ cup water","2 tbsp soy sauce","2 tbsp garlic","1 tbsp cider vinegar","½ tsp salt","⅛ tsp pepper"]},
+{t:"Return the pork",d:"Set the seared pork back in the pot, nestled into the sauce.",c:"both pieces sitting in the sauce",n:["Seared pork"]},
+{t:"Add the potatoes",d:"Toss the potatoes with a little oil, salt and pepper and add them around the pork. A trivet or steamer basket keeps them separate if you like, but it isn't needed.",c:"potatoes in one layer around the pork",n:["450 g baby potatoes","A little oil","Salt and pepper"]},
+{t:"Pressure cook",d:"Lock the lid and set the valve to Sealing. Cook on High Pressure for 2 minutes. It takes about 15 minutes to come up to pressure first.",c:"the float valve popping up, then the 2 min countdown",n:["Lid on","Valve to Sealing","High Pressure, 2 min"],tm:{l:"Pressure cooking",s:120,note:"Start this once it reaches pressure (about 15 min)."}},
+{t:"Natural release",d:"When the time is up, turn the pot off and let the pressure come down on its own for 12–14 minutes. Then open the valve to let out any steam left and remove the lid.",c:"the float valve dropping before you open the lid",n:["Pot off","Hands off 12–14 min"],tm:{l:"Natural release",s:780,note:"12–14 min, then vent the rest."}},
+{t:"Thicken the sauce (optional)",d:"Lift out the pork and check it reads 63°C (145°F). For a thicker sauce, stir in the cornstarch slurry, set to Sauté and bring it to a boil, stirring, until glossy.",c:"a glossy sauce that coats a spoon",n:["Cornstarch + water","Sauté setting","Thermometer"],tm:{l:"Thickening",s:120,note:"About 1–2 min at a boil."}},
+{t:"Slice and serve",d:"Slice the pork into rounds and serve with the potatoes, with plenty of honey garlic sauce spooned over.",c:"juicy, just-pink slices glazed with sauce",n:["Cutting board","Sharp knife"]}
+];
+const V={board:[1],raw:[1],spk:[1],pot:[2,3,4,5,6,7,8],oil:[2],spork:[2],sbub:[2,8],liq:[3,4,5,8],gar:[3,4,5,8],hpour:[3],swirl:[3,8],side:[3,8],ppork:[4,5],tat:[5,8],lid:[6,7],cpour:[8],steam:[8,9],plate:[9]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=41;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+const SPC=["#f4f1ea","#2a2420","#2a2420","#f4f1ea"];
+const PK="M-86 -4C-84 -24 -44 -30 8 -28C58 -26 88 -18 90 0C92 20 62 28 8 28C-44 28 -88 20 -86 -4Z";
+const pork=(cls,crust)=>`<path class="${cls}" d="${PK}" stroke="#5a2f16" stroke-width="2.5"/>${crust?`<g class="crust"><path d="M-70 -14Q0 -26 76 -12M-76 8Q0 0 80 10" stroke="#5e2c12" stroke-width="7" fill="none" stroke-linecap="round"/></g>`:`<path d="M-60 -8Q0 -18 70 -6" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>`}<path d="M-60 -16Q10 -24 70 -14" stroke="#fff" stroke-width="1.5" fill="none" opacity=".15"/>`;
+const tater=()=>{const half=rnd()<.4;return half?`<ellipse rx="17" ry="13" fill="#c99a4a" stroke="#8c6528" stroke-width="1.5"/><ellipse rx="14" ry="10" fill="#f2deA0"/><ellipse cx="-4" cy="-3" rx="5" ry="3" fill="#fff6d8" opacity=".7"/>`:`<ellipse rx="15" ry="13" fill="#d8ad5c" stroke="#8c6528" stroke-width="1.5"/><circle cx="-4" cy="3" r="1.4" fill="#9a7034"/><circle cx="5" cy="-4" r="1.2" fill="#9a7034"/><ellipse cx="-5" cy="-5" rx="5" ry="3" fill="#fff" opacity=".35"/>`};
+const medal=`<circle r="21" fill="#7a3e1c"/><circle r="17" fill="#efd2bd"/><circle r="9" fill="#e6b2a3" opacity=".8"/>`;
+const CX=250,CY=222;
+let h=`<defs>
+<radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient>
+<radialGradient id="steel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#9aa0a6"/></radialGradient>
+<radialGradient id="steelin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#d4d8dc"/><stop offset="1" stop-color="#8f959b"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient>
+</defs>`;
+/* board */
+let bd=`<g id="g-board" class="L"><rect x="68" y="92" width="380" height="280" rx="22" fill="#000" opacity=".18"/><rect x="60" y="84" width="380" height="280" rx="22" fill="url(#wood)"/>`;
+for(let i=0;i<9;i++){const y=104+i*30+rnd()*10;bd+=`<path d="M64 ${f(y)}Q170 ${f(y-8+rnd()*16)} 250 ${f(y)}T436 ${f(y+rnd()*6)}" stroke="#a8743f" stroke-width="1.4" fill="none" opacity=".35"/>`}
+h+=bd+`</g>`;
+h+=`<g id="g-raw" class="L"><g transform="translate(250 170) rotate(-6)">${pork("pkraw",0)}</g><g transform="translate(250 280) rotate(4)">${pork("pkraw",0)}</g></g>`;
+let spk=`<g id="g-spk" class="L">`;
+for(let i=0;i<80;i++){const u=170+rnd()*160,v=(rnd()<.5?150:262)+rnd()*36;spk+=fall([u,v,0],`<circle r="2" fill="${SPC[i%4]}"/>`,.2,2.2)}
+h+=spk+`</g>`;
+/* instant pot */
+h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="200" ry="198" fill="#000" opacity=".2"/><rect x="${CX-218}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX+174}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX-64}" y="${CY+168}" width="128" height="44" rx="12" fill="#1b1b1d"/><rect x="${CX-30}" y="${CY+186}" width="60" height="16" rx="4" fill="#e09a35" opacity=".9"/><circle cx="${CX}" cy="${CY}" r="192" fill="#262628"/><circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="#3c3c40" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="170" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="156" fill="url(#steelin)"/>${[120,90,60].map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-width="1" opacity=".18"/>`).join("")}<path d="M${CX-140} ${CY-80}A162 162 0 0 1 ${CX-10} ${CY-162}" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></g>`;
+h+=`<g id="g-oil" class="L"><circle cx="${CX+6}" cy="${CY+6}" r="120" fill="#e8c67a" opacity=".2"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
+h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="150"/><ellipse cx="${CX-50}" cy="${CY-60}" rx="60" ry="26" fill="#fff" opacity=".12"/></g>`;
+h+=`<g id="g-spork" class="L"><g transform="translate(${CX} ${CY-52}) rotate(-4) scale(1.15)">${pork("pk",1)}</g><g transform="translate(${CX} ${CY+52}) rotate(3) scale(1.15)">${pork("pk",1)}</g></g>`;
+const bubs=(n,r)=>disc(n,r,CX,CY,14).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff3d6" stroke-width="1.5" ${dl(0,1.3)}/>`).join("");
+h+=`<g id="g-sbub" class="L">${bubs(24,140)}</g>`;
+h+=`<g id="g-gar" class="L">${disc(30,120,CX,CY,12).map(p=>fall(p,`<rect x="-4" y="-3" width="8" height="6" rx="2" fill="#f5ecd0" stroke="#c8b27c" stroke-width=".8"/>`,.8,1.4)).join("")}</g>`;
+h+=`<g id="g-hpour" class="L"><path class="pour" d="M${CX+30} -10C${CX+30} 60 ${CX+36} 130 ${CX+30} 200" stroke="#d8962e" stroke-width="12" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-cpour" class="L"><path class="pour" d="M${CX-40} -10C${CX-40} 60 ${CX-34} 130 ${CX-40} 200" stroke="#f4f1ea" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-swirl" class="L"><g class="swirlw"><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24" fill="none" stroke="#f3c56b" stroke-width="8" stroke-linecap="round"/></g></g></g></g>`;
+h+=`<g id="g-ppork" class="L">${fall([CX,CY-52,-4],`<g transform="scale(1.15)">${pork("pk",1)}</g>`,.2,.1)}${fall([CX,CY+52,3],`<g transform="scale(1.15)">${pork("pk",1)}</g>`,.5,.1)}</g>`;
+const TP=[[CX-120,CY-8],[CX+122,CY+4],[CX-104,CY-70],[CX+108,CY-66],[CX-100,CY+66],[CX+100,CY+70],[CX-40,CY-118],[CX+40,CY-118],[CX-40,CY+120],[CX+40,CY+120],[CX-130,CY+30],[CX+132,CY-30],[CX-70,CY+104],[CX+72,CY+104],[CX-74,CY-104],[CX+76,CY-102],[CX,CY+130],[CX,CY-128]];
+h+=`<g id="g-tat" class="L">${TP.map(p=>fall([p[0],p[1],rnd()*180],`<g transform="scale(1.45)">${tater()}</g>`,.2,1.4)).join("")}</g>`;
+let lid=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX}" cy="${CY}" r="188" fill="#2f2f33"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#45454a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="96" fill="#38383c"/><path d="M${CX-130} ${CY-110}A176 176 0 0 1 ${CX-10} ${CY-176}" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+lid+=`<rect x="${CX-110}" y="${CY+110}" width="220" height="34" rx="17" fill="#232326"/>`;
+lid+=`<circle cx="${CX+88}" cy="${CY-92}" r="30" fill="#1c1c1e"/><rect x="${CX+76}" y="${CY-118}" width="24" height="52" rx="8" fill="#4a4a4f" transform="rotate(35 ${CX+88} ${CY-92})"/><circle cx="${CX+88}" cy="${CY-92}" r="7" fill="#e09a35"/>`;
+lid+=`<circle cx="${CX-64}" cy="${CY-112}" r="10" fill="#c9cdd1"/><circle class="pin" cx="${CX-64}" cy="${CY-112}" r="4.5" fill="#c8321c"/>`;
+lid+=`<circle class="press" cx="${CX}" cy="${CY}" r="168" fill="none" stroke="#e09a35" stroke-width="6" stroke-linecap="round" transform="rotate(-90 ${CX} ${CY})"/>`;
+lid+=[0,.5,1].map(d=>`<circle class="vsteam" style="animation-delay:${7+d}s" cx="${CX+96}" cy="${CY-104}" r="16" fill="#fff"/>`).join("");
+h+=lid+`</g></g>`;
+const SX=530,SY=380;
+h+=`<g id="g-side" class="L"><circle cx="${SX+4}" cy="${SY+6}" r="62" fill="#000" opacity=".15"/><circle cx="${SX}" cy="${SY}" r="62" fill="url(#dish)"/><circle cx="${SX}" cy="${SY}" r="46" fill="#fbfaf7" stroke="#e2ddd3"/><g transform="translate(${SX} ${SY-12}) rotate(-20) scale(.42)">${pork("pk",1)}</g><g transform="translate(${SX} ${SY+14}) rotate(-20) scale(.42)">${pork("pk",1)}</g></g>`;
+h+=`<g id="g-steam" class="L">${[170,215,260,305,345].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+/* plate */
+const PX=290,PY=230;
+let pl=`<g id="g-plate" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="198" ry="194" fill="#000" opacity=".18"/><circle cx="${PX}" cy="${PY}" r="196" fill="url(#dish)"/><circle cx="${PX}" cy="${PY}" r="150" fill="#fbfaf7" stroke="#e2ddd3" stroke-width="2"/>`;
+pl+=`<path d="M${PX-110} ${PY-30}C${PX-60} ${PY-90} ${PX+70} ${PY-80} ${PX+110} ${PY-20}C${PX+120} ${PY+20} ${PX+60} ${PY+40} ${PX} ${PY+30}C${PX-70} ${PY+30} ${PX-130} ${PY+10} ${PX-110} ${PY-30}Z" fill="#b7782a" opacity=".9"/>`;
+for(let i=0;i<6;i++){const u=-95+i*38,v=-30+Math.sin(i*.8)*8;pl+=fall([PX+u,PY+v,0],`<g transform="scale(1.3)">${medal}</g>`,.3+i*.12,.1)}
+pl+=[[-84,58],[-36,80],[14,88],[62,76],[104,46],[-58,112],[-6,124],[46,118]].map(([u,v])=>fall([PX+u,PY+v,rnd()*180],`<g transform="scale(1.6)">${tater()}</g>`,1.2,.8)).join("");
+pl+=`<path d="M${PX-90} ${PY-34}Q${PX} ${PY-56} ${PX+90} ${PY-30}" stroke="#d8962e" stroke-width="7" fill="none" opacity=".75" stroke-linecap="round"/>`;
+pl+=disc(24,104,PX,PY+30,8).map(p=>fall(p,`<circle r="1.6" fill="#2a2420"/>`,1.8,1)).join("");
+pl+=`<ellipse cx="${PX-60}" cy="${PY-90}" rx="40" ry="10" fill="#fff" opacity=".35"/>`;
+h+=pl+`</g>`;
+sv.innerHTML=h;
+let cur=0,play=null,ac=null;
+const T=[];
+const KEY="honey-garlic-pork";
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+const lab=s=>s<60?`${s} sec`:`${s/60} min`;
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${lab(s.tm.s)} timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store(KEY+"-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.s,end:Date.now()+s.tm.s*1000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load(KEY+"-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store(KEY+"-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+const q=new URLSearchParams(location.search).get("step");
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(q?+q-1:(+load(KEY+"-step")||0));
+}
+</script>
+</body>
+</html>

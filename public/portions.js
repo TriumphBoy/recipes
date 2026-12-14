@@ -1,6 +1,8 @@
-/* Portion buttons (½×, 1×, 2×) for the ingredient list.
-   Each page has <div class="portions" id="portions"> above <ul id="ing">.
-   Amounts live in the <b> of each ingredient; this rescales the numbers in them. */
+/* Portion buttons (½×, 1×, 2×).
+   Each page has <div class="portions" id="portions"> in the header, above the steps.
+   Rescales: the <b> amount of each ingredient in #ing, the "Serves N" line,
+   the step's "need" chips (#cl) and measured amounts in the step text (#cd).
+   Times, temperatures and oven/pressure settings are left alone. */
 (() => {
   const box = document.getElementById("portions");
   const list = document.getElementById("ing");
@@ -8,15 +10,11 @@
 
   const css = document.createElement("style");
   css.textContent = `
-.portions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px}
-.portions .pl{font-weight:700;color:var(--mut);font-size:14px}
-.portions .seg{display:inline-flex;border:2px solid var(--sage);border-radius:99px;overflow:hidden}
-.portions button{font:inherit;font-weight:700;font-size:15px;min-width:56px;min-height:40px;padding:6px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.portions button+button{border-left:2px solid var(--sage)}
-.portions button[aria-pressed=true]{background:var(--sage);color:#f4f7f0}
-.portions button:not([aria-pressed=true]):hover{background:var(--soft)}
-.portions .pn{flex-basis:100%;margin:0;font-size:14px;color:var(--mut)}
-.portions .pn[hidden]{display:none}`;
+.portions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:calc(-1 * clamp(6px,1.5vw,14px)) 0 clamp(18px,3vw,26px)}
+.portions .pl{font-weight:700;margin-right:4px}
+.portions button{font:inherit;font-weight:700;font-size:16px;min-width:58px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:inherit;cursor:pointer}
+.portions button:hover{background:rgba(255,255,255,.22)}
+.portions button[aria-pressed=true]{background:#f4f7f0;color:#2f4229}`;
   document.head.appendChild(css);
 
   const FR = { "¼": .25, "½": .5, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": .125, "⅜": .375, "⅝": .625, "⅞": .875 };
@@ -69,7 +67,31 @@
     return w + (ab || "") + " " + r(+a) + (b ? " to " + r(+b) : "");
   });
 
-  const note = box.querySelector(".pn");
+  // Step card: the page rewrites #cd and #cl on every step, so follow those changes.
+  const UNIT = "(?:tsp|tbsp|Tbsp|teaspoons?|tablespoons?|cups?|oz|g|kg|ml|mL|L|lbs?|pints?|cloves?|cans?|jars?)\\b";
+  const N = "(?:\\d+(?:\\.\\d+)?)?[¼½¾⅓⅔⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?";
+  const MEASURED = new RegExp("(?:" + N + ")(?:\\s?[–-]\\s?(?:" + N + "))?\\s?" + UNIT, "g");
+  const NOT_AMOUNT = /\b(min|mins|minutes?|hours?|hrs?|sec|seconds?)\b|°|oven|pressure|sealing/i;
+  const scaleStep = (t, k) => t.replace(MEASURED, m => scale(m, k));
+  const scaleChip = (t, k) => NOT_AMOUNT.test(t) ? t : scale(t, k);
+  const cd = document.getElementById("cd"), cl = document.getElementById("cl");
+  let cdBase = cd && cd.textContent, cdOut = cdBase, cur = 1;
+  const applySteps = () => {
+    if (cd) {
+      if (cd.textContent !== cdOut) cdBase = cd.textContent;
+      cdOut = cur === 1 ? cdBase : scaleStep(cdBase, cur);
+      if (cd.textContent !== cdOut) cd.textContent = cdOut;
+    }
+    if (cl) cl.querySelectorAll("li").forEach(li => {
+      if (li.dataset.base == null || li.textContent !== li.dataset.out) li.dataset.base = li.textContent;
+      const out = cur === 1 ? li.dataset.base : scaleChip(li.dataset.base, cur);
+      li.dataset.out = out;
+      if (li.textContent !== out) li.textContent = out;
+    });
+  };
+  const mo = new MutationObserver(applySteps);
+  [cd, cl].forEach(el => el && mo.observe(el, { childList: true, characterData: true, subtree: true }));
+
   const btns = [...box.querySelectorAll("button[data-k]")];
   const key = "portions:" + location.pathname;
 
@@ -77,7 +99,7 @@
     amts.forEach(b => { b.textContent = k === 1 ? b.dataset.base : scale(b.dataset.base, k); });
     btns.forEach(btn => btn.setAttribute("aria-pressed", String(+btn.dataset.k === k)));
     if (servesNode) servesNode.nodeValue = servesText(k);
-    if (note) note.hidden = k === 1;
+    cur = k; applySteps();
     try { k === 1 ? localStorage.removeItem(key) : localStorage.setItem(key, k); } catch (e) {}
   };
 

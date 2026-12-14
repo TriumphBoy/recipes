@@ -180,13 +180,13 @@ button{font:inherit;cursor:pointer}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
 .mut{color:var(--mut);margin:0 0 16px}
-.ing{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
 .ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
 .ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
 .ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
 .ing b{display:block;font-weight:700}
 .ing input:checked+span{opacity:.45;text-decoration:line-through}
-.grp{column-span:all;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
 .grp:first-child{padding-top:0}
 .notes{display:grid;gap:14px;align-content:start}
 .note{background:var(--soft);border-radius:16px;padding:16px 18px}

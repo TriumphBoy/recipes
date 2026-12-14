@@ -1,8 +1,10 @@
-/* Portion buttons (½×, 1×, 2×).
-   Each page has <div class="portions" id="portions"> in the header, above the steps.
-   Rescales: the <b> amount of each ingredient in #ing, the "Serves N" line,
-   the step's "need" chips (#cl) and measured amounts in the step text (#cd).
-   Times, temperatures and oven/pressure settings are left alone. */
+/* Recipe controls in the header, above the steps: Portions (½×, 1×, 2×),
+   Measure (Cups / Metric) and Temp (°F / °C).
+   Each page has <div class="portions" id="portions"> with the portion buttons;
+   this script adds the Measure and Temp buttons when the page has something to convert.
+   It rewrites: the <b> amount of each ingredient in #ing, the "Serves N" line,
+   the step text (#cd), the step's "need" chips (#cl), the "Look for" cue (#cc)
+   and the notes. Portions scale amounts only, never times or temperatures. */
 (() => {
   const box = document.getElementById("portions");
   const list = document.getElementById("ing");
@@ -10,19 +12,25 @@
 
   const css = document.createElement("style");
   css.textContent = `
-.portions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:calc(-1 * clamp(6px,1.5vw,14px)) 0 clamp(18px,3vw,26px)}
+.portions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin:calc(-1 * clamp(6px,1.5vw,14px)) 0 clamp(18px,3vw,26px)}
+.portions .pg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .portions .pl{font-weight:700;margin-right:4px}
 .portions button{font:inherit;font-weight:700;font-size:16px;min-width:58px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:inherit;cursor:pointer}
 .portions button:hover{background:rgba(255,255,255,.22)}
 .portions button[aria-pressed=true]{background:#f4f7f0;color:#2f4229}`;
   document.head.appendChild(css);
 
+  /* ---------- numbers ---------- */
   const FR = { "¼": .25, "½": .5, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": .125, "⅜": .375, "⅝": .625, "⅞": .875 };
   const NICE = [[0, ""], [1 / 8, "⅛"], [1 / 4, "¼"], [1 / 3, "⅓"], [3 / 8, "⅜"], [1 / 2, "½"], [5 / 8, "⅝"], [2 / 3, "⅔"], [3 / 4, "¾"], [7 / 8, "⅞"], [1, ""]];
-  const NUM = /(\d+(?:\.\d+)?)?([¼½¾⅓⅔⅛⅜⅝⅞])|(\d+)\/(\d+)|\d+(?:\.\d+)?/g;
-  // Count words that take an "s" when there is more than one.
-  const PLURAL = /^(\s*)(clove|can|jar|head|bunch|pint|cup|stick|sprig|slice)(s?)\b/i;
-
+  const N = "(?:\\d+(?:\\.\\d+)?)?[¼½¾⅓⅔⅛⅜⅝⅞]|\\d+\\/\\d+|\\d+(?:\\.\\d+)?";
+  const NUM = new RegExp(N, "g");
+  const val = m => {
+    const f = m.slice(-1);
+    if (FR[f] != null) return (m.length > 1 ? +m.slice(0, -1) : 0) + FR[f];
+    if (m.includes("/")) { const [p, q] = m.split("/"); return p / q; }
+    return +m;
+  };
   const fmt = v => {
     if (v >= 10) return String(Math.round(v));
     if (v > 0 && v < 0.1) return "1/16";
@@ -32,30 +40,132 @@
     return (whole || !best[1] ? String(whole) : "") + best[1];
   };
 
+  /* ---------- portions ---------- */
+  // Count words that take an "s" when there is more than one.
+  const PLURAL = /^(\s*)(clove|can|jar|head|bunch|pint|cup|stick|sprig|slice)(s?)\b/i;
   const scale = (text, k) => {
-    let last = 0, out = "", lastVal = null;
-    text.replace(NUM, (m, a, f, p, q, i) => {
-      const v = f ? (a ? +a : 0) + FR[f] : p ? p / q : +m;
-      const s = fmt(v * k);
-      out += text.slice(last, i) + s;
+    let last = 0, out = "";
+    text.replace(NUM, (m, i) => {
+      const v = val(m) * k;
+      out += text.slice(last, i) + fmt(v);
       last = i + m.length;
-      lastVal = v * k;
-      // fix "1 clove" -> "2 cloves" and "2 cloves" -> "1 clove"
-      const rest = text.slice(last), w = rest.match(PLURAL);
-      if (w) {
-        const many = lastVal > 1;
-        out += w[1] + w[2] + (many ? "s" : "");
-        last += w[0].length;
-      }
+      const w = text.slice(last).match(PLURAL);
+      if (w) { out += w[1] + w[2] + (v > 1 ? "s" : ""); last += w[0].length; }
       return m;
     });
     return out + text.slice(last);
   };
+  const UNIT = "(?:tsp|tbsp|Tbsp|teaspoons?|tablespoons?|cups?|fl oz|oz|g|kg|ml|mL|L|lbs?|pints?|cloves?|cans?|jars?)\\b";
+  const MEASURED = new RegExp("(?:" + N + ")(?:\\s?[–-]\\s?(?:" + N + "))?\\s?" + UNIT, "g");
+  const NOT_AMOUNT = /\b(min|mins|minutes?|hours?|hrs?|sec|seconds?)\b|°|oven|pressure|sealing/i;
+  const scaleStep = (t, k) => k === 1 ? t : t.replace(MEASURED, m => scale(m, k));
+  const scaleChip = (t, k) => k === 1 || NOT_AMOUNT.test(t) ? t : scale(t, k);
+  const scaleAll = (t, k) => k === 1 ? t : scale(t, k);
+  const keep = t => t;
 
-  const amts = [...list.querySelectorAll("li b")];
-  amts.forEach(b => { b.dataset.base = b.textContent; });
+  /* ---------- measure: cups / metric ---------- */
+  const Q = "(?:" + N + ")(?:\\s?[–-]\\s?(?:" + N + "))?";
+  const MU = "(?:fl oz|oz|lbs?|cups?|pints?|kg|g|ml|mL|L)(?![\\w°])";
+  const MTOK = Q + "\\s?" + MU;
+  const MTOK_RE = new RegExp("(" + Q + ")\\s?(" + MU + ")", "g");
+  const MPAIR = new RegExp("(" + MTOK + ")(\\s?\\((?:about )?|\\s?\\/\\s?)(" + MTOK + ")(\\))?", "g");
+  const US = { cup: ["ml", 250], cups: ["ml", 250], oz: ["g", 28.35], "fl oz": ["ml", 30], lb: ["g", 453.6], lbs: ["g", 453.6], pint: ["ml", 475], pints: ["ml", 475] };
+  const METRIC = { g: 1, kg: 1000, ml: 1, mL: 1, L: 1000 };
+  const sysOf = tok => { const m = tok.match(/(fl oz|oz|lbs?|cups?|pints?|kg|g|ml|mL|L)$/); return m && METRIC[m[1]] ? "metric" : "us"; };
+  const roundMetric = v => v < 20 ? Math.round(v) : v < 300 ? Math.round(v / 5) * 5 : Math.round(v / 25) * 25;
+  const toMetric = (vals, unit) => {
+    const [base, f] = US[unit];
+    const vs = vals.map(v => v * f);
+    if (vs[vs.length - 1] >= 1000) return vs.map(v => +(v / 1000).toFixed(1)).join("–") + " " + (base === "g" ? "kg" : "L");
+    return vs.map(roundMetric).join("–") + " " + base;
+  };
+  const toUS = (vals, unit) => {
+    const vs = vals.map(v => v * METRIC[unit]);
+    const top = vs[vs.length - 1];
+    if (unit === "g" || unit === "kg") {
+      if (top >= 450) return vs.map(v => fmt(v / 453.6)).join("–") + " lb";
+      return vs.map(v => fmt(Math.round(v / 28.35 * 2) / 2)).join("–") + " oz";
+    }
+    if (top >= 60) { const c = vs.map(v => v / 250); return c.map(fmt).join("–") + (c[c.length - 1] > 1 ? " cups" : " cup"); }
+    return vs.map(v => fmt(v / 15)).join("–") + " tbsp";
+  };
+  const convTok = (q, unit, sys) => {
+    const isMetric = METRIC[unit] != null;
+    if ((sys === "metric") === isMetric) return null;
+    const vals = q.split(/\s?[–-]\s?/).map(val);
+    return isMetric ? toUS(vals, unit) : toMetric(vals, unit);
+  };
+  const measure = (t, sys) => {
+    if (!sys) return t;
+    // "2 lb (900 g)" and "(13.5 oz / 400 ml)": keep only the one in the chosen system.
+    t = t.replace(MPAIR, (m, a, sep, b, close) => {
+      if (sysOf(a) === sysOf(b)) return m;
+      const pick = sysOf(a) === sys ? a : b;
+      return sep.includes("(") ? pick : pick + (close || "");
+    });
+    return t.replace(MTOK_RE, (m, q, unit) => convTok(q, unit, sys) || m);
+  };
+  // After scaling: 1800 g -> 1.8 kg, 2000 ml -> 2 L.
+  const BIG = new RegExp("(" + Q + ")\\s?(g|ml|mL)(?![\\w°])", "g");
+  const tidy = t => t.replace(BIG, (m, q, unit) => {
+    const vals = q.split(/\s?[–-]\s?/).map(val);
+    return vals[vals.length - 1] >= 1000 ? vals.map(v => +(v / 1000).toFixed(2)).join("–") + (unit === "g" ? " kg" : " L") : m;
+  });
 
-  // "Serves 4" / "Makes 25 to 30" in the header follows the portions too.
+  /* ---------- temperature: °F / °C ---------- */
+  const TTOK = "\\d+\\s?°\\s?[FC]";
+  const TPAIR = new RegExp("(" + TTOK + ")(\\s?\\(|\\s?\\/\\s?)(" + TTOK + ")(\\))?", "g");
+  const TTOK_RE = /(\d+)\s?°\s?([FC])/g;
+  const tSys = tok => tok.slice(-1);
+  const temp = (t, sys) => {
+    if (!sys) return t;
+    t = t.replace(TPAIR, (m, a, sep, b, close) => tSys(a) === tSys(b) ? m : (tSys(a) === sys ? a : b) + (sep.includes("(") ? "" : close || ""));
+    return t.replace(TTOK_RE, (m, n, u) => {
+      if (u === sys) return m;
+      n = +n;
+      if (sys === "C") { const c = (n - 32) * 5 / 9; return (n >= 250 ? Math.round(c / 10) * 10 : Math.round(c)) + "°C"; }
+      const f = n * 9 / 5 + 32;
+      return (n >= 120 ? Math.round(f / 25) * 25 : Math.round(f)) + "°F";
+    });
+  };
+
+  /* ---------- what gets rewritten ---------- */
+  const st = { k: 1, m: null, t: null };
+  const render = (base, scaler) => {
+    const scaled = scaler(base, st.k);
+    return temp(st.k === 1 && !st.m ? scaled : tidy(measure(scaled, st.m)), st.t);
+  };
+
+  // Static text: ingredient amounts and notes.
+  const statics = [];
+  list.querySelectorAll("li b").forEach(el => statics.push([el, el.textContent, scaleAll]));
+  // Notes: text nodes only, so links in them survive.
+  document.querySelectorAll(".note p").forEach(p => {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) if (/\d/.test(w.currentNode.nodeValue)) statics.push([w.currentNode, w.currentNode.nodeValue, keep]);
+  });
+
+  // Step card: the page rewrites these on every step, so follow those changes.
+  const live = [["cd", scaleStep], ["cc", keep]].map(([id, f]) => [document.getElementById(id), f]).filter(x => x[0]);
+  const cl = document.getElementById("cl");
+  const applyLive = () => {
+    live.forEach(o => {
+      const [el, f] = o;
+      if (o.out == null || el.textContent !== o.out) o.base = el.textContent;
+      o.out = render(o.base, f);
+      if (el.textContent !== o.out) el.textContent = o.out;
+    });
+    if (cl) cl.querySelectorAll("li").forEach(li => {
+      if (li.dataset.base == null || li.textContent !== li.dataset.out) li.dataset.base = li.textContent;
+      const out = render(li.dataset.base, scaleChip);
+      li.dataset.out = out;
+      if (li.textContent !== out) li.textContent = out;
+    });
+  };
+  const mo = new MutationObserver(applyLive);
+  [...live.map(o => o[0]), cl].forEach(el => el && mo.observe(el, { childList: true, characterData: true, subtree: true }));
+
+  // "Serves 4" / "Makes 25 to 30" in the header follows the portions.
   const SERVES = /\b(Serves|Makes)( about| up to)? (\d+)(?: to (\d+))?/;
   const hero = document.querySelector(".hero") || document.body;
   const walk = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
@@ -67,44 +177,56 @@
     return w + (ab || "") + " " + r(+a) + (b ? " to " + r(+b) : "");
   });
 
-  // Step card: the page rewrites #cd and #cl on every step, so follow those changes.
-  const UNIT = "(?:tsp|tbsp|Tbsp|teaspoons?|tablespoons?|cups?|oz|g|kg|ml|mL|L|lbs?|pints?|cloves?|cans?|jars?)\\b";
-  const N = "(?:\\d+(?:\\.\\d+)?)?[¼½¾⅓⅔⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?";
-  const MEASURED = new RegExp("(?:" + N + ")(?:\\s?[–-]\\s?(?:" + N + "))?\\s?" + UNIT, "g");
-  const NOT_AMOUNT = /\b(min|mins|minutes?|hours?|hrs?|sec|seconds?)\b|°|oven|pressure|sealing/i;
-  const scaleStep = (t, k) => t.replace(MEASURED, m => scale(m, k));
-  const scaleChip = (t, k) => NOT_AMOUNT.test(t) ? t : scale(t, k);
-  const cd = document.getElementById("cd"), cl = document.getElementById("cl");
-  let cdBase = cd && cd.textContent, cdOut = cdBase, cur = 1;
-  const applySteps = () => {
-    if (cd) {
-      if (cd.textContent !== cdOut) cdBase = cd.textContent;
-      cdOut = cur === 1 ? cdBase : scaleStep(cdBase, cur);
-      if (cd.textContent !== cdOut) cd.textContent = cdOut;
-    }
-    if (cl) cl.querySelectorAll("li").forEach(li => {
-      if (li.dataset.base == null || li.textContent !== li.dataset.out) li.dataset.base = li.textContent;
-      const out = cur === 1 ? li.dataset.base : scaleChip(li.dataset.base, cur);
-      li.dataset.out = out;
-      if (li.textContent !== out) li.textContent = out;
-    });
+  // Which systems does the page use as written? The buttons only show if there is something to convert.
+  const ingText = statics.map(s => s[1]).join(" ");
+  const stepsSrc = [...document.querySelectorAll("script:not([src])")].map(s => s.textContent).join(" ");
+  let us = 0, met = 0;
+  ((ingText + " " + stepsSrc).match(new RegExp(MTOK, "g")) || []).forEach(tok => sysOf(tok) === "metric" ? met++ : us++);
+  const hasMeasure = us + met > 0;
+  const temps = (ingText + " " + stepsSrc).match(/\d+\s?°\s?[FC]/g) || [];
+  const hasTemp = temps.length > 0;
+  const firstTemp = hasTemp ? tSys(temps[0]) : null;
+
+  /* ---------- buttons ---------- */
+  const group = (label, key, opts) => {
+    const g = document.createElement("div");
+    g.className = "pg"; g.setAttribute("role", "group"); g.setAttribute("aria-label", label);
+    g.innerHTML = `<span class="pl">${label}</span>` + opts.map(([v, t]) => `<button type="button" data-${key}="${v}" aria-pressed="false">${t}</button>`).join("");
+    box.appendChild(g);
+    return [...g.querySelectorAll("button")];
   };
-  const mo = new MutationObserver(applySteps);
-  [cd, cl].forEach(el => el && mo.observe(el, { childList: true, characterData: true, subtree: true }));
+  // Put the page's own portion buttons in a group of their own.
+  const pg = document.createElement("div");
+  pg.className = "pg"; pg.setAttribute("role", "group"); pg.setAttribute("aria-label", "Portions");
+  box.removeAttribute("role"); box.setAttribute("aria-label", "Recipe options");
+  while (box.firstChild) pg.appendChild(box.firstChild);
+  box.appendChild(pg);
+  const kBtns = [...pg.querySelectorAll("button[data-k]")];
+  const mBtns = hasMeasure ? group("Measure", "m", [["us", "Cups"], ["metric", "Metric"]]) : [];
+  const tBtns = hasTemp ? group("Temp", "t", [["F", "°F"], ["C", "°C"]]) : [];
 
-  const btns = [...box.querySelectorAll("button[data-k]")];
-  const key = "portions:" + location.pathname;
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const kKey = "portions:" + location.pathname;
 
-  const set = k => {
-    amts.forEach(b => { b.textContent = k === 1 ? b.dataset.base : scale(b.dataset.base, k); });
-    btns.forEach(btn => btn.setAttribute("aria-pressed", String(+btn.dataset.k === k)));
-    if (servesNode) servesNode.nodeValue = servesText(k);
-    cur = k; applySteps();
-    try { k === 1 ? localStorage.removeItem(key) : localStorage.setItem(key, k); } catch (e) {}
+  const apply = () => {
+    statics.forEach(([el, base, f]) => { const out = render(base, f); if (el.textContent !== out) el.textContent = out; });
+    if (servesNode) servesNode.nodeValue = servesText(st.k);
+    applyLive();
+    kBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === st.k)));
+    // Until someone picks, the page shows as written and its main system is lit.
+    const m = st.m || (met > us ? "metric" : "us"), t = st.t || firstTemp;
+    mBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    tBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
   };
 
-  btns.forEach(btn => btn.addEventListener("click", () => set(+btn.dataset.k)));
-  let saved = null;
-  try { saved = +localStorage.getItem(key); } catch (e) {}
-  set(saved === 0.5 || saved === 2 ? saved : 1);
+  kBtns.forEach(b => b.addEventListener("click", () => { st.k = +b.dataset.k; store(kKey, st.k === 1 ? null : st.k); apply(); }));
+  mBtns.forEach(b => b.addEventListener("click", () => { st.m = b.dataset.m; store("measure", st.m); apply(); }));
+  tBtns.forEach(b => b.addEventListener("click", () => { st.t = b.dataset.t; store("temp", st.t); apply(); }));
+
+  const sk = +load(kKey), sm = load("measure"), stt = load("temp");
+  st.k = sk === 0.5 || sk === 2 ? sk : 1;
+  st.m = hasMeasure && (sm === "us" || sm === "metric") ? sm : null;
+  st.t = hasTemp && (stt === "F" || stt === "C") ? stt : null;
+  apply();
 })();

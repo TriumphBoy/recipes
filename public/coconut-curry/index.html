@@ -6,13 +6,13 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Creamy Coconut Curry Chicken with Rice</title>
+<title>Instant Pot Creamy Coconut Curry Chicken with Rice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday kitchen, warm and calm (companion to the orzo and gnocchi pages)
-   IDEA a recipe card propped beside the stove, the rice pot then the skillet seen from above
+   IDEA a recipe card propped beside the stove, the Instant Pot then the rice pot seen from above
    PICTURE an animated top-down scene that changes with every step: rinsing bowl first, plate last
    COLOUR sage-green ground, cast-iron black, turmeric gold, red-pepper accent
    TYPE Young Serif display + Figtree text
@@ -83,31 +83,37 @@ button{font:inherit;cursor:pointer}
 .L.on{opacity:1}
 .ckr{fill:#f3b9a8}
 .ck{fill:#d9a25a}
-#scene[data-s="4"] .ck{animation:sear 8s 1.6s ease-in both}
+#scene[data-s="2"] .ck{animation:sear 8s 1.6s ease-in both}
 @keyframes sear{from{fill:#f3b9a8}to{fill:#d9a25a}}
 #wat{fill:#bcd6e2;opacity:.4}
-#scene[data-s="1"] #wat{animation:clear 6s ease-in both}
+#scene[data-s="8"] #wat{animation:clear 6s ease-in both}
 @keyframes clear{from{fill:#ece6d4}to{fill:#bcd6e2}}
-#scene[data-s="2"] .melt,#scene[data-s="4"] .melt{animation:melt 4s ease-in forwards}
+#scene[data-s="2"] .melt,#scene[data-s="9"] .melt{animation:melt 4s ease-in forwards}
 @keyframes melt{to{transform:scale(.1);opacity:0}}
 .oni{stroke:#ecd59e}
-#scene[data-s="5"] .oni{animation:oni 6s 1s ease-in both}
+#scene[data-s="3"] .oni{animation:oni 6s 1s ease-in both}
 @keyframes oni{from{stroke:#f8f4ea}to{stroke:#ecd59e}}
 #yel{fill:#e3a51f;opacity:.38}
-#scene[data-s="7"] #yel{animation:yel 4s 1s ease-in both}
+#scene[data-s="5"] #yel{animation:yel 4s 1s ease-in both}
 @keyframes yel{from{opacity:0}to{opacity:.38}}
-#liq{fill:#e7b54c;opacity:.95}
-#scene[data-s="8"] #liq{animation:spread 2.4s ease-out both,mix 5s 1s ease-in both}
+#liq{fill:#dca23c;opacity:.95}
+#scene[data-s="6"] #liq{fill:#f3ead2;animation:spread 2.4s 1.6s ease-out both}
 @keyframes spread{from{transform:scale(.12)}to{transform:none}}
-@keyframes mix{from{fill:#f8f2e4}to{fill:#e7b54c}}
-#scene[data-s="9"] #liq{animation:thick 9s 2s ease-in both}
+#scene[data-s="11"] #liq{animation:thick 9s 1s ease-in both}
 @keyframes thick{from{fill:#e7b54c}to{fill:#dca23c}}
-#scene[data-s="9"] #liq,#scene[data-s="10"] #liq{fill:#dca23c}
 .pour{stroke-dasharray:260;stroke-dashoffset:260}
-#scene[data-s="8"] .pour{animation:pour 3s ease-in-out forwards}
+#scene[data-s="6"] .pour{animation:pour 3s 1.4s ease-in-out forwards}
 @keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-#scene[data-s="8"] .swirlw{animation:swf 5s 1s ease-in-out both}
-@keyframes swf{0%{opacity:0}30%{opacity:.75}100%{opacity:0}}
+.press{stroke-dasharray:1056;stroke-dashoffset:1056}
+#scene[data-s="7"] .press{animation:press 6s 1.4s linear forwards}
+@keyframes press{to{stroke-dashoffset:0}}
+#scene[data-s="10"] .press{stroke-dashoffset:0;animation:release 6s 1s linear forwards}
+@keyframes release{to{stroke-dashoffset:1056}}
+.vsteam{opacity:0;transform-box:fill-box;transform-origin:center}
+#scene[data-s="10"] .vsteam{animation:vs 1.6s 7s ease-out infinite}
+@keyframes vs{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate(40px,-70px) scale(1.6);opacity:0}}
+#scene[data-s="10"] .pin{animation:pin 1s 6.4s ease-in both}
+@keyframes pin{to{fill:#c9cdd1}}
 .swirl{animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bub{animation:pop 1.3s ease-out infinite}
@@ -116,9 +122,10 @@ button{font:inherit;cursor:pointer}
 @keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
 .glint{animation:glint 1.6s ease-in-out infinite alternate}
 @keyframes glint{from{opacity:.15}to{opacity:.45}}
-#scene[data-s="1"] #g-rbowl .fall,#scene[data-s="2"] #g-pot .fall,#scene[data-s="3"] #g-spk .fall,#scene[data-s="4"] #g-chick .fall,#scene[data-s="9"] #g-chick .fall,#scene[data-s="5"] #g-oni .fall,#scene[data-s="6"] #g-gar .fall,#scene[data-s="6"] #g-gin .fall,#scene[data-s="6"] #g-pep .fall,#scene[data-s="7"] #g-spice .fall,#scene[data-s="10"] #g-plate .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+#scene[data-s="1"] #g-spk .fall,#scene[data-s="2"] #g-chick .fall,#scene[data-s="6"] #g-chick .fall,#scene[data-s="3"] #g-oni .fall,#scene[data-s="4"] #g-gar .fall,#scene[data-s="4"] #g-gin .fall,#scene[data-s="5"] #g-spice .fall,#scene[data-s="8"] #g-rbowl .fall,#scene[data-s="9"] #g-rpot .fall,#scene[data-s="11"] #g-pep .fall,#scene[data-s="12"] #g-plate .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
 @keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
-#scene[data-s="2"] .lidin{animation:lidin 1s 2.6s ease-out both}
+#scene[data-s="9"] #g-rpot .lidin{animation:lidin 1s 2.6s ease-out both}
+#scene[data-s="7"] #g-lid .lidin{animation:lidin 1s .2s ease-out both}
 @keyframes lidin{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
 .home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
 .home:hover{color:#fff;text-decoration:underline}
@@ -127,17 +134,17 @@ button{font:inherit;cursor:pointer}
   <div class="wrap">
     <a class="home" href="../index.html">← All recipes</a>
     <div class="top">
-      <h1>Creamy coconut curry chicken with rice</h1>
-      <p>Serves about 4. About 30 minutes. Start the rice first, then make the curry in one skillet while it cooks.</p>
+      <h1>Instant Pot creamy coconut curry chicken with rice</h1>
+      <p>Serves about 4. About 1 hour, half of it hands-off. Sear and build the curry in the Instant Pot, pressure cook it, and make the rice on the stove while it cooks.</p>
     </div>
     <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
     <div class="stage">
       <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
       <article class="card" aria-live="polite">
-        <div class="count" id="cn">Step 1 of 10</div>
-        <h2 id="ct">Rinse the rice</h2>
-        <p id="cd">Rinse the basmati rice in a bowl or sieve, swirling and changing the water, until it runs clear.</p>
-        <p class="cue"><b>Look for:</b> <span id="cc">clear water, not cloudy</span></p>
+        <div class="count" id="cn">Step 1 of 12</div>
+        <h2 id="ct">Season the chicken</h2>
+        <p id="cd">Season both sides of the chicken with the salt, pepper and paprika.</p>
+        <p class="cue"><b>Look for:</b> <span id="cc">an even coating on both sides</span></p>
         <ul class="need" id="cl"></ul>
         <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
         <div class="dock" id="dock"></div>
@@ -149,16 +156,18 @@ button{font:inherit;cursor:pointer}
       </article>
     </div>
     <nav class="strip" id="strip" aria-label="Steps">
-      <button type="button" data-i="0"><b>1</b>Rinse</button>
-      <button type="button" data-i="1"><b>2</b>Rice</button>
-      <button type="button" data-i="2"><b>3</b>Season</button>
-      <button type="button" data-i="3"><b>4</b>Sear</button>
-      <button type="button" data-i="4"><b>5</b>Onion</button>
-      <button type="button" data-i="5"><b>6</b>Aromatics</button>
-      <button type="button" data-i="6"><b>7</b>Spices</button>
-      <button type="button" data-i="7"><b>8</b>Coconut</button>
-      <button type="button" data-i="8"><b>9</b>Simmer</button>
-      <button type="button" data-i="9"><b>10</b>Serve</button>
+      <button type="button" data-i="0"><b>1</b>Season</button>
+      <button type="button" data-i="1"><b>2</b>Sear</button>
+      <button type="button" data-i="2"><b>3</b>Onion</button>
+      <button type="button" data-i="3"><b>4</b>Aromatics</button>
+      <button type="button" data-i="4"><b>5</b>Spices</button>
+      <button type="button" data-i="5"><b>6</b>Coconut</button>
+      <button type="button" data-i="6"><b>7</b>Pressure</button>
+      <button type="button" data-i="7"><b>8</b>Rinse</button>
+      <button type="button" data-i="8"><b>9</b>Rice</button>
+      <button type="button" data-i="9"><b>10</b>Release</button>
+      <button type="button" data-i="10"><b>11</b>Thicken</button>
+      <button type="button" data-i="11"><b>12</b>Serve</button>
     </nav>
   </div>
 </header>
@@ -196,30 +205,33 @@ button{font:inherit;cursor:pointer}
         <li><label><input type="checkbox" id="i5"><span><b>1 tbsp</b>fresh ginger, grated</span></label></li>
         <li><label><input type="checkbox" id="i6"><span><b>1</b>red bell pepper, sliced</span></label></li>
         <li><label><input type="checkbox" id="i7"><span><b>1 can (13.5 oz / 400 ml)</b>coconut milk</span></label></li>
-        <li><label><input type="checkbox" id="i8"><span><b>1 tbsp</b>curry powder</span></label></li>
-        <li><label><input type="checkbox" id="i9"><span><b>1 tsp</b>turmeric</span></label></li>
-        <li><label><input type="checkbox" id="i10"><span><b>½ tsp</b>paprika</span></label></li>
-        <li><label><input type="checkbox" id="i11"><span><b>½ tsp</b>chili flakes (optional)</span></label></li>
-        <li><label><input type="checkbox" id="i12"><span><b>½ tsp</b>salt, adjust to taste</span></label></li>
-        <li><label><input type="checkbox" id="i13"><span><b>½ tsp</b>black pepper</span></label></li>
-        <li><label><input type="checkbox" id="i14"><span><b>1 tbsp</b>lemon or lime juice</span></label></li>
+        <li><label><input type="checkbox" id="i8"><span><b>½ cup</b>chicken broth or water</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>1 tbsp</b>curry powder</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>1 tsp</b>turmeric</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>½ tsp</b>paprika</span></label></li>
+        <li><label><input type="checkbox" id="i12"><span><b>½ tsp</b>chili flakes (optional)</span></label></li>
+        <li><label><input type="checkbox" id="i13"><span><b>½ tsp</b>salt, adjust to taste</span></label></li>
+        <li><label><input type="checkbox" id="i14"><span><b>½ tsp</b>black pepper</span></label></li>
+        <li><label><input type="checkbox" id="i15"><span><b>1 tbsp</b>lemon or lime juice</span></label></li>
         <li class="grp">For the rice</li>
-        <li><label><input type="checkbox" id="i15"><span><b>1½ cups</b>basmati rice</span></label></li>
-        <li><label><input type="checkbox" id="i16"><span><b>2¼ cups</b>water</span></label></li>
-        <li><label><input type="checkbox" id="i17"><span><b>1 tbsp</b>butter</span></label></li>
-        <li><label><input type="checkbox" id="i18"><span><b>½ tsp</b>salt</span></label></li>
+        <li><label><input type="checkbox" id="i16"><span><b>1½ cups</b>basmati rice</span></label></li>
+        <li><label><input type="checkbox" id="i17"><span><b>2¼ cups</b>water</span></label></li>
+        <li><label><input type="checkbox" id="i18"><span><b>1 tbsp</b>butter</span></label></li>
+        <li><label><input type="checkbox" id="i19"><span><b>½ tsp</b>salt</span></label></li>
         <li class="grp">To serve</li>
-        <li><label><input type="checkbox" id="i19"><span><b>A handful</b>fresh cilantro or parsley</span></label></li>
-        <li><label><input type="checkbox" id="i20"><span><b>Some</b>fresh cucumber slices</span></label></li>
-        <li><label><input type="checkbox" id="i21"><span><b>Some</b>extra red bell pepper slices</span></label></li>
+        <li><label><input type="checkbox" id="i20"><span><b>A handful</b>fresh cilantro or parsley</span></label></li>
+        <li><label><input type="checkbox" id="i21"><span><b>Some</b>fresh cucumber slices</span></label></li>
+        <li><label><input type="checkbox" id="i22"><span><b>Some</b>extra red bell pepper slices</span></label></li>
       </ul>
     </div>
     <div class="notes">
       <h2>Notes</h2>
-      <div class="note"><h3>Start the rice first</h3><p>The rice takes about 20 minutes including its rest, about the same as the curry. Get it on the heat, then make the curry while it cooks.</p></div>
-      <div class="note"><h3>Sear, don't cook through</h3><p>The chicken only needs to be lightly golden when it comes out of the pan. It finishes cooking in the sauce. It's done when there's no pink inside, or 165°F / 74°C on a thermometer.</p></div>
+      <div class="note"><h3>Rice while it pressure cooks</h3><p>Rinse and start the rice on the stove once the lid is locked. It takes about 20 minutes including its rest, so it's ready around when the pressure has come down.</p></div>
+      <div class="note"><h3>Avoiding the Burn message</h3><p>Scrape up every browned bit after you pour in the broth, and pour the coconut milk over the chicken without stirring. Thick coconut milk sitting on the bottom of the pot is what usually sets off the Burn warning.</p></div>
+      <div class="note"><h3>Is it done?</h3><p>The chicken should read 165°F / 74°C in the thickest part. If it's under, lock the lid, pressure cook 2 more minutes and quick release. Very thick breasts may need 10 minutes instead of 8.</p></div>
+      <div class="note"><h3>Pepper goes in last</h3><p>The bell pepper is added after pressure cooking so it keeps a little bite. Under pressure it would turn soft.</p></div>
       <div class="note"><h3>Heat level</h3><p>The chili flakes are optional. Leave them out for a mild curry, or add a pinch more for heat.</p></div>
-      <div class="note"><h3>Source</h3><p>Creamy Coconut Curry Chicken with Rice, shared by @gummy-tart-494 on ReciMe.</p></div>
+      <div class="note"><h3>Source</h3><p>Creamy Coconut Curry Chicken with Rice, shared by @gummy-tart-494 on ReciMe. Adapted here for the Instant Pot.</p></div>
     </div>
   </div>
 </section>
@@ -227,18 +239,20 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const S=[
-{t:"Rinse the rice",d:"Rinse the basmati rice in a bowl or sieve, swirling and changing the water, until it runs clear.",c:"clear water, not cloudy",n:["1½ cups basmati rice","Bowl or sieve"]},
-{t:"Cook the rice",d:"Add the rice, water, salt and butter to a pot. Bring to a boil, then cover, turn the heat to low and cook 12–15 minutes. Leave it covered to rest 5 minutes, then fluff with a fork.",c:"the water absorbed and little steam holes on top",n:["2¼ cups water","1 tbsp butter","½ tsp salt","Pot with a lid"],tm:{l:"Rice",m:12,note:"12–15 min on low, then rest 5. Start the curry now."}},
 {t:"Season the chicken",d:"Season both sides of the chicken with the salt, pepper and paprika.",c:"an even coating on both sides",n:["3–4 chicken breasts","½ tsp salt","½ tsp black pepper","½ tsp paprika"]},
-{t:"Sear the chicken",d:"Heat the olive oil and butter in a large skillet over medium heat. Sear the chicken 4–5 minutes per side until lightly golden. It doesn't need to be cooked through. Set it aside on a plate.",c:"lightly golden on both sides",n:["1 tbsp olive oil","1 tbsp butter","Large skillet","Plate"],tm:{l:"Chicken, first side",m:5,note:"4–5 min per side. Start it again for the second side."}},
-{t:"Soften the onion",d:"In the same skillet, cook the onion 2–3 minutes.",c:"onion softened and turning translucent",n:["1 onion, finely chopped"],tm:{l:"Onion",m:2,note:"2–3 min."}},
-{t:"Garlic, ginger and pepper",d:"Add the garlic, ginger and red bell pepper. Sauté 1 minute.",c:"fragrant, the garlic not browned",n:["3 cloves garlic, minced","1 tbsp grated ginger","1 red bell pepper, sliced"],tm:{l:"Garlic and ginger",m:1,note:"1 min."}},
-{t:"Stir in the spices",d:"Stir in the curry powder, turmeric and chili flakes.",c:"everything coated golden yellow and smelling toasty",n:["1 tbsp curry powder","1 tsp turmeric","½ tsp chili flakes (optional)"]},
-{t:"Coconut milk and lime",d:"Pour in the coconut milk and mix well. Stir in the lemon or lime juice.",c:"a smooth, creamy yellow sauce",n:["1 can (13.5 oz) coconut milk","1 tbsp lemon or lime juice"]},
-{t:"Simmer with the chicken",d:"Put the chicken back in the pan. Simmer 10–12 minutes, until the sauce thickens and the chicken is cooked through.",c:"a thicker sauce and no pink inside the chicken (165°F / 74°C)",n:["Seared chicken"],tm:{l:"Simmering",m:10,note:"10–12 min. Check at 10."}},
+{t:"Sear on Sauté",d:"Set the Instant Pot to Sauté. Add the olive oil and butter, and once the butter melts, sear the chicken 4–5 minutes per side until lightly golden, in two batches if it doesn't fit flat. It doesn't need to be cooked through. Set it aside on a plate.",c:"lightly golden on both sides",n:["1 tbsp olive oil","1 tbsp butter","Sauté setting","Plate"],tm:{l:"Chicken, first side",m:5,note:"4–5 min per side. Start it again for the second side."}},
+{t:"Soften the onion",d:"Still on Sauté, cook the onion in the drippings for 2–3 minutes.",c:"onion softened and turning translucent",n:["1 onion, finely chopped"],tm:{l:"Onion",m:2,note:"2–3 min."}},
+{t:"Garlic and ginger",d:"Add the garlic and ginger and sauté 1 minute. Keep the bell pepper for the end.",c:"fragrant, the garlic not browned",n:["3 cloves garlic, minced","1 tbsp grated ginger"],tm:{l:"Garlic and ginger",m:1,note:"1 min."}},
+{t:"Stir in the spices",d:"Stir in the curry powder, turmeric and chili flakes for about 30 seconds, then press Cancel.",c:"everything coated golden yellow and smelling toasty",n:["1 tbsp curry powder","1 tsp turmeric","½ tsp chili flakes (optional)"]},
+{t:"Broth, chicken, coconut milk",d:"Pour in the ½ cup broth and scrape the bottom of the pot until nothing is stuck. Lay the chicken back in with any juices from the plate. Pour the coconut milk over the top and don't stir.",c:"a clean pot bottom, with the coconut milk sitting on top of the chicken",n:["½ cup chicken broth or water","1 can (13.5 oz) coconut milk","Seared chicken","Wooden spoon"]},
+{t:"Pressure cook",d:"Lock the lid and set the valve to Sealing. Cook on High Pressure for 8 minutes. It takes about 10 minutes to come up to pressure first, so start the rice now.",c:"the float valve popping up, then the 8 min countdown",n:["Lid on","Valve to Sealing","High Pressure, 8 min"]},
+{t:"Rinse the rice",d:"While the curry cooks, rinse the basmati rice in a bowl or sieve, swirling and changing the water, until it runs clear.",c:"clear water, not cloudy",n:["1½ cups basmati rice","Bowl or sieve"]},
+{t:"Cook the rice",d:"Add the rice, water, salt and butter to a pot on the stove. Bring to a boil, then cover, turn the heat to low and cook 12–15 minutes. Leave it covered to rest 5 minutes, then fluff with a fork.",c:"the water absorbed and little steam holes on top",n:["2¼ cups water","1 tbsp butter","½ tsp salt","Pot with a lid"],tm:{l:"Rice",m:12,note:"12–15 min on low, then rest 5."}},
+{t:"Natural release",d:"When the 8 minutes are up, let the pressure come down on its own for 10 minutes. Then turn the valve to Venting to let out any steam left and open the lid.",c:"the float valve dropping before you open the lid",n:["Hands off 10 min","Valve to Venting"]},
+{t:"Pepper, lime and thicken",d:"Lift the chicken onto a board and check it reads 165°F / 74°C. Set the pot to Sauté, add the bell pepper and simmer 3–5 minutes, stirring, until the sauce thickens and the pepper is just tender. Press Cancel, stir in the lemon or lime juice, then slice the chicken and put it back in the sauce.",c:"a thicker sauce and no pink inside the chicken (165°F / 74°C)",n:["1 red bell pepper, sliced","1 tbsp lemon or lime juice","Sauté setting","Thermometer"],tm:{l:"Thickening",m:4,note:"3–5 min, stirring."}},
 {t:"Serve",d:"Plate the chicken in the curry sauce with a scoop of fluffy rice. Add cucumber and extra pepper slices on the side, and top with cilantro or parsley.",c:"creamy sauce, fluffy rice, fresh green on top",n:["Cooked rice","Cucumber slices","Extra pepper slices","Cilantro or parsley"]}
 ];
-const V={rbowl:[1],pot:[2],board:[3],spk:[3],pan:[4,5,6,7,8,9],oil:[4,5,6,7],liq:[8,9],oni:[5,6,7,8,9],gar:[6,7,8,9],gin:[6,7,8,9],pep:[6,7,8,9],yel:[7],spice:[7],sbub:[4,5,6],boil:[9],butter:[4],chick:[4,9],pour:[8],lime:[8],warm:[5,6,7,8],steam:[9,10],plate:[10]};
+const V={board:[1],spk:[1],ip:[2,3,4,5,6,7,10,11],oil:[2,3,4,5],butter:[2],chick:[2,6,11],sbub:[2,3,4],oni:[3,4,5,6,11],gar:[4,5,6,11],gin:[4,5,6,11],yel:[5],spice:[5],warm:[3,4,5],liq:[6,11],pour:[6],lid:[7,10],rbowl:[8],rpot:[9],pep:[11],boil:[11],lime:[11],steam:[11,12],plate:[12]};
 const $=id=>document.getElementById(id);
 const sv=$("scene");
 let seed=31;
@@ -259,14 +273,14 @@ const pstrip=`<path d="M-16 2Q0 -8 16 2" stroke="#b8200f" stroke-width="7" fill=
 const cil=s=>`<g transform="scale(${s||1})"><path d="M0 0L-10 7" stroke="#5c8f3e" stroke-width="1.3"/><circle cx="-4" cy="0" r="4.4" fill="#3c7a34"/><circle cx="3" cy="-3.4" r="4.4" fill="#4a8c3d"/><circle cx="3.4" cy="3.6" r="4.4" fill="#356f2f"/></g>`;
 const cuke=p=>`<g ${at(p[0],p[1],p[2])}><circle r="22" fill="#2f6b2e"/><circle r="19" fill="#cfe5a8"/><circle r="10" fill="#e3efc4"/>${[0,60,120,180,240,300].map(a=>`<ellipse rx="1.6" ry="3" fill="#f6f9e8" transform="rotate(${a}) translate(0 -6)"/>`).join("")}</g>`;
 const CX=250,CY=225;
-let h=`<defs><radialGradient id="iron" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3c3c3e"/><stop offset="1" stop-color="#141415"/></radialGradient><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="steel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef1f2"/><stop offset="1" stop-color="#a3abb0"/></radialGradient><radialGradient id="inpot" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#b8c0c4"/><stop offset="1" stop-color="#7d868b"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient></defs>`;
+let h=`<defs><radialGradient id="iron" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3c3c3e"/><stop offset="1" stop-color="#141415"/></radialGradient><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="steel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef1f2"/><stop offset="1" stop-color="#a3abb0"/></radialGradient><radialGradient id="inpot" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#b8c0c4"/><stop offset="1" stop-color="#7d868b"/></radialGradient><radialGradient id="steelin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#d4d8dc"/><stop offset="1" stop-color="#8f959b"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient></defs>`;
 /* rinsing bowl */
 let rb=`<g id="g-rbowl" class="L"><circle cx="${CX+8}" cy="${CY+12}" r="178" fill="#000" opacity=".18"/><circle cx="${CX}" cy="${CY}" r="178" fill="url(#dish)"/><circle cx="${CX}" cy="${CY}" r="150" fill="#5f7f96" stroke="#e2ddd3" stroke-width="2"/>`;
 rb+=disc(170,128,CX,CY,9).map(p=>fall(p,grain([0,0,p[2]]),.1,1.2)).join("");
 rb+=`<circle id="wat" cx="${CX}" cy="${CY}" r="146"/><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24a90 90 0 1 1 -110 -40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g></g><ellipse cx="${CX-55}" cy="${CY-70}" rx="58" ry="22" fill="#fff" opacity=".3"/></g>`;
 h+=rb;
 /* rice pot */
-let pt=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="182" ry="180" fill="#000" opacity=".18"/><rect x="${CX-222}" y="${CY-16}" width="60" height="32" rx="12" fill="#2b2b2e"/><rect x="${CX+162}" y="${CY-16}" width="60" height="32" rx="12" fill="#2b2b2e"/><circle cx="${CX}" cy="${CY}" r="172" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="158" fill="url(#inpot)"/><circle cx="${CX}" cy="${CY}" r="150" fill="#dfecef" opacity=".9"/>`;
+let pt=`<g id="g-rpot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="182" ry="180" fill="#000" opacity=".18"/><rect x="${CX-222}" y="${CY-16}" width="60" height="32" rx="12" fill="#2b2b2e"/><rect x="${CX+162}" y="${CY-16}" width="60" height="32" rx="12" fill="#2b2b2e"/><circle cx="${CX}" cy="${CY}" r="172" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="158" fill="url(#inpot)"/><circle cx="${CX}" cy="${CY}" r="150" fill="#dfecef" opacity=".9"/>`;
 pt+=disc(180,138,CX,CY,9).map(p=>fall(p,grain([0,0,p[2]]),.1,1)).join("");
 pt+=`<g transform="translate(${CX} ${CY})"><g class="melt"><rect x="-24" y="-16" width="48" height="32" rx="5" fill="#f2d36a"/><rect x="-24" y="-16" width="48" height="9" rx="5" fill="#f9e7a3"/></g></g>`;
 pt+=disc(26,140,CX,CY,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff" stroke-width="1.5" ${dl(0,1.3)}/>`).join("");
@@ -284,7 +298,7 @@ bd+=BCK.map(p=>`<g ${at(p[0],p[1],p[2])}><g transform="scale(1.35)"><path class=
 h+=bd;
 h+=`<g id="g-spk" class="L">${BCK.map(c=>{let s="";for(let i=0;i<16;i++){const p=[c[0]-16+rnd()*32,c[1]-44+rnd()*88,rnd()*360];s+=fall(p,`<circle r="2" fill="${SPC[i%4]}"/>`,.2,2.4)}return s}).join("")}</g>`;
 /* skillet */
-h+=`<g id="g-pan" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="182" ry="180" fill="#000" opacity=".18"/><path d="M405 210L582 198Q596 222 582 246L405 240Z" fill="#2b2b2e"/><path d="M420 214L575 205" stroke="#55555a" stroke-width="2"/><circle cx="582" cy="222" r="6" fill="#5c7952" opacity=".6"/><circle cx="${CX}" cy="${CY}" r="178" fill="#232325"/><circle cx="${CX}" cy="${CY}" r="162" fill="url(#iron)"/><path d="M${CX-150} ${CY-70}A166 166 0 0 1 ${CX+40} ${CY-162}" stroke="#6c6c70" stroke-width="3" fill="none" opacity=".8"/></g>`;
+h+=`<g id="g-ip" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="200" ry="198" fill="#000" opacity=".2"/><rect x="${CX-218}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX+174}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX-64}" y="${CY+168}" width="128" height="44" rx="12" fill="#1b1b1d"/><rect x="${CX-30}" y="${CY+186}" width="60" height="16" rx="4" fill="#e09a35" opacity=".9"/><circle cx="${CX}" cy="${CY}" r="192" fill="#262628"/><circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="#3c3c40" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="170" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="156" fill="url(#steelin)"/>${[120,90,60].map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-width="1" opacity=".18"/>`).join("")}<path d="M${CX-140} ${CY-80}A162 162 0 0 1 ${CX-10} ${CY-162}" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></g>`;
 h+=`<g id="g-oil" class="L"><circle cx="${CX+8}" cy="${CY+6}" r="128" fill="#e8c67a" opacity=".22"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
 h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="152"/><ellipse cx="${CX-50}" cy="${CY-60}" rx="60" ry="26" fill="#fff" opacity=".14"/></g>`;
 h+=`<g id="g-oni" class="L">${disc(44,128,CX,CY,16).map(p=>fall(p,onion,.1,1.2)).join("")}</g>`;
@@ -300,6 +314,13 @@ h+=`<g id="g-butter" class="L"><g transform="translate(${CX+40} ${CY-10})"><g cl
 const PCK=[[CX-62,CY-60,25],[CX+64,CY-55,-20],[CX-60,CY+62,-15],[CX+66,CY+60,20]];
 h+=`<g id="g-chick" class="L">${PCK.map(p=>fall(p,chick([0,0,0],1.45,"ck",1),1.2,.8)).join("")}</g>`;
 h+=`<g id="g-pour" class="L"><g class="swirlw" opacity="0"><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/></g></g></g><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#f8f2e4" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+let lid=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX}" cy="${CY}" r="188" fill="#2f2f33"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#45454a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="96" fill="#38383c"/><path d="M${CX-130} ${CY-110}A176 176 0 0 1 ${CX-10} ${CY-176}" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+lid+=`<rect x="${CX-110}" y="${CY+110}" width="220" height="34" rx="17" fill="#232326"/>`;
+lid+=`<circle cx="${CX+88}" cy="${CY-92}" r="30" fill="#1c1c1e"/><rect x="${CX+76}" y="${CY-118}" width="24" height="52" rx="8" fill="#4a4a4f" transform="rotate(35 ${CX+88} ${CY-92})"/><circle cx="${CX+88}" cy="${CY-92}" r="7" fill="#e09a35"/>`;
+lid+=`<circle cx="${CX-64}" cy="${CY-112}" r="10" fill="#c9cdd1"/><circle class="pin" cx="${CX-64}" cy="${CY-112}" r="4.5" fill="#c8321c"/>`;
+lid+=`<circle class="press" cx="${CX}" cy="${CY}" r="168" fill="none" stroke="#e09a35" stroke-width="6" stroke-linecap="round" transform="rotate(-90 ${CX} ${CY})"/>`;
+lid+=[0,.5,1].map(d=>`<circle class="vsteam" style="animation-delay:${7+d}s" cx="${CX+96}" cy="${CY-104}" r="16" fill="#fff"/>`).join("");
+h+=lid+`</g></g>`;
 const LX=522,LY=88;
 h+=`<g id="g-lime" class="L"><circle cx="${LX+4}" cy="${LY+6}" r="44" fill="#000" opacity=".15"/><circle cx="${LX}" cy="${LY}" r="44" fill="#5f8f25"/><circle cx="${LX}" cy="${LY}" r="38" fill="#e8f2b8"/><circle cx="${LX}" cy="${LY}" r="34" fill="#c4de6c"/>${[0,45,90,135].map(a=>`<path d="M${LX-34} ${LY}H${LX+34}" transform="rotate(${a} ${LX} ${LY})" stroke="#e8f2b8" stroke-width="2.5"/>`).join("")}<circle cx="${LX}" cy="${LY}" r="5" fill="#e8f2b8"/></g>`;
 const WX=528,WY=382;
@@ -341,7 +362,7 @@ function go(i,auto){
   if(play)strip[cur].classList.add("run");
   if(!auto)stop();
   const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
-  store("curry-step",cur);
+  store("curry-ip-step",cur);
 }
 function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
 function start(){
@@ -376,10 +397,10 @@ $("play").addEventListener("click",()=>play?stop():start());
 strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const boxes=[...document.querySelectorAll("#ing input")];
-let saved=[];try{saved=JSON.parse(load("curry-ing")||"[]")}catch(e){}
-boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("curry-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+let saved=[];try{saved=JSON.parse(load("curry-ip-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("curry-ip-ing",JSON.stringify(boxes.map(x=>x.checked))))});
 if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
-else go(+load("curry-step")||0);
+else go(+load("curry-ip-step")||0);
 }
 </script>
 <script src="../portions.js"></script>

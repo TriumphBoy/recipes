@@ -4,7 +4,8 @@
    this script adds the Measure and Temp buttons when the page has something to convert.
    It rewrites: the <b> amount of each ingredient in #ing, the "Serves N" line,
    the step text (#cd), the step's "need" chips (#cl), the "Look for" cue (#cc)
-   and the notes. Portions scale amounts only, never times or temperatures. */
+   and the notes. Portions scale amounts only, never times or temperatures.
+   It also adds a Print button at the top right of the header (see "print" below). */
 (() => {
   const box = document.getElementById("portions");
   const list = document.getElementById("ing");
@@ -229,4 +230,79 @@
   st.m = hasMeasure && (sm === "us" || sm === "metric") ? sm : null;
   st.t = hasTemp && (stt === "F" || stt === "C") ? stt : null;
   apply();
+
+  /* ---------- print ---------- */
+  // A Print button at the top right of the header. The printout shows the title,
+  // ingredients, every step written out (in the portions and units picked) and the notes,
+  // without the animation, buttons or timers.
+  const home = document.querySelector(".hero .home");
+  if (home) {
+    const row = document.createElement("div");
+    row.className = "toprow";
+    home.before(row);
+    row.appendChild(home);
+    const pb = document.createElement("button");
+    pb.type = "button"; pb.className = "printbtn"; pb.textContent = "Print";
+    pb.setAttribute("aria-label", "Print this recipe");
+    row.appendChild(pb);
+    pb.addEventListener("click", () => window.print());
+  }
+  // The steps live in the page's own script as "const S=[ ... ];" (inside a block, so not global).
+  let steps = null;
+  try {
+    const m = stepsSrc.match(/(?:^|\n)const S=(\[[\s\S]*?\n\]);/);
+    if (m) steps = Function('"use strict";return ' + m[1])();
+    if (!Array.isArray(steps)) steps = null;
+  } catch (e) { steps = null; }
+  const ingCol = list.closest(".cols > *") || list.parentElement;
+  let ps = null;
+  if (steps && ingCol) {
+    ps = document.createElement("div");
+    ps.className = "psteps";
+    ingCol.after(ps);
+  }
+  const buildPrint = () => {
+    if (!ps) return;
+    ps.innerHTML = "<h2>Steps</h2><ol></ol>";
+    const ol = ps.querySelector("ol");
+    steps.forEach(x => {
+      const li = document.createElement("li");
+      const h = document.createElement("b"); h.textContent = x.t || "";
+      const d = document.createElement("span"); d.textContent = render(x.d || "", scaleStep);
+      li.append(h, d);
+      ol.appendChild(li);
+    });
+  };
+  buildPrint();
+  addEventListener("beforeprint", buildPrint);
+  const pcss = document.createElement("style");
+  pcss.textContent = `
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.toprow .home{margin-bottom:0}
+.printbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:rgba(255,255,255,.12);color:inherit;cursor:pointer}
+.printbtn::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat;--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M6 14h12v7H6z'/%3E%3C/svg%3E")}
+.printbtn:hover{background:rgba(255,255,255,.22)}
+.psteps{display:none}
+@media print{
+  :root{color-scheme:light}
+  @page{margin:16mm}
+  body{background:#fff!important;color:#111!important;font-size:12pt}
+  .band{padding:0 0 14pt!important}
+  .hero{background:none!important;color:#111!important}
+  .hero .top{margin-bottom:10pt}
+  .hero .top p{color:#333!important}
+  .toprow,.portions,.stage,.strip,.ing input,.mut{display:none!important}
+  .cols{display:block!important}
+  .cols h2,.psteps h2{font-size:18pt;margin:14pt 0 6pt}
+  .ing label{min-height:0;padding:3pt 0}
+  .ing input:checked+span{opacity:1;text-decoration:none}
+  .psteps{display:block}
+  .psteps ol{margin:0;padding-left:20pt}
+  .psteps li{margin:0 0 8pt;break-inside:avoid}
+  .psteps li b{display:block}
+  .notes{margin-top:14pt}
+  .note{background:none!important;border:1px solid #ccc;break-inside:avoid}
+  a{color:inherit}
+}`;
+  document.head.appendChild(pcss);
 })();

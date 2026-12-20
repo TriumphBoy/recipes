@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>French Onion Soup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and hearty (companion to the minestrone and lemon chicken orzo pages)
+   IDEA a recipe card propped beside the stove, a flame-orange Dutch oven seen from above
+   PICTURE an animated top-down scene that changes with every step: cutting board first, gratinéed bowl last
+   COLOUR sage-green ground, flame-orange enamel, caramel onions, deep brown broth, toast gold, Gruyère cream
+   TYPE Young Serif display + Figtree text
+   LAYOUT laptop: title across, scene left, step card right, step strip under; phone: title, scene, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+#scene .fall,#scene .steam,#scene .bub,#liq,#scene .lift{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+#scene[data-s="4"] #g-jam.on{transition:opacity 6s 1s}
+.oni{stroke:#9a5a22}
+#scene[data-s="3"] .oni{stroke:#f3ead0}
+#scene[data-s="4"] .oni{animation:oni 6s 1s ease-in both}
+@keyframes oni{0%{stroke:#f3ead0}45%{stroke:#d9a654}100%{stroke:#9a5a22}}
+.pat{animation:melt 4s .6s ease-in forwards}
+@keyframes melt{to{transform:scale(.25);opacity:0}}
+#liq{fill:#7a3e17}
+#scene[data-s="6"] #liq{fill:#d8b25e;opacity:.7;animation:spread 2.4s ease-out both}
+#scene[data-s="7"] #liq{animation:spread 2.4s ease-out both,mix 6s 1s ease-in both}
+@keyframes spread{from{transform:scale(.12)}to{transform:none}}
+@keyframes mix{from{fill:#b98a45}to{fill:#7a3e17}}
+.pour{stroke-dasharray:260;stroke-dashoffset:260}
+#scene[data-s="6"] #g-pw .pour,#scene[data-s="7"] #g-ps .pour{animation:pour 3s ease-in-out forwards}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+.bread{fill:#f3dfa6}
+#scene[data-s="8"] .bread{animation:toast 6s 1s ease-in both}
+#scene[data-s="9"] .bread,#scene[data-s="10"] .bread,#scene[data-s="11"] .bread{fill:#dca556}
+@keyframes toast{from{fill:#f3dfa6}to{fill:#dca556}}
+.chz{fill:#f2df9a}
+#scene[data-s="11"] .chz{animation:broil 5s 1.6s ease-in both}
+@keyframes broil{from{fill:#f7ecc0}to{fill:#e0a646}}
+.spot{opacity:0}
+#scene[data-s="11"] .spot{animation:spot 4s 3s ease-in both}
+@keyframes spot{to{opacity:.85}}
+#scene[data-s="1"] #g-board .fall,#scene[data-s="2"] #g-butter .fall,#scene[data-s="3"] #g-oni .fall,#scene[data-s="3"] #g-herb .fall,#scene[data-s="5"] #g-flour .fall,#scene[data-s="8"] #g-sheet .fall,#scene[data-s="10"] #g-top .fall,#scene[data-s="11"] #g-chz .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+#scene[data-s="9"] #g-herb .lift{animation:lift 1.6s .4s ease-in forwards}
+@keyframes lift{to{transform:translate(160px,-260px);opacity:0}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>French onion soup</h1>
+      <p>Serves 6. Under 2 hours. Onions cooked slowly in butter until deep golden, simmered in beef stock and white wine, then topped with toasted baguette and Gruyère and broiled until bubbly.</p>
+    </div>
+    <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 11</div>
+        <h2 id="ct">Prep</h2>
+        <p id="cd"></p>
+        <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Prep</button>
+      <button type="button" data-i="1"><b>2</b>Butter</button>
+      <button type="button" data-i="2"><b>3</b>Onions in</button>
+      <button type="button" data-i="3"><b>4</b>Brown</button>
+      <button type="button" data-i="4"><b>5</b>Flour</button>
+      <button type="button" data-i="5"><b>6</b>Wine</button>
+      <button type="button" data-i="6"><b>7</b>Simmer</button>
+      <button type="button" data-i="7"><b>8</b>Toast</button>
+      <button type="button" data-i="8"><b>9</b>Herbs out</button>
+      <button type="button" data-i="9"><b>10</b>Bowls</button>
+      <button type="button" data-i="10"><b>11</b>Broil</button>
+    </nav>
+  </div>
+</header>
+
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">Soup</li>
+        <li><label><input type="checkbox" id="i0"><span><b>¼ cup (60 ml)</b>unsalted butter</span></label></li>
+        <li><label><input type="checkbox" id="i1"><span><b>2 lb (1 kg)</b>medium onions, thinly sliced</span></label></li>
+        <li><label><input type="checkbox" id="i2"><span><b>3 sprigs</b>fresh thyme</span></label></li>
+        <li><label><input type="checkbox" id="i3"><span><b>2</b>bay leaves</span></label></li>
+        <li><label><input type="checkbox" id="i4"><span><b>¾ tsp</b>salt</span></label></li>
+        <li><label><input type="checkbox" id="i5"><span><b>2 tsp</b>all-purpose flour</span></label></li>
+        <li><label><input type="checkbox" id="i6"><span><b>¾ cup (175 ml)</b>white wine</span></label></li>
+        <li><label><input type="checkbox" id="i7"><span><b>4 cups (1 L)</b>beef stock</span></label></li>
+        <li><label><input type="checkbox" id="i8"><span><b>1½ cups (375 ml)</b>water</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>½ tsp</b>black pepper</span></label></li>
+        <li class="grp">Topping</li>
+        <li><label><input type="checkbox" id="i10"><span><b>6 slices</b>baguette, ½ inch (1.5 cm) thick</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>1½ cups (375 ml)</b>shredded Gruyère</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Don't rush the onions</h3><p>The 45 minutes of slow browning is where all the flavour comes from. Stir often, and turn the heat down a little if the onions start to catch before they're soft.</p></div>
+      <div class="note"><h3>Broiling</h3><p>Use ovenproof bowls and stand them on a baking sheet so they're easy to move. Watch them closely: the cheese goes from bubbly to burnt in under a minute.</p></div>
+      <div class="note"><h3>Make ahead</h3><p>Serve it as a starter or a main. The soup freezes well on its own; add the toast and cheese when you reheat it.</p></div>
+      <div class="note"><h3>Source</h3><p>French Onion Soup from <a href="https://www.lecreuset.ca/en_CA/french-onion-soup/LCRCA-0070.html">Le Creuset Canada</a>, made in their round Dutch oven and served in their French onion soup bowls.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Prep",d:"Peel the onions, cut them in half and slice them thinly. Have the thyme sprigs and bay leaves ready.",c:"a big pile of thin onion half-moons",n:["2 lb medium onions","3 sprigs fresh thyme","2 bay leaves","Cutting board"]},
+{t:"Melt the butter",d:"Melt ¼ cup unsalted butter in a Dutch oven over medium heat.",c:"the butter melted and gently foaming",n:["¼ cup unsalted butter","Dutch oven"]},
+{t:"Add the onions",d:"Add the sliced onions, 3 sprigs thyme, 2 bay leaves and ¾ tsp salt. Stir to coat the onions in the butter.",c:"every onion slice glossy with butter",n:["Sliced onions","3 sprigs thyme","2 bay leaves","¾ tsp salt","Wooden spoon"]},
+{t:"Brown the onions",d:"Cook uncovered, stirring often, until the onions are very soft and deep golden brown, about 45 minutes. Turn the heat down a little if they start to catch.",c:"soft, jammy onions the colour of caramel",n:["Wooden spoon"],tm:{l:"Onions",m:45,note:"About 45 min. Stir often."}},
+{t:"Stir in the flour",d:"Sprinkle 2 tsp all-purpose flour over the onions and stir for 1 to 2 minutes.",c:"no dry flour left, just coated onions",n:["2 tsp all-purpose flour"],tm:{l:"Flour",m:2,note:"1 to 2 min."}},
+{t:"Add the wine",d:"Pour in ¾ cup white wine and cook for 2 to 4 minutes, scraping up the brown bits from the bottom of the pot.",c:"the wine bubbling and reduced a little",n:["¾ cup white wine"],tm:{l:"Wine",m:4,note:"2 to 4 min."}},
+{t:"Stock and simmer",d:"Add 4 cups beef stock, 1½ cups water and ½ tsp black pepper. Simmer uncovered, stirring now and then, for about 30 minutes.",c:"small, steady bubbles in a rich brown broth",n:["4 cups beef stock","1½ cups water","½ tsp black pepper"],tm:{l:"Simmer",m:30,note:"About 30 min."}},
+{t:"Toast the bread",d:"While the soup simmers, heat the oven to 350°F (180°C). Toast 6 baguette slices on a baking sheet until dry, about 15 minutes. Then switch the oven to broil.",c:"toasts dry and crisp all the way through",n:["Oven at 350°F (180°C)","6 slices baguette","Baking sheet"],tm:{l:"Toast",m:15,note:"About 15 min at 350°F (180°C)."}},
+{t:"Take out the herbs",d:"Fish out the thyme sprigs and the bay leaves, and taste the soup for salt.",c:"no thyme stems or bay leaves left in the pot",n:["Tongs or a spoon"]},
+{t:"Ladle and top",d:"Ladle the soup into ovenproof bowls set on a baking sheet, and lay a toast on top of each.",c:"a toast floating on every bowl",n:["Ovenproof soup bowls","Baking sheet","Ladle","Toasts"]},
+{t:"Cheese and broil",d:"Pile 1½ cups shredded Gruyère over the toasts and broil until melted and bubbly, 1 to 2 minutes. Watch closely.",c:"golden, bubbling cheese with a few brown spots",n:["1½ cups shredded Gruyère","Oven mitts"],tm:{l:"Broil",m:2,note:"1 to 2 min. Watch closely."}}
+];
+const V={board:[1],pot:[2,3,4,5,6,7,9],butter:[2],glint:[2,3],jam:[4,5,6],liq:[6,7,9],oni:[3,4,5,6,7,9],herb:[3,4,5,6,7,9],flour:[5],pw:[6],ps:[7],bub:[6,7,9],steam:[7,9,10,11],sheet:[8],bowl:[10,11],top:[10,11],chz:[11]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=83;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+/* shapes */
+const strand=(cls,c)=>{const w=8+rnd()*6;return `<path ${cls?`class="${cls}"`:`stroke="${c}"`} d="M${f(-w)} 3Q0 ${f(-6-rnd()*4)} ${f(w)} 3" stroke-width="3.6" fill="none" stroke-linecap="round"/>`};
+const half=`<path d="M-26 0A26 26 0 0 1 26 0Z" fill="#f4ecd6" stroke="#d9c79a" stroke-width="1.4"/><path d="M-18 0A18 18 0 0 1 18 0M-10 0A10 10 0 0 1 10 0" stroke="#d9c79a" stroke-width="1.2" fill="none"/>`;
+const thyme=`<path d="M-24 0Q0 -3 24 0" stroke="#7a6a3c" stroke-width="1.6" fill="none"/>${[-18,-10,-2,6,14,21].map((x,i)=>`<ellipse cx="${x}" cy="${i%2?3:-3}" rx="3" ry="1.8" fill="#5f7d3a"/>`).join("")}`;
+const bay=`<path d="M-17 0Q0 -9 17 0Q0 9 -17 0Z" fill="#6f8f3c" stroke="#4f6c28" stroke-width="1"/><path d="M-15 0H15" stroke="#a7bf72" stroke-width="1"/>`;
+const pat=`<rect class="pat" x="-14" y="-10" width="28" height="20" rx="3" fill="#f7e3a0" stroke="#e5c977" stroke-width="1"/>`;
+const flr=`<circle r="${f(1.2+rnd()*1.4)}" fill="#fbf8f0"/>`;
+const slice=`<ellipse rx="27" ry="20" fill="#c98a3e"/><ellipse class="bread" rx="23" ry="16"/>${[[-8,-4],[6,3],[-2,7],[10,-6],[-12,5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#c9a060" opacity=".6"/>`).join("")}`;
+const CX=258,CY=228;
+let h=`<defs><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="enamel" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f39a3a"/><stop offset="1" stop-color="#b3410f"/></radialGradient><radialGradient id="cream" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8cab0"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient><radialGradient id="tray" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#d9dcdf"/><stop offset="1" stop-color="#9ea4aa"/></radialGradient></defs>`;
+/* cutting board: halved onions, sliced onions, thyme, bay */
+let bd=`<g id="g-board" class="L"><rect x="68" y="92" width="440" height="290" rx="22" fill="#000" opacity=".18"/><rect x="60" y="84" width="440" height="290" rx="22" fill="url(#wood)"/>`;
+for(let i=0;i<9;i++){const y=104+i*30+rnd()*10;bd+=`<path d="M64 ${f(y)}Q190 ${f(y-8+rnd()*16)} 280 ${f(y)}T496 ${f(y+rnd()*6)}" stroke="#a8743f" stroke-width="1.4" fill="none" opacity=".35"/>`}
+bd+=[[130,150,-15],[190,140,20],[120,220,10]].map(p=>fall(p,half,.1,.4)).join("");
+bd+=disc(60,90,320,230,11).map(p=>fall(p,strand(null,"#f1e6c6"),.5,1.2)).join("");
+bd+=[[150,310,-8],[200,330,12],[130,345,4]].map(p=>fall(p,thyme,1.2,.4)).join("");
+bd+=[[430,130,30],[455,165,-20]].map(p=>fall(p,bay,1.4,.3)).join("");
+bd+=`</g>`;
+h+=bd;
+/* Dutch oven, flame orange */
+h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="184" fill="#000" opacity=".18"/>`
+ +`<path d="M${CX-176} ${CY-34}C${CX-236} ${CY-38} ${CX-236} ${CY+38} ${CX-176} ${CY+34}" stroke="#a63c10" stroke-width="16" fill="none" stroke-linecap="round"/>`
+ +`<path d="M${CX+176} ${CY-34}C${CX+236} ${CY-38} ${CX+236} ${CY+38} ${CX+176} ${CY+34}" stroke="#a63c10" stroke-width="16" fill="none" stroke-linecap="round"/>`
+ +`<circle cx="${CX}" cy="${CY}" r="180" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="166" fill="#2a2321"/><circle cx="${CX}" cy="${CY}" r="161" fill="url(#cream)"/>`
+ +`<path d="M${CX-150} ${CY-80}A172 172 0 0 1 ${CX+20} ${CY-172}" stroke="#ffd9b0" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+h+=`<g id="g-glint" class="L"><circle cx="${CX+6}" cy="${CY+6}" r="126" fill="#f0d27a" opacity=".3"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
+h+=`<g id="g-butter" class="L">${[[CX-30,CY-20,10],[CX+40,CY+30,-14],[CX-10,CY+50,30],[CX+30,CY-50,4]].map(p=>fall(p,pat,.1,.6)).join("")}</g>`;
+h+=`<g id="g-jam" class="L"><circle cx="${CX}" cy="${CY}" r="158" fill="#c07733"/><ellipse cx="${CX-50}" cy="${CY-62}" rx="70" ry="28" fill="#fff" opacity=".12"/></g>`;
+h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="156"/><circle cx="${CX}" cy="${CY}" r="156" fill="none" stroke="#5a2a0e" stroke-width="6" opacity=".4"/><ellipse cx="${CX-50}" cy="${CY-62}" rx="62" ry="24" fill="#fff" opacity=".12"/></g>`;
+h+=`<g id="g-oni" class="L">${disc(150,138,CX,CY,10).map(p=>fall(p,strand("oni"),.1,1.4)).join("")}</g>`;
+h+=`<g id="g-herb" class="L">${[[CX-60,CY-40,25],[CX+55,CY+20,-30],[CX-10,CY+70,70]].map(p=>`<g ${at(p[0],p[1],0)}><g class="lift"><g class="fall" ${dl(1.2,.5)} transform="rotate(${p[2]})">${thyme}</g></g></g>`).join("")}${[[CX+20,CY-70,15],[CX-70,CY+40,-40]].map(p=>`<g ${at(p[0],p[1],0)}><g class="lift" style="animation-delay:.9s"><g class="fall" ${dl(1.4,.4)} transform="rotate(${p[2]})">${bay}</g></g></g>`).join("")}</g>`;
+h+=`<g id="g-flour" class="L">${disc(120,130,CX,CY,6).map(p=>fall(p,flr,.1,1.2)).join("")}</g>`;
+h+=`<g id="g-bub" class="L">${disc(26,140,CX,CY,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#e0b47c" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
+h+=`<g id="g-pw" class="L"><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#e6cf86" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/></g>`;
+h+=`<g id="g-ps" class="L"><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#7a3e17" stroke-width="14" fill="none" stroke-linecap="round"/><path class="pour" style="animation-delay:.6s" d="M${CX-50} -10C${CX-50} 60 ${CX-44} 130 ${CX-50} 190" stroke="#dfeaf2" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+h+=`<g id="g-steam" class="L">${[180,225,270,315,355].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+/* baking sheet with six baguette slices */
+let sh=`<g id="g-sheet" class="L"><rect x="88" y="96" width="420" height="290" rx="18" fill="#000" opacity=".18"/><rect x="80" y="88" width="420" height="290" rx="18" fill="url(#tray)"/><rect x="96" y="104" width="388" height="258" rx="10" fill="none" stroke="#868c92" stroke-width="3"/>`;
+[[175,175],[290,175],[405,175],[175,290],[290,290],[405,290]].forEach((p,i)=>{sh+=fall([p[0],p[1],-12+rnd()*24],`<g transform="scale(1.45)">${slice}</g>`,.1+i*.12,.2)});
+sh+=`</g>`;
+h+=sh;
+/* French onion soup bowl, seen from above */
+const PX=292,PY=232;
+let bw=`<g id="g-bowl" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="200" ry="176" fill="#000" opacity=".18"/>`
+ +[-1,1].map(s=>`<ellipse cx="${PX+s*190}" cy="${PY}" rx="34" ry="40" fill="#b3410f"/><ellipse cx="${PX+s*196}" cy="${PY}" rx="14" ry="20" fill="var(--sage2)"/>`).join("")
+ +`<circle cx="${PX}" cy="${PY}" r="172" fill="url(#enamel)"/><circle cx="${PX}" cy="${PY}" r="156" fill="#f1ebe0"/><circle cx="${PX}" cy="${PY}" r="148" fill="#7a3e17"/>`
+ +disc(60,140,PX,PY,12).map(p=>`<g ${at(p[0],p[1],p[2])}>${strand(null,"#9a5a22")}</g>`).join("")
+ +`<ellipse cx="${PX-48}" cy="${PY-58}" rx="56" ry="22" fill="#fff" opacity=".12"/></g>`;
+h+=bw;
+h+=`<g id="g-top" class="L">${fall([PX,PY,-8],`<g transform="scale(3.6)">${slice}</g>`,.3,.1)}</g>`;
+let cz=`<g id="g-chz" class="L">`;
+cz+=fall([PX,PY,0],`<path class="chz" d="${(()=>{let d="";for(let i=0;i<=24;i++){const a=i/24*6.2832,r=112+Math.sin(i*2.3)*10+rnd()*8;d+=(i?"L":"M")+f(r*Math.cos(a))+" "+f(r*.9*Math.sin(a))}return d+"Z"})()}"/>`,.2,0);
+cz+=disc(40,104,PX,PY,12).map(p=>fall(p,`<path class="chz" d="M-9 0Q0 -4 9 0" stroke="#e8cf80" stroke-width="2" fill="none"/>`,.3,.9)).join("");
+cz+=disc(18,96,PX,PY,18).map(p=>`<ellipse class="spot" cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(5+rnd()*7)}" ry="${f(3+rnd()*5)}" fill="#a65e1c" ${dl(3,2)}/>`).join("");
+cz+=disc(14,96,PX,PY,20).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff3c8" stroke-width="1.5" ${dl(2.5,1.3)}/>`).join("");
+cz+=`</g>`;
+h+=cz;
+sv.innerHTML=h;
+
+let cur=0,play=null,ac=null;
+const T=[];
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${s.tm.m} min timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store("onion-soup-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load("onion-soup-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("onion-soup-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(+load("onion-soup-step")||0);
+}
+</script>
+<script src="../portions.js"></script>
+</body>
+</html>

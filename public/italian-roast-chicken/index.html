@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Italian Roast Chicken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and calm (Greg's recipe card)
+   IDEA an herb-rubbed whole chicken sitting on tomatoes, olives and onions in a roasting pan, browning in stages, then carved on a platter, seen from above
+   COLOUR olive green ground, tomato red, golden-brown skin
+   TYPE Young Serif display + Figtree text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13160d);--ink:light-dark(#1f2416,#eceee2);--mut:light-dark(#5a614a,#a9b098);--sage:light-dark(#4f5730,#20230f);--sage2:light-dark(#5f6838,#2a2e17);--card:light-dark(#ffffff,#1b1f12);--line:light-dark(#dde1d0,#373d27);--soft:light-dark(#f0f2e8,#24291a);--amber:#e09a35;--tom:light-dark(#b9341c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+#scene .fall,#scene .steam,#scene .bub,#scene .glow,#scene .drip{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+.pour{stroke-dasharray:260;stroke-dashoffset:260}
+.glow{animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.25}to{opacity:.7}}
+.bub{animation:pop 1.1s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.drip{animation:drip 1.2s ease-in infinite}
+@keyframes drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:.9}100%{transform:translateY(40px);opacity:0}}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+.ck{fill:#f2cfb0}
+#scene[data-s="8"] .ck{animation:b1 6s 1s ease-in both}
+@keyframes b1{from{fill:#f2cfb0}to{fill:#dca468}}
+#scene[data-s="9"] .ck{animation:b2 6s 1s ease-in both}
+@keyframes b2{from{fill:#dca468}to{fill:#b86d34}}
+#scene[data-s="10"] .ck,#scene[data-s="11"] .ck,#scene[data-s="12"] .ck{fill:#b86d34}
+#scene[data-s="1"] #g-dial .fall,#scene[data-s="1"] #g-rpan .fall,#scene[data-s="2"] #g-bowl .fall,#scene[data-s="2"] #g-herb .fall,#scene[data-s="3"] #g-chick .fall,#scene[data-s="3"] #g-rub .fall,#scene[data-s="4"] #g-lemon .fall,#scene[data-s="5"] #g-veg .fall,#scene[data-s="6"] #g-pour .fall,#scene[data-s="7"] #g-chick .fall,#scene[data-s="7"] #g-rub .fall,#scene[data-s="7"] #g-rose .fall,#scene[data-s="10"] #g-foil .fall,#scene[data-s="11"] #g-therm .fall,#scene[data-s="13"] #g-plat .fall,#scene[data-s="13"] #g-carve .fall,#scene[data-s="13"] #g-pveg .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+#scene[data-s="6"] #g-pour .pour{animation:pour 3s ease-in-out forwards}</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Italian roast chicken</h1>
+      <p>Serves 4. About 2 hours, mostly in the oven. A whole chicken rubbed with garlic and oregano, roasted over sun-dried tomatoes, olives and onions.</p>
+    </div>
+    <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 13</div>
+        <h2 id="ct">Heat the oven</h2>
+        <p id="cd">Preheat the oven to 425°F (220°C).</p>
+        <p class="cue"><b>Look for:</b> <span id="cc">the oven fully up to temperature</span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Oven</button>
+      <button type="button" data-i="1"><b>2</b>Herb rub</button>
+      <button type="button" data-i="2"><b>3</b>Rub chicken</button>
+      <button type="button" data-i="3"><b>4</b>Lemon</button>
+      <button type="button" data-i="4"><b>5</b>Vegetables</button>
+      <button type="button" data-i="5"><b>6</b>Broth</button>
+      <button type="button" data-i="6"><b>7</b>Chicken in</button>
+      <button type="button" data-i="7"><b>8</b>Hot start</button>
+      <button type="button" data-i="8"><b>9</b>Lower heat</button>
+      <button type="button" data-i="9"><b>10</b>Baste</button>
+      <button type="button" data-i="10"><b>11</b>Temperature</button>
+      <button type="button" data-i="11"><b>12</b>Rest</button>
+      <button type="button" data-i="12"><b>13</b>Carve</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">For the chicken</li>
+        <li><label><input type="checkbox" id="i0"><span><b>1</b>whole chicken, about 3–4 lb (1.4–1.8 kg)</span></label></li>
+        <li><label><input type="checkbox" id="i1"><span><b>3 Tbsp</b>olive oil</span></label></li>
+        <li><label><input type="checkbox" id="i2"><span><b>4 cloves</b>garlic, minced</span></label></li>
+        <li><label><input type="checkbox" id="i3"><span><b>1 Tbsp</b>dried oregano</span></label></li>
+        <li><label><input type="checkbox" id="i4"><span><b>1 tsp</b>smoked or sweet paprika</span></label></li>
+        <li><label><input type="checkbox" id="i5"><span><b>½ tsp</b>dried thyme</span></label></li>
+        <li><label><input type="checkbox" id="i6"><span><b>1</b>lemon, halved</span></label></li>
+        <li><label><input type="checkbox" id="i7"><span><b>To taste</b>salt and freshly ground black pepper</span></label></li>
+        <li class="grp">For the roasting pan</li>
+        <li><label><input type="checkbox" id="i8"><span><b>½ cup (125 mL)</b>sun-dried tomatoes in oil, drained and roughly chopped</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>¾ cup (175 mL)</b>pitted Kalamata olives</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>1 cup (250 mL)</b>cherry tomatoes</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>1</b>medium red onion, cut into wedges</span></label></li>
+        <li><label><input type="checkbox" id="i12"><span><b>½ cup (125 mL)</b>chicken broth (recommended) or dry white wine</span></label></li>
+        <li><label><input type="checkbox" id="i13"><span><b>1 Tbsp</b>tomato paste (optional)</span></label></li>
+        <li><label><input type="checkbox" id="i14"><span><b>1 Tbsp</b>capers (optional)</span></label></li>
+        <li><label><input type="checkbox" id="i15"><span><b>2 sprigs</b>fresh rosemary</span></label></li>
+        <li class="grp">Optional vegetables</li>
+        <li><label><input type="checkbox" id="i16"><span><b>1½ lb (680 g)</b>baby potatoes, halved</span></label></li>
+        <li><label><input type="checkbox" id="i17"><span><b>1</b>red or yellow bell pepper, cut into chunks</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Serve with</h3><p>Garlic-roasted potatoes, crusty Italian bread, a green salad with balsamic dressing, or roasted green beans.</p></div>
+      <div class="note"><h3>Cook's tip</h3><p>If the sun-dried tomatoes are packed in oil, use 1 Tbsp of that oil in place of some of the olive oil for extra tomato flavour.</p></div>
+      <div class="note"><h3>Red wine version</h3><p>Chicken broth is the recommended liquid. For a red wine variation, use ¼ cup dry red wine plus ¼ cup broth.</p></div>
+      <div class="note"><h3>Source</h3><p>Italian Roast Chicken with Sun-Dried Tomatoes, Kalamata Olives &amp; Herbs, a recipe card from Greg.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{"t": "Heat the oven", "d": "Preheat the oven to 425°F (220°C).", "c": "the oven fully up to temperature", "n": ["Oven at 425°F (220°C)", "Roasting pan"]},
+{"t": "Mix the herb rub", "d": "In a small bowl, stir together 3 Tbsp olive oil, 4 cloves minced garlic, 1 Tbsp oregano, 1 tsp paprika, ½ tsp thyme and a good pinch of salt and pepper.", "c": "a loose, rusty red herb paste", "n": ["3 Tbsp olive oil", "4 cloves garlic", "1 Tbsp dried oregano", "1 tsp paprika", "½ tsp dried thyme", "Salt and pepper"]},
+{"t": "Rub the chicken", "d": "Pat the chicken dry with paper towels. Rub the herb paste all over it, and under the breast skin too if you can loosen it with your fingers.", "c": "every bit of skin coated, with some paste tucked under the breast", "n": ["1 whole chicken", "Paper towels"]},
+{"t": "Fill the cavity", "d": "Tuck the lemon halves and one rosemary sprig inside the cavity.", "c": "the lemon snug inside the bird", "n": ["1 lemon, halved", "1 sprig rosemary"]},
+{"t": "Load the pan", "d": "Spread the onion wedges, potatoes (if using), sun-dried tomatoes, olives, cherry tomatoes, capers (if using) and bell pepper (if using) over the roasting pan.", "c": "an even layer of vegetables with room in the middle for the chicken", "n": ["1 red onion", "½ cup sun-dried tomatoes", "¾ cup Kalamata olives", "1 cup cherry tomatoes", "1½ lb baby potatoes (optional)", "1 bell pepper (optional)", "1 Tbsp capers (optional)"]},
+{"t": "Pour in the broth", "d": "Stir ½ cup chicken broth (or white wine) with the tomato paste, then pour it in around the vegetables.", "c": "a shallow pool of liquid in the pan, not on the chicken skin", "n": ["½ cup chicken broth", "1 Tbsp tomato paste (optional)"]},
+{"t": "Add the chicken", "d": "Set the chicken breast-side up on top of the vegetables and lay the remaining rosemary sprig over it.", "c": "the chicken sitting on the vegetables, breast up", "n": ["1 sprig rosemary"]},
+{"t": "Roast hot", "d": "Roast at 425°F (220°C) for 15 minutes to get the skin going.", "c": "the skin just starting to turn golden", "n": ["Oven at 425°F (220°C)"], "tm": {"l": "Hot start", "m": 15, "note": "15 min at 425°F (220°C)."}},
+{"t": "Lower the heat", "d": "Turn the oven down to 375°F (190°C) and keep roasting. You'll be about halfway after another 30 to 45 minutes.", "c": "golden skin and the pan juices bubbling", "n": ["Oven at 375°F (190°C)"], "tm": {"l": "Halfway check", "m": 30, "note": "About 30 to 45 min."}},
+{"t": "Stir and baste", "d": "Stir the vegetables and spoon some pan juices over them. If the breast is browning too fast, cover it loosely with foil. Roast until done, about 30 to 45 minutes more.", "c": "deep golden skin and soft, blistered tomatoes", "n": ["Spoon", "Foil, if needed"], "tm": {"l": "Check if done", "m": 30, "note": "About 30 to 45 min more, 1¼ to 1¾ hr in all."}},
+{"t": "Check the temperature", "d": "Push a thermometer into the thickest part of the breast and of the thigh, without touching bone. It's done at 165°F (74°C) or more.", "c": "165°F (74°C) in both the breast and the thigh", "n": ["Meat thermometer"]},
+{"t": "Rest", "d": "Move the chicken to a board and let it rest 15 minutes before carving. If the pan juices are thin, simmer them on the stovetop for a few minutes to concentrate.", "c": "juices settled and the pan sauce a little thicker", "n": ["Carving board"], "tm": {"l": "Rest", "m": 15, "note": "15 min."}},
+{"t": "Carve and serve", "d": "Carve the chicken and spoon the tomatoes, olives and pan juices over the top.", "c": "glossy pan juices over every piece", "n": ["Carving knife", "Platter"]}
+];
+const V={"rpan": [1, 5, 6, 7, 8, 9, 10, 11], "dial": [1, 8], "dial2": [9, 10], "heat": [8, 9, 10], "bowl": [2], "herb": [2], "board": [3, 4, 12], "broth": [6, 7, 8, 9, 10, 11], "veg": [5, 6, 7, 8, 9, 10, 11], "pour": [6], "chick": [3, 4, 7, 8, 9, 10, 11, 12], "rub": [3, 4, 7, 8, 9, 10, 11, 12], "lemon": [4], "rose": [7, 8, 9, 10, 11], "bub": [9, 10], "foil": [10], "therm": [11], "steam": [12, 13], "plat": [13], "carve": [13], "pveg": [13]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=113;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const box=(n,x0,y0,w,hh,min,ok)=>{const p=[];let k=0;while(p.length<n&&k<8000){k++;const x=x0+rnd()*w,y=y0+rnd()*hh;if((!ok||ok(x,y))&&p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+let h=`<defs><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ced2"/><stop offset="1" stop-color="#8e959a"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4a36a"/><stop offset="1" stop-color="#a8743f"/></linearGradient><linearGradient id="foilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".5" stop-color="#c3c8cc"/><stop offset="1" stop-color="#e8eaec"/></linearGradient><radialGradient id="ovn" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffb04a" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>`;
+
+const CX=270,CY=232;
+const PX=300,PY=232;
+const plateBase=`<ellipse cx="${PX+10}" cy="${PY+16}" rx="262" ry="190" fill="#000" opacity=".18"/><ellipse cx="${PX}" cy="${PY}" rx="260" ry="188" fill="url(#dish)"/><ellipse cx="${PX}" cy="${PY}" rx="216" ry="150" fill="#f4f1ea" stroke="#e2ddd3" stroke-width="2"/>`;
+const ell=(n,rx,ry,min,cx,cy)=>{cx=cx??PX;cy=cy??PY;const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+rx*r*Math.cos(a),y=cy+ry*r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const dial=(id,t,s)=>{const DX=528,DY=70;return `<g id="g-${id}" class="L"><circle cx="${DX+3}" cy="${DY+5}" r="50" fill="#000" opacity=".18"/><circle cx="${DX}" cy="${DY}" r="50" fill="#2b2b2e"/><circle class="glow" cx="${DX}" cy="${DY}" r="44" fill="none" stroke="#ff8a2a" stroke-width="4"/><text x="${DX}" y="${DY+2}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="20" fill="#fff">${t}</text><text x="${DX}" y="${DY+22}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="12" fill="#ffc98f">${s}</text></g>`};
+const pour=(id,c,x)=>`<g id="g-${id}" class="L"><path class="pour" d="M${x} -10C${x} 60 ${x+6} 130 ${x} 200" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/></g>`;
+
+/* little foods, drawn at the origin */
+const needle=`<rect x="-6" y="-1.1" width="12" height="2.2" rx="1.1" fill="#4f6b36"/>`;
+const flake=`<path d="M-3 -2l5 -1l2 3l-4 2z" fill="#6d7f3a"/>`;
+const pap=`<circle r="1.8" fill="#c0391b"/>`;
+const clove=`<ellipse rx="4" ry="3" fill="#f4ecd6" stroke="#d6c69a" stroke-width=".6"/>`;
+const ctom=`<circle r="11" fill="#d8321e"/><circle r="11" fill="none" stroke="#9e1e10" stroke-width="1" opacity=".5"/><ellipse cx="-4" cy="-4" rx="3.5" ry="2.2" fill="#fff" opacity=".45"/><path d="M0 -2l2 -4M0 -2l-3 -3M0 -2l4 0" stroke="#3f6b2a" stroke-width="1.6" stroke-linecap="round"/>`;
+const olive=`<ellipse rx="9" ry="6.5" fill="#3e2338"/><ellipse cx="-2.5" cy="-2" rx="3" ry="1.6" fill="#a07a99" opacity=".55"/><ellipse cx="3" cy=".5" rx="2.2" ry="1.6" fill="#241320"/>`;
+const sdt=`<path d="M-12 -5q5 -7 13 -4q8 1 10 7q-3 8 -12 7q-9 1 -11 -10z" fill="#8f2416"/><path d="M-6 -2q5 -3 10 0" stroke="#c0472c" stroke-width="1.6" fill="none" opacity=".7"/>`;
+const onion=`<path d="M-16 8A18 18 0 0 1 16 8L10 8A12 12 0 0 0 -10 8z" fill="#8c3a72"/><path d="M-10 8A12 12 0 0 1 10 8L5 8A7 7 0 0 0 -5 8z" fill="#efdcea"/><path d="M-5 8A7 7 0 0 1 5 8z" fill="#a24d86"/>`;
+const potato=`<ellipse rx="16" ry="12" fill="#c99a52"/><ellipse rx="12.5" ry="9" fill="#f3dfa6"/>`;
+const pepper=c=>`<rect x="-11" y="-8" width="22" height="16" rx="6" fill="${c}"/><rect x="-7" y="-5" width="10" height="4" rx="2" fill="#fff" opacity=".35"/>`;
+const caper=`<circle r="3.4" fill="#6f7d3a"/><circle cx="-1" cy="-1" r="1.2" fill="#b4c07a"/>`;
+const sprig=len=>`<path d="M0 0h${len}" stroke="#5b4a2e" stroke-width="2.2" stroke-linecap="round"/>${Array.from({length:Math.floor(len/7)},(_,i)=>`<path d="M${4+i*7} 0l-4 -8M${4+i*7} 0l-4 8" stroke="#4f6b36" stroke-width="2.6" stroke-linecap="round"/>`).join("")}`;
+const lemonHalf=`<circle r="22" fill="#f2c81d"/><circle r="18.5" fill="#fbe78a"/>${Array.from({length:8},(_,i)=>`<path d="M0 0L${f(17*Math.cos(i*.785))} ${f(17*Math.sin(i*.785))}" stroke="#f6d74b" stroke-width="1.6"/>`).join("")}<circle r="3" fill="#f6d74b"/>`;
+
+/* roasting pan */
+const RX=60,RY=92,RW=420,RH=280;
+h+=`<g id="g-rpan" class="L"><rect x="${RX+8}" y="${RY+10}" width="${RW}" height="${RH}" rx="26" fill="#000" opacity=".18"/><rect x="${RX}" y="${RY}" width="${RW}" height="${RH}" rx="26" fill="url(#metal)"/><rect x="${RX+16}" y="${RY+16}" width="${RW-32}" height="${RH-32}" rx="16" fill="#7f868b" opacity=".35"/><rect x="${RX-26}" y="${RY+RH/2-30}" width="30" height="60" rx="12" fill="none" stroke="#9aa0a5" stroke-width="8"/><rect x="${RX+RW-4}" y="${RY+RH/2-30}" width="30" height="60" rx="12" fill="none" stroke="#9aa0a5" stroke-width="8"/></g>`;
+h+=`<g id="g-heat" class="L"><rect class="glow" x="${RX-30}" y="${RY-30}" width="${RW+60}" height="${RH+60}" rx="40" fill="url(#ovn)"/></g>`;
+h+=dial("dial","425°F","220°C");
+h+=dial("dial2","375°F","190°C");
+
+/* step 2: herb rub in a bowl */
+h+=`<g id="g-bowl" class="L"><circle cx="${CX+10}" cy="${CY+14}" r="160" fill="#000" opacity=".18"/><circle cx="${CX}" cy="${CY}" r="158" fill="url(#dish)"/><circle cx="${CX}" cy="${CY}" r="128" fill="#f1ede4" stroke="#ddd6c8" stroke-width="2"/><circle cx="${CX}" cy="${CY}" r="96" fill="#d9a548" opacity=".55"/><ellipse class="glint" cx="${CX-30}" cy="${CY-36}" rx="38" ry="16" fill="#fff6dc"/></g>`;
+h+=`<g id="g-herb" class="L">${disc(16,80,CX,CY,14).map(p=>fall(p,clove,.2,1)).join("")}${disc(60,86,CX,CY,7).map(p=>fall(p,flake,.6,1.2)).join("")}${disc(80,70,CX+10,CY+6,5).map(p=>fall(p,pap,1.1,.9)).join("")}${disc(30,86,CX,CY,8).map(p=>fall(p,`<circle r="1.5" fill="${rnd()>.5?"#fff":"#2a2420"}"/>`,1.6,.8)).join("")}</g>`;
+
+/* cutting board */
+h+=`<g id="g-board" class="L"><rect x="58" y="100" width="438" height="270" rx="28" fill="#000" opacity=".18" transform="translate(8 10)"/><rect x="58" y="100" width="438" height="270" rx="28" fill="url(#wood)"/><rect x="76" y="118" width="402" height="234" rx="20" fill="none" stroke="#8d5e2f" stroke-width="3" opacity=".45"/>${[150,200,260,310].map(y=>`<path d="M90 ${y}q120 ${rnd()*10-5} 380 0" stroke="#8d5e2f" stroke-width="1.4" fill="none" opacity=".25"/>`).join("")}</g>`;
+
+/* step 5+: liquid and vegetables in the pan */
+h+=`<g id="g-broth" class="L"><rect x="${RX+24}" y="${RY+24}" width="${RW-48}" height="${RH-48}" rx="20" fill="#c9853a" opacity=".45"/></g>`;
+const vegPts=box(64,RX+34,RY+32,RW-68,RH-64,26);
+const vegShapes=[ctom,ctom,olive,olive,sdt,onion,potato,potato,caper,pepper("#d63a1f"),pepper("#f2b821")];
+h+=`<g id="g-veg" class="L">${vegPts.map((p,i)=>fall(p,vegShapes[i%vegShapes.length],.1,1.6)).join("")}</g>`;
+h+=pour("pour","#d7a24a",CX+150);
+h+=`<g id="g-bub" class="L">${box(24,RX+40,RY+40,RW-80,RH-80,20).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#ffe6b8" stroke-width="1.4" ${dl(0,1.1)}/>`).join("")}</g>`;
+
+/* the chicken, top-down, legs to the right */
+const bird=`<ellipse rx="112" ry="76" fill="#000" opacity=".16" transform="translate(8 10)"/>
+<ellipse class="ck" cx="-26" cy="-74" rx="44" ry="17" transform="rotate(-14 -26 -74)"/><ellipse class="ck" cx="-26" cy="74" rx="44" ry="17" transform="rotate(14 -26 74)"/>
+<ellipse class="ck" cx="62" cy="-44" rx="52" ry="34"/><ellipse class="ck" cx="62" cy="44" rx="52" ry="34"/>
+<ellipse class="ck" cx="118" cy="-42" rx="40" ry="15" transform="rotate(12 118 -42)"/><ellipse class="ck" cx="118" cy="42" rx="40" ry="15" transform="rotate(-12 118 42)"/>
+<circle cx="156" cy="-34" r="8" fill="#f3e7d6"/><circle cx="156" cy="34" r="8" fill="#f3e7d6"/>
+<ellipse class="ck" rx="110" ry="72"/>
+<path d="M-90 0Q0 -6 92 0" stroke="#6b3a1a" stroke-width="2" fill="none" opacity=".25"/>
+<ellipse cx="-30" cy="-30" rx="58" ry="20" fill="#fff8ee" opacity=".16"/><ellipse cx="-30" cy="30" rx="58" ry="18" fill="#fff8ee" opacity=".1"/>`;
+h+=`<g id="g-chick" class="L">${fall([CX,CY,0],bird,.1,0)}</g>`;
+const onBird=(x,y)=>((x-CX)/104)**2+((y-CY)/66)**2<1;
+h+=`<g id="g-rub" class="L">${box(90,CX-104,CY-66,208,132,7,onBird).map((p,i)=>fall(p,i%3?flake:pap,.9,1)).join("")}<ellipse class="glint" cx="${CX-30}" cy="${CY-30}" rx="60" ry="12" fill="#fff3d6" opacity=".3"/></g>`;
+h+=`<g id="g-lemon" class="L">${fall([CX+124,CY,90],sprig(44),.2,0)}${fall([CX+128,CY-14,0],`<g transform="scale(.75)">${lemonHalf}</g>`,.5,0)}${fall([CX+134,CY+16,30],`<g transform="scale(.75)">${lemonHalf}</g>`,.8,0)}</g>`;
+h+=`<g id="g-rose" class="L">${fall([CX-70,CY-10,-8],sprig(120),.3,0)}</g>`;
+h+=`<g id="g-foil" class="L">${fall([CX-30,CY,0],`<path d="M-80 -64q40 -12 90 -4q40 8 50 40q6 34 -10 58q-30 30 -90 26q-50 -6 -60 -50q-6 -46 20 -70z" fill="url(#foilg)" opacity=".92" stroke="#aeb4b9" stroke-width="1.5"/><path d="M-60 -30l30 20l-10 30M10 -40l20 30l-30 26M-20 40l40 -6" stroke="#9aa1a6" stroke-width="1.4" fill="none" opacity=".6"/>`,.2,0)}</g>`;
+h+=`<g id="g-therm" class="L">${fall([0,0,0],`<path d="M${CX+60} ${CY-46}L${CX+170} ${CY-150}" stroke="#d5d9dc" stroke-width="5" stroke-linecap="round"/><path d="M${CX+60} ${CY-46}L${CX+170} ${CY-150}" stroke="#8e959a" stroke-width="1.4"/><circle cx="${CX+196}" cy="${CY-176}" r="40" fill="#2b2b2e"/><circle cx="${CX+196}" cy="${CY-176}" r="34" fill="#f5f5f2"/><text x="${CX+196}" y="${CY-172}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#2b2b2e">165°F</text><text x="${CX+196}" y="${CY-156}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="11" fill="#b9341c">74°C</text>`,.2,0)}</g>`;
+
+/* step 13: carved on a platter */
+h+=`<g id="g-plat" class="L">${plateBase}</g>`;
+const jus=`<ellipse cx="${PX}" cy="${PY+10}" rx="180" ry="112" fill="#c4873c" opacity=".4"/>`;
+const slice=`<ellipse rx="40" ry="20" fill="#b86d34"/><ellipse rx="34" ry="15" fill="#f6e6cf"/><ellipse cx="-6" cy="-3" rx="18" ry="6" fill="#fff" opacity=".35"/>`;
+const drum=`<ellipse rx="40" ry="20" fill="#b86d34"/><ellipse cx="-10" cy="-6" rx="16" ry="6" fill="#d99355" opacity=".7"/><rect x="34" y="-5" width="22" height="10" rx="5" fill="#f3e7d6"/><circle cx="58" cy="0" r="8" fill="#f3e7d6"/>`;
+const thigh=`<ellipse rx="34" ry="28" fill="#b86d34"/><ellipse cx="-8" cy="-8" rx="14" ry="8" fill="#d99355" opacity=".7"/>`;
+h+=`<g id="g-carve" class="L">${jus}${[[PX-70,PY-46,-20],[PX-60,PY-6,-14],[PX-48,PY+34,-8],[PX+20,PY-40,10],[PX+30,PY,14]].map((p,i)=>fall(p,slice,.2+i*.15,0)).join("")}${fall([PX+110,PY-60,20],drum,1,0)}${fall([PX+110,PY+70,-20],drum,1.1,0)}${fall([PX+70,PY+60,0],thigh,1.2,0)}${fall([PX-140,PY+60,0],thigh,1.3,0)}</g>`;
+const pv=[ctom,olive,sdt,ctom,olive,onion,potato,caper];
+h+=`<g id="g-pveg" class="L">${ell(34,200,136,24).map((p,i)=>fall(p,pv[i%pv.length],1.4,1)).join("")}${fall([PX-150,PY-80,20],sprig(70),2,0)}</g>`;
+h+=`<g id="g-steam" class="L">${[200,250,300,350,400].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 170q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+
+sv.innerHTML=h;
+
+let cur=0,play=null,ac=null;
+const T=[];
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${s.tm.k||s.tm.m+" min"} timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store("italianchicken-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load("italianchicken-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("italianchicken-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(+load("italianchicken-step")||0);
+}
+</script>
+<script src="../portions.js"></script>
+</body>
+</html>

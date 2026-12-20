@@ -5,7 +5,8 @@
    It rewrites: the <b> amount of each ingredient in #ing, the "Serves N" line,
    the step text (#cd), the step's "need" chips (#cl), the "Look for" cue (#cc)
    and the notes. Portions scale amounts only, never times or temperatures.
-   It also adds a Print button at the top right of the header (see "print" below). */
+   It also adds Text A− / A+ size buttons (see "text size" below) and a Print button
+   at the top right of the header (see "print" below). */
 (() => {
   const box = document.getElementById("portions");
   const list = document.getElementById("ing");
@@ -230,6 +231,37 @@
   st.m = hasMeasure && (sm === "us" || sm === "metric") ? sm : null;
   st.t = hasTemp && (stt === "F" || stt === "C") ? stt : null;
   apply();
+
+  /* ---------- text size ---------- */
+  // "Text A− A+" in the header. Makes the step card, the step strip and the
+  // ingredients and notes bigger or smaller (not the animation). One setting for
+  // the whole site, remembered between visits.
+  const SIZES = [0.9, 1, 1.15, 1.3, 1.5, 1.75];
+  const tg = document.createElement("div");
+  tg.className = "pg"; tg.setAttribute("role", "group"); tg.setAttribute("aria-label", "Text size");
+  tg.innerHTML = `<span class="pl">Text</span><button type="button" data-z="-1" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Bigger text" class="zbig">A+</button>`;
+  box.appendChild(tg);
+  const [zDown, zUp] = tg.querySelectorAll("button");
+  let zi = SIZES.indexOf(+load("textsize"));
+  if (zi < 0) zi = 1;
+  const applyZoom = () => {
+    document.documentElement.style.setProperty("--tz", SIZES[zi]);
+    zDown.disabled = zi === 0;
+    zUp.disabled = zi === SIZES.length - 1;
+  };
+  [zDown, zUp].forEach(b => b.addEventListener("click", () => {
+    zi = Math.max(0, Math.min(SIZES.length - 1, zi + +b.dataset.z));
+    store("textsize", SIZES[zi] === 1 ? null : SIZES[zi]);
+    applyZoom();
+  }));
+  applyZoom();
+  const zcss = document.createElement("style");
+  zcss.textContent = `
+.stage .card,.hero .strip,body>section.band>.wrap{zoom:var(--tz,1)}
+.portions button.zbig{font-size:20px}
+.portions button:disabled{opacity:.4;cursor:default;background:rgba(255,255,255,.12)}
+@media print{.stage .card,.hero .strip,body>section.band>.wrap{zoom:1}}`;
+  document.head.appendChild(zcss);
 
   /* ---------- print ---------- */
   // A Print button at the top right of the header. The printout shows the title,

@@ -44,6 +44,11 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 .rc p{margin:0;color:var(--mut)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:6px 0 0}
 .tags li{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+.cats{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 clamp(18px,3vw,28px);padding:0}
+.cats button{min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 16px;font:600 15px/1 Figtree,system-ui,sans-serif;background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.cats button:hover{border-color:var(--sage2)}
+.cats button[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#f4f7f0}
+.cats small{font-size:12px;font-weight:600;opacity:.65;margin-left:6px}
 .rc[hidden]{display:none}
 .none{color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
@@ -71,8 +76,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
       <h2>Recipes</h2>
       <input class="search" id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients">
     </div>
+    <ul class="cats" id="cats" aria-label="Food categories"></ul>
     <ul class="grid" id="grid">
-      <li class="rc" data-k="pasta gnocchi pancetta mushrooms tomatoes sage butter marsala skillet">
+      <li class="rc" data-c="pasta" data-k="pasta gnocchi pancetta mushrooms tomatoes sage butter marsala skillet">
         <a href="gnocchi/index.html">
           <div class="th"><img src="gnocchi/gnocchi.jpg" alt="Brown butter sage gnocchi, plated" data-f="gnocchi/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -82,7 +88,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="chicken orzo pasta tuscan spinach mushrooms tomatoes parmesan cream one pan skillet">
+      <li class="rc" data-c="chicken pasta" data-k="chicken orzo pasta tuscan spinach mushrooms tomatoes parmesan cream one pan skillet">
         <a href="tuscan-orzo/index.html">
           <div class="th"><img src="tuscan-orzo/tuscan-orzo.jpg" alt="Tuscan orzo with chicken, plated" data-f="tuscan-orzo/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -92,7 +98,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="beef steak stroganoff flank hanger egg noodles mushrooms boursin red wine instant pot pressure cooker bbq grill">
+      <li class="rc" data-c="beef pasta" data-k="beef steak stroganoff flank hanger egg noodles mushrooms boursin red wine instant pot pressure cooker bbq grill">
         <a href="beef-stroganoff/index.html">
           <div class="th"><img src="beef-stroganoff/beef-stroganoff.jpg" alt="Instant Pot beef stroganoff, plated" data-f="beef-stroganoff/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -102,7 +108,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="chicken curry coconut milk rice basmati turmeric ginger garlic red pepper cucumber cilantro lime skillet">
+      <li class="rc" data-c="chicken" data-k="chicken curry coconut milk rice basmati turmeric ginger garlic red pepper cucumber cilantro lime skillet">
         <a href="coconut-curry/index.html">
           <div class="th"><img src="coconut-curry/coconut-curry.jpg" alt="Creamy coconut curry chicken with rice, plated" data-f="coconut-curry/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -112,7 +118,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="soup lasagna pasta noodles beef sausage tomato marinara spinach ricotta mozzarella parmesan one pot dutch oven">
+      <li class="rc" data-c="soups beef pasta" data-k="soup lasagna pasta noodles beef sausage tomato marinara spinach ricotta mozzarella parmesan one pot dutch oven">
         <a href="lasagna-soup/index.html">
           <div class="th"><img src="lasagna-soup/lasagna-soup.jpg" alt="One pot lasagna soup in a red Dutch oven" data-f="lasagna-soup/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -122,7 +128,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="brussels sprouts parmesan pancetta garlic chilli chili sage side dish christmas festive roasted oven tray frying pan">
+      <li class="rc" data-c="sides" data-k="brussels sprouts parmesan pancetta garlic chilli chili sage side dish christmas festive roasted oven tray frying pan">
         <a href="parmesan-sprouts/index.html">
           <div class="th"><img src="parmesan-sprouts/parmesan-sprouts.jpg" alt="Roasted Parmesan sprouts with pancetta, chilli and sage in a serving bowl" data-f="parmesan-sprouts/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -132,7 +138,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="zucchini fritters green onion eggs side snack vegetarian skillet fried sour cream">
+      <li class="rc" data-c="sides vegetarian" data-k="zucchini fritters green onion eggs side snack vegetarian skillet fried sour cream">
         <a href="zucchini-fritters/index.html">
           <div class="th"><img src="zucchini-fritters/zucchini-fritters.jpg" alt="Zucchini fritters with sour cream" data-f="zucchini-fritters/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -142,7 +148,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="pork loin roast rosemary garlic white wine pan sauce sunday dinner oven roasting pan">
+      <li class="rc" data-c="pork" data-k="pork loin roast rosemary garlic white wine pan sauce sunday dinner oven roasting pan">
         <a href="roasted-pork-loin/index.html">
           <div class="th"><img src="roasted-pork-loin/roasted-pork-loin.jpg" alt="Roasted pork loin, sliced on a wooden board" data-f="roasted-pork-loin/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -152,7 +158,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="pasta penne chicken asparagus garlic parmesan broth weeknight skillet pot">
+      <li class="rc" data-c="chicken pasta" data-k="pasta penne chicken asparagus garlic parmesan broth weeknight skillet pot">
         <a href="penne-chicken-asparagus/index.html">
           <div class="th"><img src="penne-chicken-asparagus/penne-chicken-asparagus.jpg" alt="Penne with chicken and asparagus on a plate" data-f="penne-chicken-asparagus/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -162,7 +168,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="beef steak flank snow peas stir fry soy ginger sherry scallions rice weeknight skillet">
+      <li class="rc" data-c="beef" data-k="beef steak flank snow peas stir fry soy ginger sherry scallions rice weeknight skillet">
         <a href="beef-snow-peas/index.html">
           <div class="th"><img src="beef-snow-peas/beef-snow-peas.jpg" alt="Beef with snow peas over rice" data-f="beef-snow-peas/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -172,7 +178,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="beef bourguignon stew braise red wine pinot noir bacon mushrooms carrots pearl onions thyme french le creuset dutch oven">
+      <li class="rc" data-c="soups beef" data-k="beef bourguignon stew braise red wine pinot noir bacon mushrooms carrots pearl onions thyme french le creuset dutch oven">
         <a href="beef-bourguignon/index.html">
           <div class="th"><img src="beef-bourguignon/beef-bourguignon.jpg" alt="Beef bourguignon in a green Dutch oven" data-f="beef-bourguignon/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -182,7 +188,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="pork tenderloin honey garlic baby potatoes creamer soy sauce instant pot pressure cooker weeknight">
+      <li class="rc" data-c="pork" data-k="pork tenderloin honey garlic baby potatoes creamer soy sauce instant pot pressure cooker weeknight">
         <a href="honey-garlic-pork/index.html">
           <div class="th"><img src="honey-garlic-pork/honey-garlic-pork.jpg" alt="Honey garlic pork tenderloin with potatoes, plated" data-f="honey-garlic-pork/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -192,7 +198,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="soup lobster bisque seafood shellfish cream cognac white wine leek celery tarragon french fancy special occasion dutch oven stockpot">
+      <li class="rc" data-c="soups seafood" data-k="soup lobster bisque seafood shellfish cream cognac white wine leek celery tarragon french fancy special occasion dutch oven stockpot">
         <a href="lobster-bisque/index.html">
           <div class="th"><img src="lobster-bisque/lobster-bisque.jpg" alt="Lobster bisque in a shallow bowl, topped with lobster and chives" data-f="lobster-bisque/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -202,7 +208,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="soup lemon chicken orzo pasta rotisserie leek carrot celery peas dill parsley chives weeknight quick one pot dutch oven">
+      <li class="rc" data-c="soups chicken" data-k="soup lemon chicken orzo pasta rotisserie leek carrot celery peas dill parsley chives weeknight quick one pot dutch oven">
         <a href="lemon-chicken-orzo-soup/index.html">
           <div class="th"><img src="lemon-chicken-orzo-soup/lemon-chicken-orzo-soup.jpg" alt="Lemon chicken orzo soup in a speckled bowl with carrots, peas and lemon zest, beside a red Dutch oven" data-f="lemon-chicken-orzo-soup/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -212,7 +218,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="minestrone soup italian vegetable vegetarian squash butternut zucchini carrots celery onion garlic green beans cannellini white kidney beans pasta ditalini kale spinach chard crushed tomatoes oregano bay leaves parmesan basil dutch oven le creuset">
+      <li class="rc" data-c="soups vegetarian" data-k="minestrone soup italian vegetable vegetarian squash butternut zucchini carrots celery onion garlic green beans cannellini white kidney beans pasta ditalini kale spinach chard crushed tomatoes oregano bay leaves parmesan basil dutch oven le creuset">
         <a href="minestrone-soup/index.html">
           <div class="th"><img src="minestrone-soup/minestrone-soup.jpg" alt="Minestrone soup in a speckled bowl with pasta, white beans, squash, zucchini and kale, topped with Parmesan shavings and basil, beside a red Dutch oven" data-f="minestrone-soup/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -222,7 +228,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
-      <li class="rc" data-k="chicken roast whole roast chicken italian mediterranean sun-dried tomatoes kalamata olives cherry tomatoes red onion potatoes garlic oregano rosemary lemon oven roasting pan">
+      <li class="rc" data-c="chicken" data-k="chicken roast whole roast chicken italian mediterranean sun-dried tomatoes kalamata olives cherry tomatoes red onion potatoes garlic oregano rosemary lemon oven roasting pan">
         <a href="italian-roast-chicken/index.html">
           <div class="th"><img src="italian-roast-chicken/italian-roast-chicken.jpg" alt="Italian roast chicken in a red roasting pan with potatoes, cherry tomatoes, olives, sun-dried tomatoes and red onion" data-f="italian-roast-chicken/index.html#thumb" loading="lazy"></div>
           <div class="body">
@@ -233,7 +239,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
         </a>
       </li>
     </ul>
-    <p class="none" id="none" hidden>No recipes match that search.</p>
+    <p class="none" id="none" hidden>No recipes match that search in this category.</p>
   </div>
 </main>
 
@@ -244,12 +250,28 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 /* each card shows public/<recipe>/<recipe>.jpg; until that photo exists, it shows the recipe's animated final step */
 const art=i=>{const f=document.createElement("iframe");f.src=i.dataset.f;f.title="Picture of the finished dish";f.tabIndex=-1;f.setAttribute("aria-hidden","true");i.replaceWith(f)};
 document.querySelectorAll(".th img").forEach(i=>{if(i.complete&&!i.naturalWidth)art(i);else i.addEventListener("error",()=>art(i))});
-const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none");
-q.addEventListener("input",()=>{
+/* food categories: each card lists its own in data-c; a recipe can be in several */
+const CATS=[["all","All"],["chicken","Chicken"],["beef","Beef"],["pork","Pork"],["seafood","Seafood"],["pasta","Pasta"],["soups","Soups & stews"],["vegetarian","Vegetarian"],["sides","Sides"]];
+const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none"),bar=document.getElementById("cats");
+const inCat=(c,k)=>k==="all"||c.dataset.c.split(" ").includes(k);
+let cat="all";
+const btns=CATS.map(([k,label])=>{
+  const n=cards.filter(c=>inCat(c,k)).length;if(!n)return null;
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.dataset.k=k;b.innerHTML=label+"<small>"+n+"</small>";
+  b.addEventListener("click",()=>{cat=k;history.replaceState(null,"",k==="all"?location.pathname+location.search:"#"+k);show()});
+  li.append(b);bar.append(li);return b;
+}).filter(Boolean);
+function show(){
   const t=q.value.trim().toLowerCase();let n=0;
-  cards.forEach(c=>{const hit=!t||(c.textContent+" "+c.dataset.k).toLowerCase().includes(t);c.hidden=!hit;if(hit)n++});
+  btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cat));
+  cards.forEach(c=>{const hit=inCat(c,cat)&&(!t||(c.textContent+" "+c.dataset.k).toLowerCase().includes(t));c.hidden=!hit;if(hit)n++});
   none.hidden=n>0;
-});
+}
+const fromHash=()=>{const h=location.hash.slice(1);cat=btns.some(b=>b.dataset.k===h)?h:"all";show()};
+q.addEventListener("input",show);
+addEventListener("hashchange",fromHash);
+fromHash();
 }
 </script>
 </body>

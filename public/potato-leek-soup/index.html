@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Instant Pot Potato Leek Soup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and cosy (companion to the honey garlic pork page)
+   IDEA a recipe card propped beside the stove, the cooking seen from above
+   PICTURE an animated top-down scene for every step: the Instant Pot, side bowls for the crispy leeks and the potatoes, a soup bowl last
+   COLOUR leek-green ground, stainless steel, buttery potato cream, crispy-leek gold
+   TYPE Young Serif display + Figtree text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111811);--ink:light-dark(#1b251c,#e8efe6);--mut:light-dark(#54644f,#a2b39e);--sage:light-dark(#3e6045,#18281a);--sage2:light-dark(#4b7152,#223524);--card:light-dark(#ffffff,#18231a);--line:light-dark(#d9e3d6,#33452f);--soft:light-dark(#eef4ec,#1f2e20);--amber:#e0a63a;--tom:light-dark(#b8482a,#e0603e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f3f7f1}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#d9e7d6}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f3f7f1;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+#scene .fall,#scene .melt,#scene .swirl,#scene .steam,#scene .bub,#scene .lidin,#scene .wob,#liq{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+/* butter and leeks */
+#scene[data-s="1"] .melt{animation:melt 5s .6s ease-in forwards}
+@keyframes melt{to{transform:scale(.25);opacity:0}}
+.pool{opacity:.55}
+#scene[data-s="1"] .pool{animation:pool 4s .6s ease-out both}
+@keyframes pool{from{opacity:0}to{opacity:.55}}
+#scene[data-s="1"] .lkr{animation:crisp 6s 2s ease-in both}
+@keyframes crisp{from{fill:#eef2cf;stroke:#8fb354}to{fill:#d7ad55;stroke:#8a6424}}
+/* soup */
+#liq{fill:#d8bb68;opacity:.97}
+#scene[data-s="3"] #liq{fill:#e6d491;transform:scale(.55);animation:wine 2.4s .8s ease-out both}
+@keyframes wine{from{transform:scale(.1)}to{transform:scale(.55)}}
+#scene[data-s="4"] #liq{animation:fill 3s .4s ease-out both}
+@keyframes fill{from{transform:scale(.55);fill:#e6d491}to{transform:none;fill:#d8bb68}}
+#scene[data-s="9"] #liq{animation:blend 5s 1.4s ease-in both}
+@keyframes blend{from{fill:#d8bb68}to{fill:#ecdcaa}}
+#scene[data-s="10"] #liq{fill:#f2e6c2}
+.pour{stroke-dasharray:260;stroke-dashoffset:260}
+#scene[data-s="3"] #g-wpour .pour,#scene[data-s="4"] #g-bpour .pour,#scene[data-s="10"] #g-cpour .pour{animation:pour 3s ease-in-out forwards}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.press{stroke-dasharray:1056;stroke-dashoffset:1056}
+#scene[data-s="5"] .press{animation:press 6s 1.4s linear forwards}
+@keyframes press{to{stroke-dashoffset:0}}
+#scene[data-s="6"] .press{stroke-dashoffset:0;animation:release 2.5s 1s linear forwards}
+@keyframes release{to{stroke-dashoffset:1056}}
+.vsteam{opacity:0;transform-box:fill-box;transform-origin:center}
+#scene[data-s="6"] .vsteam{animation:vs 1.2s .8s ease-out 3}
+@keyframes vs{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.9}100%{transform:translate(40px,-70px) scale(1.8);opacity:0}}
+#scene[data-s="6"] .pin{animation:pin 1s 3.6s ease-in both}
+@keyframes pin{to{fill:#c9cdd1}}
+.swirlw{opacity:0}
+#scene[data-s="3"] .swirlw,#scene[data-s="10"] .swirlw{animation:swf 6s 1.8s ease-in-out both}
+#scene[data-s="9"] .swirlw{animation:swf 7s .8s ease-in-out both}
+@keyframes swf{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
+.swirl{animation:spin 8s linear infinite}
+#g-blend .swirl{animation-duration:1.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wob{animation:wob .25s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+#scene[data-s="9"] .chunks{animation:gone 3s 2s ease-in both}
+@keyframes gone{to{opacity:0}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+#scene[data-s="1"] #g-leek .fall,#scene[data-s="2"] #g-side .fall,#scene[data-s="2"] #g-pan .fall,#scene[data-s="4"] #g-tat .fall,#scene[data-s="4"] #g-thyme .fall,#scene[data-s="7"] #g-scoop .fall,#scene[data-s="8"] #g-chz .fall,#scene[data-s="10"] #g-back .fall,#scene[data-s="11"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+#scene[data-s="5"] #g-lid .lidin{animation:lidin 1s .2s ease-out both}
+@keyframes lidin{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+#scene[data-s="9"] #g-blend .lidin{animation:lidin 1s .1s ease-out both}
+.home{display:inline-flex;align-items:center;gap:6px;color:#d9e7d6;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Instant Pot potato leek soup</h1>
+      <p>Serves 6. About 50 minutes, with 8 of them under pressure. Buttery crispy leeks, pancetta and two kinds of potatoes, blended silky with Boursin, gouda and cheddar, with chunky potatoes stirred back in.</p>
+    </div>
+    <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 11</div>
+        <h2 id="ct">Crisp the leeks</h2>
+        <p id="cd"></p>
+        <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Leeks</button>
+      <button type="button" data-i="1"><b>2</b>Pancetta</button>
+      <button type="button" data-i="2"><b>3</b>Wine</button>
+      <button type="button" data-i="3"><b>4</b>Potatoes</button>
+      <button type="button" data-i="4"><b>5</b>Pressure</button>
+      <button type="button" data-i="5"><b>6</b>Release</button>
+      <button type="button" data-i="6"><b>7</b>Scoop</button>
+      <button type="button" data-i="7"><b>8</b>Cheese</button>
+      <button type="button" data-i="8"><b>9</b>Blend</button>
+      <button type="button" data-i="9"><b>10</b>Finish</button>
+      <button type="button" data-i="10"><b>11</b>Serve</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">Crispy leeks</li>
+        <li><label><input type="checkbox"><span><b>4 tbsp (½ stick)</b>salted butter</span></label></li>
+        <li><label><input type="checkbox"><span><b>2–3</b>leeks, white and light green parts only, rinsed well and roughly chopped</span></label></li>
+        <li class="grp">Soup</li>
+        <li><label><input type="checkbox"><span><b>8–10 oz</b>pancetta or bacon, diced</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 medium</b>yellow onion, diced</span></label></li>
+        <li><label><input type="checkbox"><span><b>6 cloves</b>garlic, minced or pressed (about 2 tbsp)</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ cup</b>dry white wine, like a chardonnay</span></label></li>
+        <li><label><input type="checkbox"><span><b>6 cups</b>garlic broth (Garlic Better Than Bouillon in water), or chicken or vegetable broth</span></label></li>
+        <li><label><input type="checkbox"><span><b>2 lb (about 3)</b>Idaho or russet potatoes, peeled and cut into inch chunks</span></label></li>
+        <li><label><input type="checkbox"><span><b>3 lb</b>baby red and white potatoes, skins on, quartered (or red bliss or Yukon gold)</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ tbsp</b>dried thyme</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 tsp</b>black pepper</span></label></li>
+        <li class="grp">Creamy finish</li>
+        <li><label><input type="checkbox"><span><b>5.2 oz</b>Boursin herb cheese (one package, any flavour), or 4 oz cream cheese, cubed</span></label></li>
+        <li><label><input type="checkbox"><span><b>2 cups</b>shredded cheese (half gouda, half sharp cheddar), plus more for topping</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 cup</b>heavy cream or half &amp; half</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ tbsp</b>seasoned salt, like Lawry's</span></label></li>
+        <li><label><input type="checkbox"><span><b>⅓ cup</b>sliced chives, plus more for topping</span></label></li>
+        <li class="grp">To serve (optional)</li>
+        <li><label><input type="checkbox"><span><b>A few</b>frozen soft pretzels, baked, for dipping</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Thick or thin</h3><p>Scoop out more potatoes before blending for a thinner soup, then stir back in as many as you like.</p></div>
+      <div class="note"><h3>Pot size</h3><p>One batch fits a 6-quart Instant Pot. A double batch needs an 8-quart, and stay under the max fill line either way.</p></div>
+      <div class="note"><h3>Vegetarian</h3><p>Leave out the pancetta and use vegetable broth.</p></div>
+      <div class="note"><h3>Leftovers</h3><p>The soup thickens in the fridge. Loosen it with a splash of cream or milk as it reheats.</p></div>
+      <div class="note"><h3>Source</h3><p>From <a href="https://pressureluckcooking.com/instant-pot-potato-leek-soup/">Pressure Luck Cooking</a> (Jeffrey Eisner).</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Crisp the leeks",d:"Set the Instant Pot to Sauté on More or High. Melt the 4 tbsp butter, add the leeks and cook 8–10 minutes, stirring now and then, until crispy. Lift them out into a bowl and keep them for the end.",c:"golden, crispy edges, not burnt",n:["4 tbsp butter","2–3 leeks","Sauté, More/High"],tm:{l:"Crisping leeks",s:600,note:"8–10 min, keep an eye on them."}},
+{t:"Pancetta, onion and garlic",d:"Add the pancetta, onion and garlic to the pot and sauté for 5 minutes.",c:"the onion soft and the pancetta starting to brown",n:["8–10 oz pancetta","1 onion","6 cloves garlic"],tm:{l:"Pancetta and onion",s:300,note:"5 min, stirring."}},
+{t:"Deglaze with wine",d:"Pour in the ½ cup wine and let it simmer for 1 minute, scraping up every browned bit from the bottom so the pot doesn't give a Burn warning.",c:"a clean pot bottom",n:["½ cup white wine","Wooden spoon"],tm:{l:"Wine simmer",s:60,note:"1 min."}},
+{t:"Broth, potatoes and thyme",d:"Add the 6 cups broth, all of the potatoes, the ½ tbsp thyme and 1 tsp pepper, and give it a stir.",c:"potatoes just about covered with broth",n:["6 cups broth","2 lb russets","3 lb baby potatoes","½ tbsp thyme","1 tsp pepper"]},
+{t:"Pressure cook",d:"Lock the lid and set the valve to Sealing. Press Cancel, then Pressure Cook (Manual) on High for 8 minutes. It takes a while to come up to pressure first.",c:"the float valve popping up, then the 8 min countdown",n:["Lid on","Valve to Sealing","High Pressure, 8 min"]},
+{t:"Quick release",d:"When the time is up, carefully turn the valve to Venting to let the steam out. Open the lid once the float valve drops.",c:"the float valve down before you open the lid",n:["Valve to Venting","Keep hands clear of the steam"]},
+{t:"Scoop out half the potatoes",d:"With a slotted spoon, lift about half the potatoes into a bowl. They go back in at the end for a chunky soup. Take out more if you like it thinner.",c:"a bowl of tender potato chunks",n:["Slotted spoon","Bowl"]},
+{t:"Add the cheeses",d:"Stir in the Boursin (or cream cheese) and the 2 cups shredded cheese.",c:"the cheese starting to melt in",n:["5.2 oz Boursin","2 cups shredded cheese"]},
+{t:"Blend until smooth",d:"Blend the soup with an immersion blender until it's completely smooth and creamy. Keep the blade under the surface so it doesn't splatter.",c:"silky, pale gold and no lumps",n:["Immersion blender"]},
+{t:"Finish the soup",d:"Stir in the 1 cup cream, the ½ tbsp seasoned salt, the ⅓ cup chives, most of the crispy leeks (save some for the top) and the potatoes from the bowl.",c:"creamy soup with chunks of potato all through it",n:["1 cup cream","½ tbsp seasoned salt","⅓ cup chives","Crispy leeks","Reserved potatoes"]},
+{t:"Ladle and top",d:"Ladle into bowls and top with more chives, the crispy leeks you saved and a little cheese. Soft pretzels on the side are great for dipping.",c:"steaming bowls with crispy leeks on top",n:["Chives","Crispy leeks","Extra cheese","Soft pretzels (optional)"]}
+];
+const V={pot:[1,2,3,4,5,6,7,8,9,10],butter:[1],leek:[1],side:[2,3,4,5,6,7,8,9],pan:[2,3,4,7,8,9],liq:[3,4,7,8,9,10],wpour:[3],swirl:[3,10],tat:[4,7,8,9],tatb:[4],thyme:[4,7,8,9],bpour:[4],bub:[4,8,10],lid:[5,6],scoop:[7,8,9],chz:[8],blend:[9],cpour:[10],back:[10],steam:[10,11],bowl:[11]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=53;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+/* little shapes */
+const leekRaw=()=>`<circle class="lkr" r="${f(8+rnd()*3)}" fill="#eef2cf" stroke="#8fb354" stroke-width="3"/><circle r="3.5" fill="none" stroke="#b9cf86" stroke-width="1.4"/>`;
+const crisp=()=>{const g=rnd()<.3;return `<path d="M-9 1q4 -7 9 -1t9 -1" stroke="${g?"#8e9a3e":"#b9852e"}" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-6 3q3 -4 6 0" stroke="#7a5418" stroke-width="1.6" fill="none" opacity=".6"/>`};
+const panc=()=>`<rect x="-7" y="-6" width="14" height="12" rx="2.5" fill="#c9705c" stroke="#8c3f2c" stroke-width="1"/><rect x="-7" y="-1.5" width="14" height="3" fill="#f5ddcf"/>`;
+const onion=()=>`<rect x="-5" y="-4" width="10" height="8" rx="2" fill="#f6f0d8" stroke="#d8cc9c" stroke-width=".8" opacity=".9"/>`;
+const garlic=()=>`<rect x="-3.5" y="-2.5" width="7" height="5" rx="1.6" fill="#fbf3d6" stroke="#cbb57e" stroke-width=".7"/>`;
+const russet=()=>`<rect x="-15" y="-13" width="30" height="26" rx="7" fill="#f2deA3" stroke="#c7a75c" stroke-width="1.5"/><path d="M-9 -7h10" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>`;
+const baby=()=>{const red=rnd()<.5;return `<path d="M0 0L16 0A16 16 0 0 0 0 -16Z" transform="scale(1.6) translate(-6 6)" fill="#f3e3ad" stroke="${red?"#a2373a":"#d9c79a"}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="2" cy="-4" r="3" fill="#fff" opacity=".35"/>`};
+const chive=()=>`<circle r="2.6" fill="#5f9c3a" stroke="#3d6e22" stroke-width=".8"/><circle r=".9" fill="#a9d27e"/>`;
+const shred=()=>{const c=rnd()<.5?"#f0c552":"#f6e3a0";return `<path d="M-9 0q4 -3 9 0t9 0" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`};
+const boursin=()=>`<rect x="-11" y="-9" width="22" height="18" rx="4" fill="#fbfaf3" stroke="#dcd8c6" stroke-width="1.2"/><circle cx="-3" cy="-2" r="1.2" fill="#6c9446"/><circle cx="4" cy="3" r="1" fill="#6c9446"/>`;
+const CX=250,CY=222;
+let h=`<defs>
+<radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient>
+<radialGradient id="steel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#9aa0a6"/></radialGradient>
+<radialGradient id="steelin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#d4d8dc"/><stop offset="1" stop-color="#8f959b"/></radialGradient>
+<radialGradient id="soup" cx=".42" cy=".38" r=".8"><stop offset="0" stop-color="#f7edcc"/><stop offset="1" stop-color="#e8d398"/></radialGradient>
+<radialGradient id="glaze" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5f9a6a"/><stop offset="1" stop-color="#2f6a3d"/></radialGradient>
+</defs>`;
+/* instant pot */
+h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="200" ry="198" fill="#000" opacity=".2"/><rect x="${CX-218}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX+174}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX-64}" y="${CY+168}" width="128" height="44" rx="12" fill="#1b1b1d"/><rect x="${CX-30}" y="${CY+186}" width="60" height="16" rx="4" fill="#e0a63a" opacity=".9"/><circle cx="${CX}" cy="${CY}" r="192" fill="#262628"/><circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="#3c3c40" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="170" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="156" fill="url(#steelin)"/>${[120,90,60].map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-width="1" opacity=".18"/>`).join("")}<path d="M${CX-140} ${CY-80}A162 162 0 0 1 ${CX-10} ${CY-162}" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></g>`;
+/* butter melting */
+h+=`<g id="g-butter" class="L"><circle class="pool" cx="${CX}" cy="${CY}" r="132" fill="#f3d36c"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff6d6"/>`).join("")}<g transform="translate(${CX+40} ${CY-30}) rotate(-12)"><g class="melt"><rect x="-34" y="-22" width="68" height="44" rx="6" fill="#f8de7e" stroke="#d9b544" stroke-width="2"/><path d="M-24 -12h30" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/></g></g></g>`;
+h+=`<g id="g-leek" class="L">${disc(46,138,CX,CY,22).map(p=>fall(p,leekRaw(),.4,1.6)).join("")}</g>`;
+/* soup liquid */
+h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="150"/><ellipse cx="${CX-50}" cy="${CY-60}" rx="60" ry="26" fill="#fff" opacity=".14"/></g>`;
+h+=`<g id="g-pan" class="L"><g class="chunks">${disc(26,124,CX,CY,20).map(p=>fall(p,panc(),.2,1.2)).join("")}${disc(24,128,CX,CY,16).map(p=>fall(p,onion(),.5,1.2)).join("")}${disc(22,118,CX,CY,12).map(p=>fall(p,garlic(),.9,1)).join("")}</g></g>`;
+h+=`<g id="g-wpour" class="L"><path class="pour" d="M${CX+30} -10C${CX+30} 60 ${CX+36} 130 ${CX+30} 200" stroke="#eadc9a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/></g>`;
+h+=`<g id="g-bpour" class="L"><path class="pour" d="M${CX-30} -10C${CX-30} 60 ${CX-24} 130 ${CX-30} 200" stroke="#d6b45c" stroke-width="14" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-cpour" class="L"><path class="pour" d="M${CX-40} -10C${CX-40} 60 ${CX-34} 130 ${CX-40} 200" stroke="#fbf6ea" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+/* potatoes: half stay (tat), half get scooped out (tatb) */
+const TP=disc(26,128,CX,CY,40);
+h+=`<g id="g-tat" class="L"><g class="chunks">${TP.slice(0,13).map((p,i)=>fall(p,i%2?russet():baby(),.3,1.4)).join("")}</g></g>`;
+h+=`<g id="g-tatb" class="L">${TP.slice(13).map((p,i)=>fall(p,i%2?baby():russet(),.3,1.4)).join("")}</g>`;
+h+=`<g id="g-thyme" class="L"><g class="chunks">${disc(60,130,CX,CY,8).map(p=>fall(p,rnd()<.6?`<path d="M-2.5 0h5" stroke="#5e6e2e" stroke-width="1.8" stroke-linecap="round"/>`:`<circle r="1.6" fill="#2a2420"/>`,1,1.4)).join("")}</g></g>`;
+const bubs=(n,r)=>disc(n,r,CX,CY,14).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff8e0" stroke-width="1.5" ${dl(0,1.3)}/>`).join("");
+h+=`<g id="g-bub" class="L">${bubs(22,138)}</g>`;
+h+=`<g id="g-chz" class="L">${disc(8,90,CX,CY,40).map(p=>fall(p,boursin(),.2,.8)).join("")}${disc(40,126,CX,CY,10).map(p=>fall(p,shred(),.8,1.6)).join("")}</g>`;
+h+=`<g id="g-swirl" class="L"><g class="swirlw"><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round" opacity=".8"/></g></g></g></g>`;
+/* immersion blender, seen from above */
+h+=`<g id="g-blend" class="L"><g class="swirlw"><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24a84 84 0 1 1 -110 -30" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".8"/></g></g></g><g class="lidin"><g class="wob"><path d="M${CX+20} ${CY-14}L${CX+300} ${CY-250}" stroke="#000" stroke-width="40" stroke-linecap="round" opacity=".18" transform="translate(8 10)"/><path d="M${CX+20} ${CY-14}L${CX+300} ${CY-250}" stroke="#c3c8cc" stroke-width="22" stroke-linecap="round"/><path d="M${CX+120} ${CY-98}L${CX+300} ${CY-250}" stroke="#2b2b2e" stroke-width="44" stroke-linecap="round"/><circle cx="${CX+160}" cy="${CY-132}" r="7" fill="#e0a63a"/><circle cx="${CX}" cy="${CY}" r="46" fill="url(#steel)" stroke="#7d8389" stroke-width="2"/><circle cx="${CX}" cy="${CY}" r="30" fill="#6b7177"/><g transform="translate(${CX} ${CY})"><g class="swirl"><path d="M-22 0h44M0 -22v44" stroke="#c9ced2" stroke-width="6" stroke-linecap="round"/></g></g></g></g></g>`;
+let lid=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX}" cy="${CY}" r="188" fill="#2f2f33"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#45454a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="96" fill="#38383c"/><path d="M${CX-130} ${CY-110}A176 176 0 0 1 ${CX-10} ${CY-176}" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+lid+=`<rect x="${CX-110}" y="${CY+110}" width="220" height="34" rx="17" fill="#232326"/>`;
+lid+=`<circle cx="${CX+88}" cy="${CY-92}" r="30" fill="#1c1c1e"/><rect x="${CX+76}" y="${CY-118}" width="24" height="52" rx="8" fill="#4a4a4f" transform="rotate(35 ${CX+88} ${CY-92})"/><circle cx="${CX+88}" cy="${CY-92}" r="7" fill="#e0a63a"/>`;
+lid+=`<circle cx="${CX-64}" cy="${CY-112}" r="10" fill="#c9cdd1"/><circle class="pin" cx="${CX-64}" cy="${CY-112}" r="4.5" fill="#c8321c"/>`;
+lid+=`<circle class="press" cx="${CX}" cy="${CY}" r="168" fill="none" stroke="#e0a63a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 ${CX} ${CY})"/>`;
+lid+=[0,.4,.8].map(d=>`<circle class="vsteam" style="animation-delay:${.8+d}s" cx="${CX+96}" cy="${CY-104}" r="18" fill="#fff"/>`).join("");
+h+=lid+`</g></g>`;
+/* side bowl of crispy leeks, bottom right */
+const SX=530,SY=382;
+h+=`<g id="g-side" class="L"><circle cx="${SX+4}" cy="${SY+6}" r="62" fill="#000" opacity=".15"/><circle cx="${SX}" cy="${SY}" r="62" fill="url(#dish)"/><circle cx="${SX}" cy="${SY}" r="46" fill="#fbfaf7" stroke="#e2ddd3"/>${disc(22,36,SX,SY,9).map(p=>fall(p,crisp(),.2,.8)).join("")}</g>`;
+/* bowl of scooped potatoes, top right */
+const BX=530,BY=86;
+h+=`<g id="g-scoop" class="L"><circle cx="${BX+4}" cy="${BY+6}" r="66" fill="#000" opacity=".15"/><circle cx="${BX}" cy="${BY}" r="66" fill="url(#dish)"/><circle cx="${BX}" cy="${BY}" r="50" fill="#fbfaf7" stroke="#e2ddd3"/>${disc(9,32,BX,BY,18).map((p,i)=>fall(p,`<g transform="scale(.8)">${i%2?russet():baby()}</g>`,.3,1)).join("")}</g>`;
+/* potatoes, leeks and chives back in */
+h+=`<g id="g-back" class="L">${disc(12,120,CX,CY,44).map((p,i)=>fall(p,i%2?russet():baby(),1.2,1)).join("")}${disc(40,132,CX,CY,10).map(p=>fall(p,chive(),.6,1.2)).join("")}${disc(18,118,CX,CY,16).map(p=>fall(p,crisp(),2,1)).join("")}</g>`;
+h+=`<g id="g-steam" class="L">${[170,215,260,305,345].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+/* the finished bowl */
+const PX=280,PY=232;
+let pl=`<g id="g-bowl" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="196" ry="192" fill="#000" opacity=".2"/><circle cx="${PX}" cy="${PY}" r="194" fill="url(#glaze)"/><circle cx="${PX}" cy="${PY}" r="176" fill="none" stroke="#f3efe2" stroke-width="3" opacity=".5"/><circle cx="${PX}" cy="${PY}" r="158" fill="#e9e3d3"/><circle cx="${PX}" cy="${PY}" r="148" fill="url(#soup)"/>`;
+pl+=`<path d="M${PX-80} ${PY-20}C${PX-40} ${PY-70} ${PX+60} ${PY-60} ${PX+70} ${PY}" stroke="#fffaf0" stroke-width="6" fill="none" opacity=".6" stroke-linecap="round"/>`;
+pl+=disc(9,96,PX,PY,46).map((p,i)=>fall(p,i%2?russet():baby(),.3,.8)).join("");
+pl+=disc(26,90,PX+10,PY-10,10).map(p=>fall(p,shred(),.9,.8)).join("");
+pl+=disc(22,70,PX,PY,12).map(p=>fall(p,`<g transform="scale(1.2)">${crisp()}</g>`,1.3,.8)).join("");
+pl+=disc(50,112,PX,PY,9).map(p=>fall(p,chive(),1.6,.8)).join("");
+pl+=disc(28,120,PX,PY,8).map(p=>fall(p,`<circle r="1.5" fill="#2a2420"/>`,1.9,.6)).join("");
+pl+=`<ellipse cx="${PX-70}" cy="${PY-110}" rx="46" ry="12" fill="#fff" opacity=".3" transform="rotate(-28 ${PX-70} ${PY-110})"/>`;
+/* a soft pretzel for dipping */
+const ZX=520,ZY=390;
+pl+=`<g transform="translate(${ZX} ${ZY}) rotate(-18)"><g class="fall" style="animation-delay:2.2s"><path d="M0 28C-40 28 -58 -6 -40 -26C-22 -44 6 -20 0 4C-6 -20 22 -44 40 -26C58 -6 40 28 0 28Z M-30 14L30 -12 M30 14L-30 -12" stroke="#000" stroke-width="20" fill="none" opacity=".15" transform="translate(4 6)"/><path d="M0 28C-40 28 -58 -6 -40 -26C-22 -44 6 -20 0 4C-6 -20 22 -44 40 -26C58 -6 40 28 0 28Z M-30 14L30 -12 M30 14L-30 -12" stroke="#8a4a1a" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44 -18C-30 -40 -8 -30 -4 -10M44 -18C30 -40 8 -30 4 -10" stroke="#c07a3a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>${[[-38,-4],[-26,-30],[26,-30],[40,-6],[-12,22],[14,24],[-2,2],[22,4],[-20,4]].map(([x,y])=>`<rect x="${x-2}" y="${y-1.5}" width="4" height="3" rx=".8" fill="#fff"/>`).join("")}</g></g>`;
+h+=pl+`</g>`;
+sv.innerHTML=h;
+let cur=0,play=null,ac=null;
+const T=[];
+const KEY="potato-leek-soup";
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+const lab=s=>s<60?`${s} sec`:`${s/60} min`;
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${lab(s.tm.s)} timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store(KEY+"-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
+function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.s,end:Date.now()+s.tm.s*1000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load(KEY+"-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store(KEY+"-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+const q=new URLSearchParams(location.search).get("step");
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(q?+q-1:(+load(KEY+"-step")||0));
+}
+</script>
+<script src="../portions.js"></script>
+</body>
+</html>

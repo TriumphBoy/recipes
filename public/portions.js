@@ -264,6 +264,31 @@
 @media print{.stage .card,.hero .strip,body>section.band>.wrap{zoom:1}}`;
   document.head.appendChild(zcss);
 
+  /* ---------- photo ---------- */
+  // The recipe's photo from its home-page card (<slug>/<slug>.jpg) opens the page:
+  // above the title on phones, beside it on wider screens. Not printed.
+  const topEl = document.querySelector(".hero .top");
+  const slug = location.pathname.replace(/\/(index\.html)?$/, "").split("/").pop();
+  if (topEl && slug && location.hash !== "#thumb") {
+    const lead = document.createElement("div");
+    lead.className = "lead";
+    const img = document.createElement("img");
+    img.className = "photo"; img.width = 1200; img.height = 900;
+    img.alt = topEl.querySelector("h1").textContent;
+    img.onerror = () => { img.remove(); lead.classList.remove("lead"); };
+    img.src = slug + ".jpg";
+    topEl.before(lead);
+    lead.append(img, topEl);
+    const lcss = document.createElement("style");
+    lcss.textContent = `
+.lead{display:grid;gap:18px;margin-bottom:clamp(18px,3vw,30px)}
+.lead .photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.lead .top{margin-bottom:0}
+@media(min-width:760px){.lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}.lead .top{flex-direction:column;align-items:start;justify-content:center;flex-wrap:nowrap}}
+@media print{.lead{display:block}.lead .photo{display:none}}`;
+    document.head.appendChild(lcss);
+  }
+
   /* ---------- print ---------- */
   // A Print button at the top right of the header. The printout shows the title,
   // ingredients, every step written out (in the portions and units picked) and the notes,

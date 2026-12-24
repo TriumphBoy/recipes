@@ -5,8 +5,9 @@
    It rewrites: the <b> amount of each ingredient in #ing, the "Serves N" line,
    the step text (#cd), the step's "need" chips (#cl), the "Look for" cue (#cc)
    and the notes. Portions scale amounts only, never times or temperatures.
-   It also adds Text A− / A+ size buttons (see "text size" below) and a Print button
-   at the top right of the header (see "print" below). */
+   It also adds Text A− / A+ size buttons (see "text size" below), a Print button
+   at the top right of the header (see "print" below) and the timer alarm with its
+   volume buttons (see "timer sound" below). */
 (() => {
   const box = document.getElementById("portions");
   const list = document.getElementById("ing");
@@ -286,6 +287,121 @@
     if (m) steps = Function('"use strict";return ' + m[1])();
     if (!Array.isArray(steps)) steps = null;
   } catch (e) { steps = null; }
+  /* ---------- timer sound ---------- */
+  // "Timer Off / Low / Med / Loud" (alarm volume) in the header, on pages with step timers.
+  // Tapping a level plays a sample. One setting for the whole site, remembered.
+  // The page calls timerSound.start(tick) when a timer starts (that tap is what lets
+  // the browser play sound later) and timerSound.ring() when one finishes. The alarm
+  // keeps going until the finished timer is turned off or given another minute.
+  const dockEl = document.getElementById("dock");
+  if (dockEl && steps && steps.some(s => s.tm)) {
+    const LEVELS = { off: 0, low: .12, medium: .4, loud: 1 };
+    const saved = load("timersound");
+    let level = LEVELS[saved] != null ? saved : "loud";
+    let ctx = null, out = null, loop = null, worker = null, lock = null, playing = [];
+
+    const unlock = () => {
+      try {
+        // iPhone: "playback" sound is not muted by the silent switch (iOS 17 and later).
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
+      } catch (e) {}
+      try {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          out = ctx.createGain();
+          out.gain.value = LEVELS[level];
+          out.connect(ctx.destination);
+        }
+        if (ctx.state !== "running") { const p = ctx.resume(); if (p) p.catch(() => {}); }
+      } catch (e) {}
+    };
+    // Four quick two-tone beeps, pitched where small phone speakers are strongest.
+    const burst = () => {
+      if (!ctx) return;
+      try {
+        for (let i = 0; i < 4; i++) {
+          const t = ctx.currentTime + .03 + i * .2;
+          [[2093, .5], [2637, .3]].forEach(([hz, peak]) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "triangle"; o.frequency.value = hz;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(peak, t + .008);
+            g.gain.setValueAtTime(peak, t + .11);
+            g.gain.linearRampToValueAtTime(0, t + .14);
+            o.connect(g); g.connect(out);
+            o.start(t); o.stop(t + .15);
+            playing.push(o);
+            o.onended = () => { playing = playing.filter(x => x !== o); };
+          });
+        }
+      } catch (e) {}
+    };
+    const hush = () => {
+      clearInterval(loop); loop = null;
+      playing.forEach(o => { try { o.stop(); } catch (e) {} });
+      playing = [];
+    };
+    const ringing = () => dockEl.querySelector(".tm.done");
+    const ring = () => {
+      if (loop) return;
+      unlock(); burst();
+      loop = setInterval(() => {
+        if (!ringing()) return hush();
+        unlock(); burst();
+      }, 1500);
+    };
+
+    // Keep the screen on while a timer is on the page: a locked phone pauses the page and its timers.
+    const holdScreen = async () => {
+      if (lock || !navigator.wakeLock || document.hidden || !dockEl.children.length) return;
+      try {
+        const l = await navigator.wakeLock.request("screen");
+        if (lock || !dockEl.children.length) { l.release(); return; }
+        lock = l;
+        l.addEventListener("release", () => { if (lock === l) lock = null; });
+      } catch (e) {}
+    };
+    // Browsers slow down setInterval in background tabs, so a worker keeps the countdown on time.
+    const start = tick => {
+      unlock();
+      if (worker || !tick) return;
+      try {
+        const url = URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),500)"], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = () => tick();
+      } catch (e) { worker = null; }
+    };
+    new MutationObserver(() => {
+      if (loop && !ringing()) hush();
+      if (dockEl.children.length) { holdScreen(); return; }
+      if (worker) { worker.terminate(); worker = null; }
+      if (lock) lock.release();
+    }).observe(dockEl, { childList: true });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (ctx) unlock(); holdScreen(); } });
+    // A phone call or another app can pause the page's sound; the next tap brings it back.
+    document.addEventListener("click", () => { if (ctx && dockEl.children.length) unlock(); });
+
+    // On a finished timer the ✕ becomes a clear "Turn off" button.
+    const dcss = document.createElement("style");
+    dcss.textContent = `
+.tm.done button[data-a=x]{font-size:0;min-height:44px;padding:0 16px;background:#2a1a05;color:#fff;border-color:#2a1a05}
+.tm.done button[data-a=x]::after{content:"Turn off";font-size:16px;font-weight:700}`;
+    document.head.appendChild(dcss);
+
+    const vBtns = group("Timer", "v", [["off", "Off"], ["low", "Low"], ["medium", "Med"], ["loud", "Loud"]]);
+    vBtns[0].parentElement.setAttribute("aria-label", "Timer sound volume");
+    const showLevel = () => vBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === level)));
+    vBtns.forEach(b => b.addEventListener("click", () => {
+      level = b.dataset.v;
+      store("timersound", level);
+      showLevel(); unlock();
+      if (out) out.gain.value = LEVELS[level];
+      if (!loop) { hush(); burst(); }
+    }));
+    showLevel();
+    window.timerSound = { start, ring };
+  }
+
   const ingCol = list.closest(".cols > *") || list.parentElement;
   let ps = null;
   if (steps && ingCol) {

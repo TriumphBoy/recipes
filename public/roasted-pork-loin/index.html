@@ -233,7 +233,7 @@ h+=steam("steam");
 
 sv.innerHTML=h;
 
-let cur=0,play=null,ac=null;
+let cur=0,play=null;
 const T=[];
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -264,8 +264,6 @@ function start(){
   strip[cur].classList.add("run");
 }
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
-function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}}
-function beep(){if(!ac)return;try{for(let k=0;k<3;k++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
 function dock(){
   $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
   tick();
@@ -275,13 +273,13 @@ function tick(){
   for(const t of T){
     const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
     const left=(t.end-now)/1000;
-    if(!t.done&&left<=0){t.done=true;beep();el.classList.add("done")}
+    if(!t.done&&left<=0){t.done=true;if(window.timerSound)timerSound.ring();el.classList.add("done")}
     el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
     el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
   }
 }
 setInterval(tick,500);
-$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;audio();T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;if(window.timerSound)timerSound.start(tick);T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
 $("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
 $("prev").addEventListener("click",()=>go(cur-1));
 $("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));

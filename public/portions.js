@@ -438,7 +438,8 @@
     if (!ps) return;
     ps.innerHTML = "<h2>Steps</h2><ol></ol>";
     const ol = ps.querySelector("ol");
-    steps.forEach(x => {
+    // A page whose steps change (roast turkey's weight box) shares them as window.recipeSteps.
+    (window.recipeSteps || steps).forEach(x => {
       const li = document.createElement("li");
       const h = document.createElement("b"); h.textContent = x.t || "";
       const d = document.createElement("span"); d.textContent = render(x.d || "", scaleStep);

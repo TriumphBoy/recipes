@@ -288,6 +288,16 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
+      <li class="rc" data-c="turkey" data-k="roast turkey christmas thanksgiving holiday festive dinner gordon ramsay lemon parsley garlic butter bacon bay leaves weight calculator probe oven roasting tin">
+        <a href="roast-turkey/index.html">
+          <div class="th"><img src="roast-turkey/roast-turkey.jpg" alt="Roast turkey topped with bacon on a platter with lemon, parsley and carved slices" data-f="roast-turkey/index.html#thumb" loading="lazy"></div>
+          <div class="body">
+            <h3>Roast turkey with lemon, parsley and garlic</h3>
+            <p>Buttered under and over the skin and topped with bacon. Enter your turkey's weight to set the times.</p>
+            <ul class="tags"><li>Serves 8 to 10</li><li>About 3½ hr with resting</li><li>13 steps</li><li>Oven</li></ul>
+          </div>
+        </a>
+      </li>
     </ul>
     <p class="none" id="none" hidden>No recipes match that search in this category.</p>
   </div>
@@ -301,7 +311,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 const art=i=>{const f=document.createElement("iframe");f.src=i.dataset.f;f.title="Picture of the finished dish";f.tabIndex=-1;f.setAttribute("aria-hidden","true");i.replaceWith(f)};
 document.querySelectorAll(".th img").forEach(i=>{if(i.complete&&!i.naturalWidth)art(i);else i.addEventListener("error",()=>art(i))});
 /* food categories: each card lists its own in data-c; a recipe can be in several */
-const CATS=[["all","All"],["chicken","Chicken"],["beef","Beef"],["pork","Pork"],["seafood","Seafood"],["pasta","Pasta"],["soups","Soups & stews"],["vegetarian","Vegetarian"],["sides","Sides"]];
+const CATS=[["all","All"],["chicken","Chicken"],["turkey","Turkey"],["beef","Beef"],["pork","Pork"],["seafood","Seafood"],["pasta","Pasta"],["soups","Soups & stews"],["vegetarian","Vegetarian"],["sides","Sides"]];
 const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none"),bar=document.getElementById("cats");
 const inCat=(c,k)=>k==="all"||c.dataset.c.split(" ").includes(k);
 let cat="all";

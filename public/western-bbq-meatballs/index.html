@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Instant Pot Western Barbeque Meatballs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, warm and calm (companion to the stroganoff page)
+   IDEA a recipe card propped beside the stove, the cooking seen from above
+   PICTURE an animated top-down scene for every step: cutting board, jug and mixing bowl, then the Instant Pot, a serving bowl last
+   COLOUR sage-green ground, stainless steel, barbeque red-brown
+   TYPE Young Serif display + Figtree text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+#scene .fall,#scene .melt,#scene .swirl,#scene .steam,#scene .bub,#scene .lidin,#scene .rise,#liq{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+#liq,#bsauce{fill:#8f2f16}
+#scene[data-s="5"] #liq{animation:spread 3.4s .8s ease-out both}
+@keyframes spread{from{transform:scale(.1)}to{transform:none}}
+#scene[data-s="5"] #g-sball{animation:fadein 1.6s 3.4s ease-out both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#jw{fill:#6b3514}
+#scene[data-s="2"] #jw{animation:brew 4s 1.6s ease-in both}
+@keyframes brew{from{fill:#cfe3ea}to{fill:#6b3514}}
+#scene[data-s="2"] .cube{animation:cube 4.6s .2s ease-in both}
+.cube{opacity:0}
+@keyframes cube{0%{transform:translateY(-190px);opacity:1}22%{transform:none;opacity:1}100%{transform:scale(.2);opacity:0}}
+#scene[data-s="3"] #bsauce{animation:mix 4.5s 1.6s ease-in both}
+@keyframes mix{from{fill:#6b3514}to{fill:#8f2f16}}
+.blob{opacity:0;transform-box:fill-box;transform-origin:center}
+#scene[data-s="3"] .blob{animation:blob 5s ease-in-out both}
+@keyframes blob{0%{transform:scale(.1);opacity:0}25%{transform:none;opacity:1}60%{opacity:1}100%{transform:scale(1.5) rotate(60deg);opacity:0}}
+.pour{stroke-dasharray:260;stroke-dashoffset:260}
+#scene[data-s="5"] .pour{animation:pour 3.6s ease-in-out forwards}
+@keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.press{stroke-dasharray:1056;stroke-dashoffset:1056}
+#scene[data-s="6"] .press{animation:press 6s 1.4s linear forwards}
+@keyframes press{to{stroke-dashoffset:0}}
+#scene[data-s="7"] .press{stroke-dashoffset:0;animation:release 6s 1s linear forwards}
+@keyframes release{to{stroke-dashoffset:1056}}
+.vsteam{opacity:0;transform-box:fill-box;transform-origin:center}
+#scene[data-s="7"] .vsteam{animation:vs 1.6s 7s ease-out infinite}
+@keyframes vs{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate(40px,-70px) scale(1.6);opacity:0}}
+.pin{transition:transform 1s}
+#scene[data-s="7"] .pin{animation:pin 1s 6.4s ease-in both}
+@keyframes pin{to{fill:#c9cdd1}}
+.swirlw{opacity:0}
+#scene[data-s="3"] .swirlw{animation:swf 6s 1.8s ease-in-out both}
+@keyframes swf{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
+.swirl{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+#scene[data-s="1"] #g-chop .fall,#scene[data-s="3"] #g-bon .fall,#scene[data-s="4"] #g-fball .fall,#scene[data-s="8"] #g-plate .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+#scene[data-s="6"] #g-lid .lidin{animation:lidin 1s .2s ease-out both}
+@keyframes lidin{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Instant Pot western barbeque meatballs</h1>
+      <p>Serves about 8. About 35 minutes, most of it hands-off. Stir together a tangy molasses barbeque sauce, pour it over a bag of frozen meatballs and pressure cook for just 5 minutes.</p>
+    </div>
+    <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 8</div>
+        <h2 id="ct">Chop the onions</h2>
+        <p id="cd"></p>
+        <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Onions</button>
+      <button type="button" data-i="1"><b>2</b>Broth</button>
+      <button type="button" data-i="2"><b>3</b>Sauce</button>
+      <button type="button" data-i="3"><b>4</b>Meatballs</button>
+      <button type="button" data-i="4"><b>5</b>Pour</button>
+      <button type="button" data-i="5"><b>6</b>Pressure</button>
+      <button type="button" data-i="6"><b>7</b>Release</button>
+      <button type="button" data-i="7"><b>8</b>Serve</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">Meatballs</li>
+        <li><label><input type="checkbox"><span><b>2 lb (900 g)</b>frozen meatballs</span></label></li>
+        <li class="grp">Western barbeque sauce</li>
+        <li><label><input type="checkbox"><span><b>¾ cup</b>chopped onions</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 cup</b>ketchup</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ cup</b>molasses</span></label></li>
+        <li><label><input type="checkbox"><span><b>⅔ cup</b>vinegar</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 cup</b>boiling water</span></label></li>
+        <li><label><input type="checkbox"><span><b>1 × Oxo beef cube, or 2 tbsp</b>Beef Bovril</span></label></li>
+        <li><label><input type="checkbox"><span><b>2 tsp</b>mustard</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ tsp</b>salt</span></label></li>
+        <li><label><input type="checkbox"><span><b>½ tsp</b>pepper</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Slow cooker version</h3><p>This is how the recipe was first written: pour the sauce over the frozen meatballs in a large slow cooker and cook on low for at least 6 hours.</p></div>
+      <div class="note"><h3>Which meatballs?</h3><p>The 5 minutes suits fully cooked frozen meatballs. If your bag says raw, check that they read 74°C (165°F) in the middle before serving.</p></div>
+      <div class="note"><h3>Avoid the Burn warning</h3><p>Ketchup and molasses are thick and can catch on the bottom. Put the meatballs in first, pour the sauce over, and don’t stir until after cooking.</p></div>
+      <div class="note"><h3>To serve</h3><p>Good over rice with a little chopped parsley, as in the photo, or on their own with picks for a party.</p></div>
+      <div class="note"><h3>Vinegar and mustard</h3><p>The recipe doesn’t say which kinds, so use what you have.</p></div>
+      <div class="note"><h3>Source</h3><p>“Western Barbeque Sauce for Meatballs”, from Miv’s own recipe collection, with a handwritten Instant Pot time. The number of servings and total time are estimates.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Chop the onions",d:"Peel the onion and chop it into small, even pieces, about ¾ cup in all.",c:"small pieces that will soften into the sauce",n:["¾ cup chopped onions","Cutting board"]},
+{t:"Dissolve the beef cube",d:"Drop the Oxo cube (or the Beef Bovril) into 1 cup boiling water and stir until it has dissolved.",c:"a clear brown broth with no lumps left",n:["1 cup boiling water","1 × Oxo beef cube, or 2 tbsp Beef Bovril"]},
+{t:"Mix the sauce",d:"Pour the broth into a bowl. Stir in the ketchup, molasses, vinegar, mustard, salt, pepper and chopped onions.",c:"a smooth, red-brown sauce with the molasses mixed right in",n:["1 cup ketchup","½ cup molasses","⅔ cup vinegar","2 tsp mustard","½ tsp salt","½ tsp pepper","Chopped onions"]},
+{t:"Add the meatballs",d:"Tip the meatballs into the Instant Pot straight from the freezer. There’s no need to thaw them.",c:"meatballs spread out evenly",n:["2 lb (900 g) frozen meatballs"]},
+{t:"Pour the sauce over",d:"Pour all of the sauce over the meatballs. Don’t stir, so the thick sauce stays off the bottom of the pot.",c:"every meatball on top wearing some sauce",n:["Barbeque sauce"]},
+{t:"Pressure cook",d:"Lock the lid and set the valve to Sealing. Cook on High Pressure for 5 minutes. The pot needs time to come up to pressure first.",c:"the float valve popping up, then the 5 min countdown",n:["Lid on","Valve to Sealing","High Pressure, 5 min"]},
+{t:"Quick release",d:"As soon as the time is up, carefully turn the valve to Venting and let the steam out. Keep your hands and face away from it. Open the lid once the float valve has dropped.",c:"the float valve dropping before you open the lid",n:["Valve to Venting","Oven mitt"]},
+{t:"Stir and serve",d:"Give everything a good stir so the meatballs are coated, then spoon them into a bowl with plenty of sauce.",c:"glossy meatballs, hot all the way through",n:["Big spoon","Serving bowl"]}
+];
+const V={board:[1],chop:[1],jug:[2],bowl:[3],bon:[3],swirl:[3],pot:[4,5,6,7],fball:[4,5],liq:[5],sball:[5],pour:[5],lid:[6,7],steam:[2,8],plate:[8]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=41;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+const onion=()=>`<rect x="-7" y="-5" width="14" height="10" rx="3" fill="#f7f1e2" stroke="#cdbf9c" stroke-width="1"/><path d="M-4 -1Q0 -4 5 -1" stroke="#dccfae" stroke-width="1.2" fill="none"/>`;
+const ball=(c,e,hi)=>`<circle r="25" fill="${c}" stroke="${e}" stroke-width="2"/><circle cx="8" cy="9" r="3" fill="${e}" opacity=".45"/><circle cx="-10" cy="8" r="2.4" fill="${e}" opacity=".45"/><circle cx="11" cy="-8" r="2" fill="${e}" opacity=".45"/>${hi}`;
+const frozen=ball("#94694c","#5f3d28",`<path d="M-19 -9A21 21 0 0 1 9 -19Q0 -8 -19 -9Z" fill="#eaf4f8" opacity=".75"/><circle cx="4" cy="2" r="1.6" fill="#fff"/><circle cx="-5" cy="12" r="1.4" fill="#fff"/>`);
+const glazed=ball("#7d2c14","#4a1608",`<ellipse cx="-8" cy="-10" rx="9" ry="5" fill="#ffd9b8" opacity=".6" transform="rotate(-30 -8 -10)"/>`);
+const CX=250,CY=222;
+let h=`<defs>
+<radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient>
+<radialGradient id="steel" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#9aa0a6"/></radialGradient>
+<radialGradient id="steelin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#d4d8dc"/><stop offset="1" stop-color="#8f959b"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient>
+</defs>`;
+/* board */
+let bd=`<g id="g-board" class="L"><rect x="68" y="92" width="440" height="290" rx="22" fill="#000" opacity=".18"/><rect x="60" y="84" width="440" height="290" rx="22" fill="url(#wood)"/>`;
+for(let i=0;i<9;i++){const y=104+i*30+rnd()*10;bd+=`<path d="M64 ${f(y)}Q180 ${f(y-8+rnd()*16)} 280 ${f(y)}T496 ${f(y+rnd()*6)}" stroke="#a8743f" stroke-width="1.4" fill="none" opacity=".35"/>`}
+h+=bd+`</g>`;
+h+=`<g id="g-chop" class="L"><g transform="translate(160 228)"><circle r="62" fill="#e9dfc4" stroke="#b98a45" stroke-width="5"/>${[50,38,26,14].map(r=>`<circle r="${r}" fill="none" stroke="#c9bb93" stroke-width="2.5"/>`).join("")}<circle r="5" fill="#c9bb93"/></g>${disc(56,92,360,228,15).map(p=>fall(p,onion(),.3,2.4)).join("")}</g>`;
+/* jug of broth */
+h+=`<g id="g-jug" class="L"><ellipse cx="310" cy="246" rx="150" ry="148" fill="#000" opacity=".18"/><path d="M430 200h62q26 0 26 30t-26 30h-62" fill="none" stroke="#dfe9ec" stroke-width="22"/><path d="M168 200L128 230L168 260Z" fill="#dfe9ec"/><circle cx="300" cy="230" r="146" fill="#eef5f7"/><circle id="jw" cx="300" cy="230" r="126"/><ellipse cx="250" cy="170" rx="46" ry="20" fill="#fff" opacity=".18"/><g transform="translate(300 230)"><g class="cube"><rect x="-24" y="-24" width="48" height="48" rx="6" fill="#7a4a22" stroke="#4e2c10" stroke-width="2"/><path d="M-14 -12h26M-14 2h20" stroke="#a87443" stroke-width="3" stroke-linecap="round"/></g></g>${disc(16,105,300,230,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#fff3d6" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
+/* mixing bowl */
+h+=`<g id="g-bowl" class="L"><ellipse cx="312" cy="248" rx="196" ry="192" fill="#000" opacity=".18"/><circle cx="300" cy="230" r="194" fill="url(#dish)"/><circle id="bsauce" cx="300" cy="230" r="166"/><ellipse cx="236" cy="150" rx="60" ry="24" fill="#fff" opacity=".12"/>${[[240,190,50,"#c8281a",.3],[360,200,42,"#24100a",.9],[290,300,24,"#e0ac2c",1.5]].map(b=>`<ellipse class="blob" style="animation-delay:${b[4]}s" cx="${b[0]}" cy="${b[1]}" rx="${b[2]}" ry="${f(b[2]*.72)}" fill="${b[3]}"/>`).join("")}</g>`;
+h+=`<g id="g-swirl" class="L"><g class="swirlw"><g transform="translate(300 230)"><g class="swirl"><path d="M0 0a18 18 0 1 1 28 10a40 40 0 1 1 -58 -22a62 62 0 1 1 88 24" fill="none" stroke="#c65a34" stroke-width="8" stroke-linecap="round"/></g></g></g></g>`;
+h+=`<g id="g-bon" class="L">${disc(40,146,300,230,18).map(p=>fall(p,onion(),2.4,1.6)).join("")}</g>`;
+/* instant pot */
+h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="200" ry="198" fill="#000" opacity=".2"/><rect x="${CX-218}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX+174}" y="${CY-26}" width="44" height="52" rx="14" fill="#1b1b1d"/><rect x="${CX-64}" y="${CY+168}" width="128" height="44" rx="12" fill="#1b1b1d"/><rect x="${CX-30}" y="${CY+186}" width="60" height="16" rx="4" fill="#e09a35" opacity=".9"/><circle cx="${CX}" cy="${CY}" r="192" fill="#262628"/><circle cx="${CX}" cy="${CY}" r="182" fill="none" stroke="#3c3c40" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="170" fill="url(#steel)"/><circle cx="${CX}" cy="${CY}" r="156" fill="url(#steelin)"/>${[120,90,60].map(r=>`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#fff" stroke-width="1" opacity=".18"/>`).join("")}<path d="M${CX-140} ${CY-80}A162 162 0 0 1 ${CX-10} ${CY-162}" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></g>`;
+const MB=[[0,0],...[0,1,2,3,4,5].map(i=>[54*Math.cos(i*1.0472+.2),54*Math.sin(i*1.0472+.2)]),...[...Array(12).keys()].map(i=>[109*Math.cos(i*.5236),109*Math.sin(i*.5236)])].map(p=>[CX+p[0]*1.06,CY+p[1]*1.06,rnd()*30-15]);
+h+=`<g id="g-fball" class="L">${MB.map(p=>fall(p,`<g transform="scale(1.06)">${frozen}</g>`,.2,1.8)).join("")}</g>`;
+h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="154"/></g>`;
+h+=`<g id="g-sball" class="L">${MB.map(p=>`<g ${at(p[0],p[1],p[2],1.02)}>${glazed}</g>`).join("")}${disc(22,135,CX,CY,20).map(p=>`<g ${at(p[0],p[1],p[2],.8)}>${onion()}</g>`).join("")}</g>`;
+h+=`<g id="g-pour" class="L"><path class="pour" d="M${CX+30} -10C${CX+30} 60 ${CX+36} 130 ${CX+30} 200" stroke="#8f2f16" stroke-width="20" fill="none" stroke-linecap="round"/></g>`;
+let lid=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX}" cy="${CY}" r="188" fill="#2f2f33"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#45454a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="96" fill="#38383c"/><path d="M${CX-130} ${CY-110}A176 176 0 0 1 ${CX-10} ${CY-176}" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/>`;
+lid+=`<rect x="${CX-110}" y="${CY+110}" width="220" height="34" rx="17" fill="#232326"/>`;
+lid+=`<circle cx="${CX+88}" cy="${CY-92}" r="30" fill="#1c1c1e"/><rect x="${CX+76}" y="${CY-118}" width="24" height="52" rx="8" fill="#4a4a4f" transform="rotate(35 ${CX+88} ${CY-92})"/><circle cx="${CX+88}" cy="${CY-92}" r="7" fill="#e09a35"/>`;
+lid+=`<circle cx="${CX-64}" cy="${CY-112}" r="10" fill="#c9cdd1"/><circle class="pin" cx="${CX-64}" cy="${CY-112}" r="4.5" fill="#c8321c"/>`;
+lid+=`<circle class="press" cx="${CX}" cy="${CY}" r="168" fill="none" stroke="#e09a35" stroke-width="6" stroke-linecap="round" transform="rotate(-90 ${CX} ${CY})"/>`;
+lid+=[0,.5,1].map(d=>`<circle class="vsteam" style="animation-delay:${7+d}s" cx="${CX+96}" cy="${CY-104}" r="16" fill="#fff"/>`).join("");
+h+=lid+`</g></g>`;
+/* serving bowl */
+const PX=300,PY=232;
+const BB=[[0,0],...[0,1,2,3,4,5].map(i=>[61*Math.cos(i*1.0472+.5),61*Math.sin(i*1.0472+.5)]),...[...Array(11).keys()].map(i=>[121*Math.cos(i*.5712+.1),121*Math.sin(i*.5712+.1)])];
+let pl=`<g id="g-plate" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="206" ry="200" fill="#000" opacity=".18"/><circle cx="${PX}" cy="${PY}" r="204" fill="url(#dish)"/><circle cx="${PX}" cy="${PY}" r="172" fill="#8f2f16" stroke="#e2ddd3" stroke-width="3"/>`;
+pl+=BB.map((p,i)=>fall([PX+p[0],PY+p[1],rnd()*30-15],`<g transform="scale(1.18)">${glazed}</g>`,.2+i*.05,.3)).join("");
+pl+=disc(26,150,PX,PY,22).map(p=>fall([p[0],p[1],p[2]],`<g transform="scale(.85)">${onion()}</g>`,1.4,.8)).join("");
+h+=pl+`</g>`;
+h+=`<g id="g-steam" class="L">${[210,255,300,345,390].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+sv.innerHTML=h;
+let cur=0,play=null;
+const T=[];
+const KEY="western-bbq-meatballs";
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+const lab=s=>s<60?`${s} sec`:`${s/60} min`;
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${lab(s.tm.s)} timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store(KEY+"-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;if(window.timerSound)timerSound.ring();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;if(window.timerSound)timerSound.start(tick);T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.s,end:Date.now()+s.tm.s*1000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load(KEY+"-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store(KEY+"-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+const q=new URLSearchParams(location.search).get("step");
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(q?+q-1:(+load(KEY+"-step")||0));
+}
+</script>
+<script src="../portions.js"></script>
+</body>
+</html>

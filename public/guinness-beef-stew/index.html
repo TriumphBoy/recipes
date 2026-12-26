@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer}
 .tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
 .tm.done .tt{color:#2a1a05}
 @keyframes ding{to{filter:brightness(1.15)}}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(142px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
 .strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
 .strip button:hover{background:rgba(255,255,255,.18)}
 .strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
@@ -89,25 +89,28 @@ button{font:inherit;cursor:pointer}
 .bf{fill:#6e3420}
 #scene[data-s="3"] .bf{animation:sear 7s 1.2s ease-in both}
 @keyframes sear{from{fill:#c4473c}to{fill:#6e3420}}
+.mu{fill:#a57b52}
+#scene[data-s="4"] .mu{animation:mush 6s 1s ease-in both}
+@keyframes mush{from{fill:#e2cfae}to{fill:#a57b52}}
 .oni{stroke:#dcb565}
-#scene[data-s="4"] .oni{animation:oni 6s 1s ease-in both}
+#scene[data-s="5"] .oni{animation:oni 6s 1s ease-in both}
 @keyframes oni{from{stroke:#f1e6c6}to{stroke:#dcb565}}
 #liq{fill:#6b4122}
-#scene[data-s="6"] #liq{fill:#2f190d;animation:spread 2.4s ease-out both}
+#scene[data-s="7"] #liq{fill:#2f190d;animation:spread 2.4s ease-out both}
 @keyframes spread{from{transform:scale(.12)}to{transform:none}}
-#scene[data-s="7"] #liq{animation:broth 4s .6s ease-in-out both}
+#scene[data-s="8"] #liq{animation:broth 4s .6s ease-in-out both}
 @keyframes broth{from{fill:#2f190d}to{fill:#6b4122}}
-#scene[data-s="9"] #liq{animation:thick 8s 1.5s ease-in both}
+#scene[data-s="10"] #liq{animation:thick 8s 1.5s ease-in both}
 @keyframes thick{from{fill:#6b4122}to{fill:#4d2b14}}
-#scene[data-s="6"] .smear{animation:smear 5s 1.2s ease-in-out both}
+#scene[data-s="7"] .smear{animation:smear 5s 1.2s ease-in-out both}
 @keyframes smear{0%,45%{transform:none;opacity:1}100%{transform:scale(2.2);opacity:0}}
-#scene[data-s="6"] #g-foam ellipse{animation:foam 6s 1.4s ease-in-out both}
+#scene[data-s="7"] #g-foam ellipse{animation:foam 6s 1.4s ease-in-out both}
 @keyframes foam{from{opacity:0}30%{opacity:.75}to{opacity:.35}}
 .pour{stroke-dasharray:260;stroke-dashoffset:260}
-#scene[data-s="6"] .pour,#scene[data-s="7"] .pour{animation:pour 3s ease-in-out forwards}
+#scene[data-s="7"] .pour,#scene[data-s="8"] .pour{animation:pour 3s ease-in-out forwards}
 @keyframes pour{40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .lidin{opacity:0}
-#scene[data-s="8"] .lidin{animation:lid 1.4s .6s ease-out both}
+#scene[data-s="9"] .lidin{animation:lid 1.4s .6s ease-out both}
 @keyframes lid{from{transform:translateY(-80px);opacity:0}to{transform:none;opacity:1}}
 .glow{animation:glow 1.8s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.25}to{opacity:.7}}
@@ -119,7 +122,7 @@ button{font:inherit;cursor:pointer}
 @keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
 .glint{animation:glint 1.6s ease-in-out infinite alternate}
 @keyframes glint{from{opacity:.15}to{opacity:.45}}
-#scene[data-s="1"] #g-board .fall,#scene[data-s="2"] #g-bacon .fall,#scene[data-s="3"] #g-beef .fall,#scene[data-s="3"] #g-sideA .fall,#scene[data-s="4"] #g-sideB .fall,#scene[data-s="4"] #g-veg .fall,#scene[data-s="5"] #g-flour .fall,#scene[data-s="6"] #g-paste .fall,#scene[data-s="7"] #g-stew .fall,#scene[data-s="7"] #g-herb .fall,#scene[data-s="10"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+#scene[data-s="1"] #g-board .fall,#scene[data-s="2"] #g-bacon .fall,#scene[data-s="3"] #g-beef .fall,#scene[data-s="3"] #g-sideA .fall,#scene[data-s="4"] #g-sideB .fall,#scene[data-s="4"] #g-mush .fall,#scene[data-s="5"] #g-sideC .fall,#scene[data-s="10"] #g-mush2 .fall,#scene[data-s="5"] #g-veg .fall,#scene[data-s="6"] #g-flour .fall,#scene[data-s="7"] #g-paste .fall,#scene[data-s="8"] #g-stew .fall,#scene[data-s="8"] #g-herb .fall,#scene[data-s="11"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
 @keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
 </style>
 <header class="band hero">
@@ -127,13 +130,13 @@ button{font:inherit;cursor:pointer}
     <a class="home" href="../index.html">← All recipes</a>
     <div class="top">
       <h1>Guinness beef stew</h1>
-      <p>Serves about 6. About 3 hours, mostly simmering. Chuck roast, bacon, carrots and potatoes in a dark Guinness gravy with a kick of horseradish.</p>
+      <p>Serves about 6. About 3 hours, mostly simmering. Chuck roast, bacon, mushrooms, carrots and potatoes in a dark Guinness gravy with a kick of horseradish.</p>
     </div>
     <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
     <div class="stage">
       <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
       <article class="card" aria-live="polite">
-        <div class="count" id="cn">Step 1 of 10</div>
+        <div class="count" id="cn">Step 1 of 11</div>
         <h2 id="ct">Prep everything</h2>
         <p id="cd"></p>
         <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
@@ -151,13 +154,14 @@ button{font:inherit;cursor:pointer}
       <button type="button" data-i="0"><b>1</b>Prep</button>
       <button type="button" data-i="1"><b>2</b>Bacon</button>
       <button type="button" data-i="2"><b>3</b>Sear</button>
-      <button type="button" data-i="3"><b>4</b>Onion</button>
-      <button type="button" data-i="4"><b>5</b>Flour</button>
-      <button type="button" data-i="5"><b>6</b>Guinness</button>
-      <button type="button" data-i="6"><b>7</b>Fill pot</button>
-      <button type="button" data-i="7"><b>8</b>Simmer</button>
-      <button type="button" data-i="8"><b>9</b>Thicken</button>
-      <button type="button" data-i="9"><b>10</b>Serve</button>
+      <button type="button" data-i="3"><b>4</b>Mushrooms</button>
+      <button type="button" data-i="4"><b>5</b>Onion</button>
+      <button type="button" data-i="5"><b>6</b>Flour</button>
+      <button type="button" data-i="6"><b>7</b>Guinness</button>
+      <button type="button" data-i="7"><b>8</b>Fill pot</button>
+      <button type="button" data-i="8"><b>9</b>Simmer</button>
+      <button type="button" data-i="9"><b>10</b>Thicken</button>
+      <button type="button" data-i="10"><b>11</b>Serve</button>
     </nav>
   </div>
 </header>
@@ -196,21 +200,23 @@ button{font:inherit;cursor:pointer}
         <li><label><input type="checkbox" id="i5"><span><b>4 cloves</b>garlic, minced</span></label></li>
         <li><label><input type="checkbox" id="i6"><span><b>3</b>carrots, in bite-size pieces</span></label></li>
         <li><label><input type="checkbox" id="i7"><span><b>1 lb (450 g)</b>Yukon Gold potatoes, peeled, in bite-size pieces</span></label></li>
+        <li><label><input type="checkbox" id="i8"><span><b>8 oz (225 g)</b>cremini or button mushrooms, halved</span></label></li>
         <li class="grp">Sauce</li>
-        <li><label><input type="checkbox" id="i8"><span><b>¼ cup (30 g)</b>flour</span></label></li>
-        <li><label><input type="checkbox" id="i9"><span><b>12 fl oz (355 ml)</b>Guinness or other dark beer</span></label></li>
-        <li><label><input type="checkbox" id="i10"><span><b>2 tbsp</b>tomato paste</span></label></li>
-        <li><label><input type="checkbox" id="i11"><span><b>3–4 cups (750–1000 ml)</b>chicken broth</span></label></li>
-        <li><label><input type="checkbox" id="i12"><span><b>2 tsp</b>Worcestershire sauce</span></label></li>
-        <li><label><input type="checkbox" id="i13"><span><b>⅓ cup (80 ml)</b>prepared horseradish</span></label></li>
-        <li><label><input type="checkbox" id="i14"><span><b>1–2 tsp</b>dried thyme</span></label></li>
-        <li><label><input type="checkbox" id="i15"><span><b>To garnish</b>fresh parsley, chopped</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>¼ cup (30 g)</b>flour</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>12 fl oz (355 ml)</b>Guinness or other dark beer</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>2 tbsp</b>tomato paste</span></label></li>
+        <li><label><input type="checkbox" id="i12"><span><b>3–4 cups (750–1000 ml)</b>chicken broth</span></label></li>
+        <li><label><input type="checkbox" id="i13"><span><b>2 tsp</b>Worcestershire sauce</span></label></li>
+        <li><label><input type="checkbox" id="i14"><span><b>⅓ cup (80 ml)</b>prepared horseradish</span></label></li>
+        <li><label><input type="checkbox" id="i15"><span><b>1–2 tsp</b>dried thyme</span></label></li>
+        <li><label><input type="checkbox" id="i16"><span><b>To garnish</b>fresh parsley, chopped</span></label></li>
       </ul>
     </div>
     <div class="notes">
       <h2>Notes</h2>
       <div class="note"><h3>Servings and heat</h3><p>The recipe doesn't say how many it serves or how high to set the burner for browning. About 6 servings and medium to medium-high heat are estimates.</p></div>
       <div class="note"><h3>Sear in batches</h3><p>A crowded pot steams the beef instead of browning it. Give the pieces some room.</p></div>
+      <div class="note"><h3>Mushrooms</h3><p>These are our addition, not in the original recipe. Browning them first and adding them near the end keeps them meaty instead of soggy.</p></div>
       <div class="note"><h3>How much broth</h3><p>Pour in just enough to cover the meat and vegetables. You may not need all of it.</p></div>
       <div class="note"><h3>Source</h3><p>Guinness Beef Stew from Sam The Cooking Guy, <a href="https://www.thecookingguy.com/recipes/guinness-beef-stew">thecookingguy.com</a>. <a href="https://youtu.be/Ldd-Dam19kY">Watch the video</a>.</p></div>
     </div>
@@ -220,18 +226,19 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const S=[
-{t:"Prep everything",d:"Dice the bacon. Trim the excess fat from the beef and cut it into large bite-size pieces. Roughly chop the onion, mince the garlic, and cut the carrots and peeled potatoes into bite-size pieces.",c:"everything chopped and ready before the pot goes on",n:["Cutting board","Heavy pot with a lid"]},
+{t:"Prep everything",d:"Dice the bacon. Trim the excess fat from the beef and cut it into large bite-size pieces. Roughly chop the onion, mince the garlic, and cut the carrots and peeled potatoes into bite-size pieces. Wipe the mushrooms clean and halve them.",c:"everything chopped and ready before the pot goes on",n:["Cutting board","Heavy pot with a lid"]},
 {t:"Cook the bacon",d:"Cook the bacon in the pot until it is not quite crispy. Move it to a plate.",c:"browned bacon that still has a little bend",n:["¼ lb diced bacon","Heavy pot","Plate"]},
 {t:"Sear the beef",d:"Season the beef well with salt and pepper. Sear it in batches without crowding, adding a little olive oil if the pot looks dry. Move it to the plate with the bacon.",c:"a deep brown crust on the beef",n:["3 lb chuck roast","Salt and pepper","Olive oil"]},
+{t:"Brown the mushrooms",d:"Add a little oil if the pot is dry, then the mushrooms. Cook 6 to 8 minutes, stirring now and then, until their liquid cooks off and they turn golden. Move them to the plate.",c:"golden mushrooms and no liquid left in the pot",n:["8 oz mushrooms","Olive oil"],tm:{l:"Mushrooms",m:7,note:"6 to 8 min."}},
 {t:"Soften the onion",d:"Add a little more oil and the onion. Cook 4 to 5 minutes, stirring now and then. Add the garlic and cook until it smells good.",c:"softened onion and fragrant garlic",n:["1 large onion","4 cloves garlic","Olive oil"],tm:{l:"Onion",m:5,note:"4 to 5 min, then the garlic."}},
 {t:"Stir in the flour",d:"Sprinkle the flour over the onion and stir until it is all mixed in.",c:"no dry flour left",n:["¼ cup flour","Wooden spoon"]},
 {t:"Pour in the Guinness",d:"Pour in the Guinness and scrape the bottom of the pot with a wooden spoon to lift all the stuck bits. Stir in the tomato paste.",c:"a clean pot bottom and a dark, smooth sauce",n:["12 fl oz Guinness","2 tbsp tomato paste","Wooden spoon"]},
-{t:"Fill the pot",d:"Add the carrots, potatoes, bacon and beef. Pour in enough broth to just cover, then add the Worcestershire, horseradish and thyme. Stir and bring to a boil.",c:"everything just covered, and bubbles breaking the surface",n:["3 carrots","1 lb potatoes","Bacon and beef","3–4 cups chicken broth","2 tsp Worcestershire","⅓ cup horseradish","1–2 tsp dried thyme"]},
+{t:"Fill the pot",d:"Add the carrots, potatoes, bacon and beef, but keep the mushrooms on the plate for later. Pour in enough broth to just cover, then add the Worcestershire, horseradish and thyme. Stir and bring to a boil.",c:"everything just covered, and bubbles breaking the surface",n:["3 carrots","1 lb potatoes","Bacon and beef","3–4 cups chicken broth","2 tsp Worcestershire","⅓ cup horseradish","1–2 tsp dried thyme"]},
 {t:"Cover and simmer",d:"Put the lid on and turn the heat down to a simmer. Cook 1½ to 2 hours, until the beef is tender.",c:"beef that gives easily when you press it with a fork",n:["Lid","Low simmer"],tm:{l:"Simmer",m:90,k:"1½ hour",note:"Check at 1½ hours. It can take 2."}},
-{t:"Uncover and thicken",d:"Take off the lid and keep simmering 20 to 30 minutes, until the gravy thickens.",c:"a glossy gravy that coats a spoon",n:["Lid off"],tm:{l:"Thicken",m:20,note:"20 to 30 min."}},
+{t:"Uncover and thicken",d:"Take off the lid and stir in the mushrooms. Keep simmering 20 to 30 minutes, until the gravy thickens.",c:"a glossy gravy that coats a spoon",n:["Lid off","Browned mushrooms"],tm:{l:"Thicken",m:20,note:"20 to 30 min."}},
 {t:"Taste and serve",d:"Taste and add more salt and pepper if it needs it. Spoon into bowls and scatter with chopped parsley.",c:"tender beef in a dark, rich gravy",n:["Salt and pepper","Fresh parsley","Shallow bowls"]}
 ];
-const V={board:[1],heat:[8],pot:[2,3,4,5,6,7,8,9],fat:[2,3,4],bacon:[2],beef:[3],veg:[4,5],flour:[5],sideA:[3,4,5,6],sideB:[4,5,6],liq:[6,7,8,9],pour:[6],pour2:[7],foam:[6],paste:[6],stew:[7,8,9],herb:[7,8,9],bub:[7,9],spoon:[5,6],lid:[8],steam:[8,9,10],bowl:[10]};
+const V={board:[1],heat:[9],pot:[2,3,4,5,6,7,8,9,10],fat:[2,3,4,5],bacon:[2],beef:[3],mush:[4],veg:[5,6],flour:[6],sideA:[3,4,5,6,7],sideB:[4,5,6,7],sideC:[5,6,7],sideD:[8,9],liq:[7,8,9,10],pour:[7],pour2:[8],foam:[7],paste:[7],stew:[8,9,10],mush2:[10],herb:[8,9,10],bub:[8,10],spoon:[6,7],lid:[9],steam:[9,10,11],bowl:[11]};
 const $=id=>document.getElementById(id);
 const sv=$("scene");
 let seed=61;
@@ -244,6 +251,7 @@ const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,
 /* shapes */
 const cube=(cls,fill,s)=>`<g transform="scale(${s||1})"><rect ${cls?`class="${cls}"`:""}${fill?` fill="${fill}"`:""} x="-12" y="-10" width="24" height="20" rx="6"/><path d="M-7 -5h9" stroke="#fff" stroke-width="2" opacity=".16" stroke-linecap="round"/></g>`;
 const bacon=(cls,fill)=>`<rect ${cls?`class="${cls}"`:""}${fill?` fill="${fill}"`:""} x="-7" y="-4.5" width="14" height="9" rx="2"/><rect x="-7" y="-1" width="14" height="2.4" fill="#fbeee2" opacity=".75"/>`;
+const mush=(cls,fill,s)=>`<g transform="scale(${s||1})"><path ${cls?`class="${cls}"`:""}${fill?` fill="${fill}"`:""} d="M-12 2C-12 -10 12 -10 12 2Z"/><rect x="-3.5" y="1" width="7" height="9" rx="2.5" fill="#efe2c8"/><path d="M-12 2H12" stroke="#7a5534" stroke-width="1.2" opacity=".4"/></g>`;
 const potato=(s,c)=>`<g transform="scale(${s||1})"><path d="M-12 -7L4 -11L13 -2L9 9L-8 10L-13 2Z" fill="${c||"#ecc968"}" stroke="${c||"#ecc968"}" stroke-width="4" stroke-linejoin="round"/><path d="M-7 -5L4 -7" stroke="#fff" stroke-width="2.4" opacity=".4" stroke-linecap="round"/></g>`;
 const carrot=s=>`<g transform="scale(${s||1})"><circle r="7.5" fill="#e8792b" stroke="#c85f1b" stroke-width="1.2"/><circle r="3.2" fill="#f2a05a"/></g>`;
 const onion=`<path class="oni" d="M-8 2Q0 -6 8 2" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
@@ -260,6 +268,7 @@ bd+=disc(18,52,340,140,15).map(p=>fall(p,bacon("","#e9a397"),.3,1)).join("");
 bd+=disc(16,50,130,290,16).map(p=>fall(p,carrot(),.5,1)).join("");
 bd+=disc(11,54,262,300,27).map(p=>fall(p,potato(1.05),.7,1)).join("");
 bd+=disc(16,42,388,290,13).map(p=>fall(p,onion,.9,1)).join("");
+bd+=disc(6,26,418,196,20).map(p=>fall(p,mush("","#e2cfae",.95),1,1)).join("");
 bd+=`</g>`;
 h+=bd;
 h+=`<g id="g-heat" class="L"><circle class="glow" cx="${CX}" cy="${CY}" r="225" fill="url(#ovn)"/></g>`;
@@ -272,12 +281,16 @@ h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="18
 h+=`<g id="g-fat" class="L"><circle cx="${CX+6}" cy="${CY+6}" r="130" fill="#d9a85a" opacity=".24"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
 h+=`<g id="g-bacon" class="L">${disc(46,128,CX,CY,17).map(p=>fall(p,bacon("bc"),.1,1.2)).join("")}</g>`;
 h+=`<g id="g-beef" class="L">${disc(20,118,CX,CY,34).map(p=>fall(p,cube("bf","",1.15),.1,1.2)).join("")}</g>`;
+h+=`<g id="g-mush" class="L">${disc(22,122,CX,CY,30).map(p=>fall(p,mush("mu","",1.15),.1,1.2)).join("")}</g>`;
 h+=`<g id="g-veg" class="L">${disc(60,134,CX,CY,15).map(p=>fall(p,onion,.4,1)).join("")}${disc(14,110,CX,CY,14).map(p=>fall(p,garlic,.8,.8)).join("")}</g>`;
 h+=`<g id="g-flour" class="L">${disc(110,122,CX,CY,8).map(p=>fall(p,`<circle r="${f(2+rnd()*4)}" fill="#fffaf0" opacity=".9"/>`,.1,1.6)).join("")}</g>`;
 /* side plate that collects the bacon and beef */
 const WX=530,WY=382;
 h+=`<g id="g-sideA" class="L">${fall([WX,WY,0],`<circle cx="4" cy="6" r="64" fill="#000" opacity=".15"/><circle r="64" fill="url(#dish)"/><circle r="48" fill="#fbfaf7" stroke="#e2ddd3"/>${disc(14,38,0,0,11).map(p=>`<g ${at(p[0],p[1],p[2],.9)}>${bacon("","#a5502e")}</g>`).join("")}`,.2,0)}</g>`;
 h+=`<g id="g-sideB" class="L">${disc(8,32,WX,WY,18).map(p=>fall(p,cube("","#6e3420",.85),.2,.6)).join("")}</g>`;
+h+=`<g id="g-sideC" class="L">${disc(7,34,WX,WY,18).map(p=>fall(p,mush("","#a57b52",.8),.2,.6)).join("")}</g>`;
+/* the mushrooms wait on the plate until the lid comes off */
+h+=`<g id="g-sideD" class="L"><circle cx="${WX+4}" cy="${WY+6}" r="64" fill="#000" opacity=".15"/><circle cx="${WX}" cy="${WY}" r="64" fill="url(#dish)"/><circle cx="${WX}" cy="${WY}" r="48" fill="#fbfaf7" stroke="#e2ddd3"/>${disc(9,36,WX,WY,19).map(p=>`<g ${at(p[0],p[1],p[2])}>${mush("","#a57b52",.9)}</g>`).join("")}</g>`;
 /* braising liquid */
 h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="156"/><circle cx="${CX}" cy="${CY}" r="156" fill="none" stroke="#25130a" stroke-width="6" opacity=".5"/><ellipse cx="${CX-50}" cy="${CY-62}" rx="62" ry="24" fill="#fff" opacity=".1"/></g>`;
 h+=`<g id="g-foam" class="L">${[[-60,-40,44,18],[50,30,52,20],[-20,80,40,15],[60,-70,34,13]].map(([x,y,a,b])=>`<ellipse cx="${CX+x}" cy="${CY+y}" rx="${a}" ry="${b}" fill="#e2c79b"/>`).join("")}</g>`;
@@ -290,6 +303,7 @@ h+=`<g id="g-stew" class="L">${st}</g>`;
 h+=`<g id="g-pour2" class="L"><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#d9a04a" stroke-width="12" fill="none" stroke-linecap="round"/></g>`;
 h+=`<g id="g-paste" class="L">${fall([CX-30,CY-20,0],`<g class="smear"><path d="M-22 -3C-22 -18 -4 -24 8 -19C22 -14 25 0 19 10C12 22 -7 23 -16 16C-22 10 -22 4 -22 -3Z" fill="#a8261a"/></g>`,.6,0)}</g>`;
 h+=`<g id="g-herb" class="L">${disc(60,140,CX,CY,9).map(p=>fall(p,leafy(rnd()>.3?"#5f7d3a":"#7c9a4e"),1,1.4)).join("")}</g>`;
+h+=`<g id="g-mush2" class="L">${disc(12,126,CX,CY,42).map(p=>fall(p,mush("","#9a6d45",1.1),.2,1)).join("")}</g>`;
 h+=`<g id="g-bub" class="L">${disc(26,140,CX,CY,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#e6c79c" stroke-width="1.5" ${dl(0,1.4)}/>`).join("")}</g>`;
 h+=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX+6}" cy="${CY+8}" r="178" fill="#000" opacity=".2"/><circle cx="${CX}" cy="${CY}" r="176" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#0f0f11" stroke-width="3" opacity=".6"/><circle cx="${CX}" cy="${CY}" r="120" fill="none" stroke="#0f0f11" stroke-width="2" opacity=".4"/><path d="M${CX-140} ${CY-78}A164 164 0 0 1 ${CX-10} ${CY-160}" stroke="#a9abb0" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="${CX+5}" cy="${CY+7}" r="30" fill="#000" opacity=".25"/><circle cx="${CX}" cy="${CY}" r="30" fill="#c79a4a"/><circle cx="${CX}" cy="${CY}" r="22" fill="#e6c277"/><circle cx="${CX-8}" cy="${CY-9}" r="7" fill="#fff" opacity=".6"/></g></g>`;
 /* wooden spoon that stirs and scrapes */
@@ -302,6 +316,7 @@ bw+=disc(13,112,PX,PY,40).map(p=>`<g ${at(p[0],p[1],p[2],1.3)}>${cube("","#74402
 bw+=disc(11,112,PX,PY,42).map(p=>`<g ${at(p[0],p[1],p[2])}>${potato(1.15,"#dcb050")}</g>`).join("");
 bw+=disc(12,114,PX,PY,32).map(p=>`<g ${at(p[0],p[1],p[2])}>${carrot(1.2)}</g>`).join("");
 bw+=disc(12,116,PX,PY,24).map(p=>`<g ${at(p[0],p[1],p[2])}>${bacon("","#9c4a2c")}</g>`).join("");
+bw+=disc(8,108,PX,PY,46).map(p=>`<g ${at(p[0],p[1],p[2])}>${mush("","#9a6d45",1.15)}</g>`).join("");
 bw+=`<ellipse cx="${PX-46}" cy="${PY-58}" rx="56" ry="18" fill="#fff" opacity=".12" transform="rotate(-24 ${PX-46} ${PY-58})"/>`;
 bw+=[[PX-30,PY-18,30],[PX+36,PY+8,-40],[PX-6,PY+40,80],[PX+14,PY-46,10]].map(p=>fall(p,`<g transform="scale(1.1)">${parsley}</g>`,1,.8)).join("");
 bw+=disc(40,120,PX,PY,8).map(p=>fall(p,`<ellipse rx="3.2" ry="2" fill="#5d9440"/>`,1.4,.8)).join("");
@@ -330,7 +345,7 @@ function go(i,auto){
   if(play)strip[cur].classList.add("run");
   if(!auto)stop();
   const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
-  store("guinness-stew-step",cur);
+  store("guinness-stew2-step",cur);
 }
 function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
 function start(){
@@ -363,10 +378,10 @@ $("play").addEventListener("click",()=>play?stop():start());
 strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const boxes=[...document.querySelectorAll("#ing input")];
-let saved=[];try{saved=JSON.parse(load("guinness-stew-ing")||"[]")}catch(e){}
-boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("guinness-stew-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+let saved=[];try{saved=JSON.parse(load("guinness-stew2-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("guinness-stew2-ing",JSON.stringify(boxes.map(x=>x.checked))))});
 if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
-else go(+load("guinness-stew-step")||0);
+else go(+load("guinness-stew2-step")||0);
 }
 </script>
 <script src="../portions.js"></script>

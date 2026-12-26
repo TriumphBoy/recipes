@@ -130,10 +130,10 @@ button{font:inherit;cursor:pointer}
     </div>
     <nav class="strip" id="strip" aria-label="Steps">
       <button type="button" data-i="0"><b>1</b>Night before</button>
-      <button type="button" data-i="1"><b>2</b>Oven</button>
-      <button type="button" data-i="2"><b>3</b>Whisk</button>
-      <button type="button" data-i="3"><b>4</b>Disaronno</button>
-      <button type="button" data-i="4"><b>5</b>Soak</button>
+      <button type="button" data-i="1"><b>2</b>Whisk</button>
+      <button type="button" data-i="2"><b>3</b>Disaronno</button>
+      <button type="button" data-i="3"><b>4</b>Soak</button>
+      <button type="button" data-i="4"><b>5</b>Oven</button>
       <button type="button" data-i="5"><b>6</b>Heat pot</button>
       <button type="button" data-i="6"><b>7</b>Fry</button>
       <button type="button" data-i="7"><b>8</b>Flip</button>
@@ -203,17 +203,17 @@ button{font:inherit;cursor:pointer}
 {
 const S=[
 {t:"Night before: slice the bread",d:"The night before, cut the challah into slices ¾ inch thick. Lay them out in one layer on a sheet pan or rack, cover loosely with a clean towel and leave out overnight.",c:"slices that feel a little dry by morning, so they soak up more without going soggy",n:["Challah or brioche","Bread knife","Clean kitchen towel"]},
-{t:"Next day: heat the oven",d:"In the morning, heat the oven to 250°F (120°C) and set out a sheet pan. This is only to keep the finished slices warm.",c:"the oven at temperature before you start frying",n:["Oven at 250°F (120°C)","Sheet pan"]},
-{t:"Whisk the egg mixture",d:"In a large shallow bowl, whisk together the eggs, 1½ cups half-and-half, 1 tbsp honey, 1 tbsp brown sugar, 1 tsp orange zest, ½ tsp ground cinnamon, ½ tsp vanilla and ½ tsp kosher salt.",c:"a smooth, pale yellow mixture with the sugar dissolved and no streaks of egg white (a few cinnamon specks on top are fine)",n:["6 extra-large eggs","1½ cups half-and-half or milk","1 tbsp honey","1 tbsp brown sugar","1 tsp orange zest","½ tsp ground cinnamon","½ tsp vanilla","½ tsp kosher salt"]},
+{t:"Next day: whisk the egg mixture",d:"In the morning, in a large shallow bowl, whisk together the eggs, 1½ cups half-and-half, 1 tbsp honey, 1 tbsp brown sugar, 1 tsp orange zest, ½ tsp ground cinnamon, ½ tsp vanilla and ½ tsp kosher salt.",c:"a smooth, pale yellow mixture with the sugar dissolved and no streaks of egg white (a few cinnamon specks on top are fine)",n:["6 extra-large eggs","1½ cups half-and-half or milk","1 tbsp honey","1 tbsp brown sugar","1 tsp orange zest","½ tsp ground cinnamon","½ tsp vanilla","½ tsp kosher salt"]},
 {t:"Add the Disaronno",d:"Whisk 2 tbsp Disaronno into the egg mixture. Do this away from the stove, and don't pour it into the hot pot.",c:"a light almond smell and an even colour",n:["2 tbsp Disaronno","Whisk"]},
 {t:"Soak the bread",d:"Lay as many slices as will fit in the egg mixture and soak for 5 minutes, turning once.",c:"bread that feels heavy and soaked but still holds together",n:["Challah slices","Egg mixture"],tm:{l:"Soak",m:5,note:"5 min. Turn once."}},
+{t:"Heat the oven",d:"Heat the oven to 250°F (120°C) and set out a sheet pan. This is only to keep the finished slices warm.",c:"the oven warming up while you heat the pot",n:["Oven at 250°F (120°C)","Sheet pan"]},
 {t:"Heat the Dutch oven",d:"Set the Dutch oven over medium heat with the lid off. Add a tablespoon each of butter and oil and let the butter melt.",c:"the butter melted and gently foaming, not brown",n:["Dutch oven","Unsalted butter","Vegetable oil"]},
 {t:"Fry the first side",d:"Lift the slices out, let the extra drip off, and lay them in the pot in one layer, about three at a time. Cook for 2 to 3 minutes.",c:"a nicely browned underside",n:["Soaked challah","Thin spatula"],tm:{l:"First side",m:3,note:"2 to 3 min. Peek after 2."}},
 {t:"Flip",d:"Turn the slices and cook for 2 to 3 minutes more.",c:"both sides nicely browned",n:["Thin spatula"],tm:{l:"Second side",m:3,note:"2 to 3 min. Peek after 2."}},
 {t:"Keep warm and repeat",d:"Move the cooked slices to the sheet pan in the oven. Soak and fry the rest the same way, adding more butter and oil as needed.",c:"every slice browned and warm",n:["Sheet pan","Oven at 250°F (120°C)","More butter and oil"]},
 {t:"Serve",d:"Serve hot with maple syrup, raspberry preserves, a dusting of confectioners' sugar, or all of them.",c:"hot toast with syrup running down the sides",n:["Pure maple syrup","Raspberry preserves (optional)","Confectioners' sugar (optional)"]}
 ];
-const V={sheet:[2,9],dial:[2,9],warm:[9],board:[1],moon:[1],bowl:[3,4,5],eggs:[3],mix:[4,5],zest:[3,4,5],cinn:[3,4,5],whisk:[3],bottle:[4],soak:[5],pot:[6,7,8],glint:[6,7,8],butter:[6],raw:[7],bub:[7,8],gold:[8],steam:[7,8,10],plate:[10]};
+const V={sheet:[5,9],dial:[5,9],warm:[9],board:[1],moon:[1],bowl:[2,3,4],eggs:[2],mix:[3,4],zest:[2,3,4],cinn:[2,3,4],whisk:[2],bottle:[3],soak:[4],pot:[6,7,8],glint:[6,7,8],butter:[6],raw:[7],bub:[7,8],gold:[8],steam:[7,8,10],plate:[10]};
 const $=id=>document.getElementById(id);
 const sv=$("scene");
 let seed=83;

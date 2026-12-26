@@ -298,6 +298,16 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
           </div>
         </a>
       </li>
+      <li class="rc" data-c="breakfast vegetarian" data-k="challah french toast brioche bread eggs disaronno amaretto almond liqueur orange honey maple syrup raspberry brunch breakfast ina garten dutch oven">
+        <a href="challah-french-toast/index.html">
+          <div class="th"><img src="challah-french-toast/challah-french-toast.jpg" alt="Golden slices of challah French toast on a plate with maple syrup, raspberries and icing sugar" data-f="challah-french-toast/index.html#thumb" loading="lazy"></div>
+          <div class="body">
+            <h3>Challah French toast with Disaronno</h3>
+            <p>Thick challah soaked in orange, honey and Disaronno custard, then browned in butter.</p>
+            <ul class="tags"><li>Makes 8 slices</li><li>About 30 min</li><li>10 steps</li><li>Dutch oven</li></ul>
+          </div>
+        </a>
+      </li>
     </ul>
     <p class="none" id="none" hidden>No recipes match that search in this category.</p>
   </div>
@@ -311,7 +321,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 const art=i=>{const f=document.createElement("iframe");f.src=i.dataset.f;f.title="Picture of the finished dish";f.tabIndex=-1;f.setAttribute("aria-hidden","true");i.replaceWith(f)};
 document.querySelectorAll(".th img").forEach(i=>{if(i.complete&&!i.naturalWidth)art(i);else i.addEventListener("error",()=>art(i))});
 /* food categories: each card lists its own in data-c; a recipe can be in several */
-const CATS=[["all","All"],["chicken","Chicken"],["turkey","Turkey"],["beef","Beef"],["pork","Pork"],["seafood","Seafood"],["pasta","Pasta"],["soups","Soups & stews"],["vegetarian","Vegetarian"],["sides","Sides"]];
+const CATS=[["all","All"],["chicken","Chicken"],["turkey","Turkey"],["beef","Beef"],["pork","Pork"],["seafood","Seafood"],["pasta","Pasta"],["soups","Soups & stews"],["vegetarian","Vegetarian"],["sides","Sides"],["breakfast","Breakfast"]];
 const q=document.getElementById("q"),cards=[...document.querySelectorAll(".rc")],none=document.getElementById("none"),bar=document.getElementById("cats");
 const inCat=(c,k)=>k==="all"||c.dataset.c.split(" ").includes(k);
 let cat="all";

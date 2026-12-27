@@ -1,0 +1,3 @@
+# The challah French toast page was replaced by the raspberry baked one.
+/challah-french-toast /raspberry-baked-french-toast/ 301
+/challah-french-toast/* /raspberry-baked-french-toast/ 301

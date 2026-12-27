@@ -6,14 +6,14 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Challah French Toast with Disaronno</title>
+<title>Raspberry Baked French Toast with Disaronno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday kitchen, a slow weekend breakfast (companion to the French onion soup page)
-   PICTURE an animated top-down scene that changes with every step: sheet pan first, stacked toast last
-   COLOUR sage-green ground, cherry enamel, egg-yolk custard, toast gold, amber liqueur, raspberry */
+/* VOICE everyday kitchen, a weekend brunch bake (companion to the French onion soup page)
+   PICTURE an animated top-down scene that changes with every step: cutting board first, sugared bake last
+   COLOUR sage-green ground, white oval dish, toast gold, raspberry, amber liqueur, orange zest */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -107,15 +107,15 @@ button{font:inherit;cursor:pointer}
   <div class="wrap">
     <a class="home" href="../index.html">← All recipes</a>
     <div class="top">
-      <h1>Challah French toast with Disaronno</h1>
-      <p>Makes 8 large slices. About 30 minutes, plus slicing the bread the night before. Thick challah soaked in cinnamon, orange and Disaronno custard, then browned in butter in a Dutch oven.</p>
+      <h1>Raspberry baked French toast with Disaronno</h1>
+      <p>Serves 8 to 10. About 2 hours 40 minutes, mostly chilling and baking. Challah and raspberries baked in Disaronno custard, finished with icing sugar and orange zest.</p>
     </div>
     <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
     <div class="stage">
       <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
       <article class="card" aria-live="polite">
-        <div class="count" id="cn">Step 1 of 10</div>
-        <h2 id="ct">Night before: slice the bread</h2>
+        <div class="count" id="cn">Step 1 of 12</div>
+        <h2 id="ct">Night before: cube the bread</h2>
         <p id="cd"></p>
         <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
         <ul class="need" id="cl"></ul>
@@ -130,15 +130,17 @@ button{font:inherit;cursor:pointer}
     </div>
     <nav class="strip" id="strip" aria-label="Steps">
       <button type="button" data-i="0"><b>1</b>Night before</button>
-      <button type="button" data-i="1"><b>2</b>Whisk</button>
-      <button type="button" data-i="2"><b>3</b>Disaronno</button>
-      <button type="button" data-i="3"><b>4</b>Soak</button>
-      <button type="button" data-i="4"><b>5</b>Oven</button>
-      <button type="button" data-i="5"><b>6</b>Heat pot</button>
-      <button type="button" data-i="6"><b>7</b>Fry</button>
-      <button type="button" data-i="7"><b>8</b>Flip</button>
-      <button type="button" data-i="8"><b>9</b>Keep warm</button>
-      <button type="button" data-i="9"><b>10</b>Serve</button>
+      <button type="button" data-i="1"><b>2</b>Butter dish</button>
+      <button type="button" data-i="2"><b>3</b>Whisk</button>
+      <button type="button" data-i="3"><b>4</b>Disaronno</button>
+      <button type="button" data-i="4"><b>5</b>Layer</button>
+      <button type="button" data-i="5"><b>6</b>Pour</button>
+      <button type="button" data-i="6"><b>7</b>Chill</button>
+      <button type="button" data-i="7"><b>8</b>Oven</button>
+      <button type="button" data-i="8"><b>9</b>Bake</button>
+      <button type="button" data-i="9"><b>10</b>Finish</button>
+      <button type="button" data-i="10"><b>11</b>Cool</button>
+      <button type="button" data-i="11"><b>12</b>Serve</button>
     </nav>
   </div>
 </header>
@@ -168,33 +170,32 @@ button{font:inherit;cursor:pointer}
       <h2>Ingredients</h2>
       <p class="mut">Tick things off as you prep.</p>
       <ul class="ing" id="ing">
-        <li class="grp">Egg mixture</li>
-        <li><label><input type="checkbox" id="i0"><span><b>6</b>extra-large eggs</span></label></li>
-        <li><label><input type="checkbox" id="i1"><span><b>1½ cups (375 ml)</b>half-and-half or milk</span></label></li>
-        <li><label><input type="checkbox" id="i2"><span><b>2 tbsp</b>Disaronno (Miv's addition)</span></label></li>
-        <li><label><input type="checkbox" id="i3"><span><b>1 tbsp</b>good honey</span></label></li>
-        <li><label><input type="checkbox" id="i4"><span><b>1 tbsp</b>packed brown sugar (Miv's addition)</span></label></li>
-        <li><label><input type="checkbox" id="i5"><span><b>1 tsp</b>grated orange zest</span></label></li>
-        <li><label><input type="checkbox" id="i6"><span><b>½ tsp</b>ground cinnamon (Miv's addition)</span></label></li>
-        <li><label><input type="checkbox" id="i7"><span><b>½ tsp</b>pure vanilla extract</span></label></li>
-        <li><label><input type="checkbox" id="i8"><span><b>½ tsp</b>kosher salt</span></label></li>
-        <li class="grp">Bread and frying</li>
-        <li><label><input type="checkbox" id="i9"><span><b>1 large</b>challah or brioche, sliced ¾ inch thick</span></label></li>
-        <li><label><input type="checkbox" id="i10"><span><b>About 3 tbsp</b>unsalted butter, for frying</span></label></li>
-        <li><label><input type="checkbox" id="i11"><span><b>About 3 tbsp</b>vegetable oil, for frying</span></label></li>
-        <li class="grp">To serve</li>
-        <li><label><input type="checkbox" id="i12"><span><b>To taste</b>pure maple syrup</span></label></li>
-        <li><label><input type="checkbox" id="i13"><span><b>Optional</b>good raspberry preserves</span></label></li>
-        <li><label><input type="checkbox" id="i14"><span><b>Optional</b>sifted confectioners' sugar</span></label></li>
+        <li class="grp">Custard</li>
+        <li><label><input type="checkbox" id="i0"><span><b>10</b>extra-large eggs</span></label></li>
+        <li><label><input type="checkbox" id="i1"><span><b>2¾ cups (690 ml)</b>half-and-half</span></label></li>
+        <li><label><input type="checkbox" id="i2"><span><b>3 tbsp</b>Disaronno (Miv's addition)</span></label></li>
+        <li><label><input type="checkbox" id="i3"><span><b>⅓ cup (65 g)</b>granulated sugar</span></label></li>
+        <li><label><input type="checkbox" id="i4"><span><b>⅓ cup (70 g)</b>light brown sugar, lightly packed</span></label></li>
+        <li><label><input type="checkbox" id="i5"><span><b>1 tbsp</b>pure vanilla extract</span></label></li>
+        <li><label><input type="checkbox" id="i6"><span><b>1 tsp</b>grated orange zest</span></label></li>
+        <li><label><input type="checkbox" id="i7"><span><b>½ tsp</b>kosher salt</span></label></li>
+        <li class="grp">Bread and berries</li>
+        <li><label><input type="checkbox" id="i8"><span><b>10 cups</b>day-old challah, in 1-inch cubes</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>12 oz (340 g)</b>fresh raspberries</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>1 tbsp</b>unsalted butter, softened, for the dish</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>2 tbsp</b>granulated sugar, for the top</span></label></li>
+        <li class="grp">To finish</li>
+        <li><label><input type="checkbox" id="i12"><span><b>To taste</b>icing sugar (confectioners' sugar)</span></label></li>
+        <li><label><input type="checkbox" id="i13"><span><b>To taste</b>grated orange zest</span></label></li>
+        <li><label><input type="checkbox" id="i14"><span><b>To taste</b>pure maple syrup</span></label></li>
       </ul>
     </div>
     <div class="notes">
       <h2>Notes</h2>
-      <div class="note"><h3>No time the night before?</h3><p>Slice the bread the same day and carry on. The written recipe only calls for a 5-minute soak.</p></div>
-      <div class="note"><h3>Disaronno goes in the eggs</h3><p>Stir it into the egg mixture, never straight into the hot pot, where the alcohol can flare up. The amount is a suggestion; the original recipe has none.</p></div>
-      <div class="note"><h3>Leaving out the alcohol</h3><p>Some alcohol stays in after such a short cook. For kids or anyone avoiding it, use ¼ tsp almond extract instead.</p></div>
-      <div class="note"><h3>Using a Dutch oven</h3><p>It fits about three slices at a time, so plan on about three batches. It also holds its heat: turn it down a little if the slices brown too fast, since the honey and brown sugar can catch. Wipe out any dark butter before adding fresh.</p></div>
-      <div class="note"><h3>Source</h3><p>Challah French Toast by Ina Garten, from this <a href="https://youtu.be/bqih1huZrok" style="color:inherit">YouTube video</a>. The Disaronno, cinnamon, brown sugar and the Dutch oven are Miv's changes.</p></div>
+      <div class="note"><h3>About the Disaronno</h3><p>It goes into the custard. The amount is a suggestion; the original recipe has none. Some alcohol stays in after baking, so for kids or anyone avoiding it, use ½ tsp almond extract instead.</p></div>
+      <div class="note"><h3>No time the night before?</h3><p>Use day-old challah and cube it just before you start.</p></div>
+      <div class="note"><h3>Changing the portions</h3><p>Use a smaller dish for a half batch and two dishes for a double one, and go by the look of it more than the clock.</p></div>
+      <div class="note"><h3>Source</h3><p><a href="https://www.foodnetwork.com/recipes/ina-garten/raspberry-baked-french-toast-4720583" style="color:inherit">Raspberry Baked French Toast</a> by Ina Garten, on Food Network. The Disaronno is Miv's addition.</p></div>
     </div>
   </div>
 </section>
@@ -202,18 +203,20 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const S=[
-{t:"Night before: slice the bread",d:"The night before, cut the challah into slices ¾ inch thick. Lay them out in one layer on a sheet pan or rack, cover loosely with a clean towel and leave out overnight.",c:"slices that feel a little dry by morning, so they soak up more without going soggy",n:["Challah or brioche","Bread knife","Clean kitchen towel"]},
-{t:"Next day: whisk the egg mixture",d:"In the morning, in a large shallow bowl, whisk together the eggs, 1½ cups half-and-half, 1 tbsp honey, 1 tbsp brown sugar, 1 tsp orange zest, ½ tsp ground cinnamon, ½ tsp vanilla and ½ tsp kosher salt.",c:"a smooth, pale yellow mixture with the sugar dissolved and no streaks of egg white (a few cinnamon specks on top are fine)",n:["6 extra-large eggs","1½ cups half-and-half or milk","1 tbsp honey","1 tbsp brown sugar","1 tsp orange zest","½ tsp ground cinnamon","½ tsp vanilla","½ tsp kosher salt"]},
-{t:"Add the Disaronno",d:"Whisk 2 tbsp Disaronno into the egg mixture. Do this away from the stove, and don't pour it into the hot pot.",c:"a light almond smell and an even colour",n:["2 tbsp Disaronno","Whisk"]},
-{t:"Soak the bread",d:"Lay as many slices as will fit in the egg mixture and soak for 5 minutes, turning once.",c:"bread that feels heavy and soaked but still holds together",n:["Challah slices","Egg mixture"],tm:{l:"Soak",m:5,note:"5 min. Turn once."}},
-{t:"Heat the oven",d:"Heat the oven to 250°F (120°C) and set out a sheet pan. This is only to keep the finished slices warm.",c:"the oven warming up while you heat the pot",n:["Oven at 250°F (120°C)","Sheet pan"]},
-{t:"Heat the Dutch oven",d:"Set the Dutch oven over medium heat with the lid off. Add a tablespoon each of butter and oil and let the butter melt.",c:"the butter melted and gently foaming, not brown",n:["Dutch oven","Unsalted butter","Vegetable oil"]},
-{t:"Fry the first side",d:"Lift the slices out, let the extra drip off, and lay them in the pot in one layer, about three at a time. Cook for 2 to 3 minutes.",c:"a nicely browned underside",n:["Soaked challah","Thin spatula"],tm:{l:"First side",m:3,note:"2 to 3 min. Peek after 2."}},
-{t:"Flip",d:"Turn the slices and cook for 2 to 3 minutes more.",c:"both sides nicely browned",n:["Thin spatula"],tm:{l:"Second side",m:3,note:"2 to 3 min. Peek after 2."}},
-{t:"Keep warm and repeat",d:"Move the cooked slices to the sheet pan in the oven. Soak and fry the rest the same way, adding more butter and oil as needed.",c:"every slice browned and warm",n:["Sheet pan","Oven at 250°F (120°C)","More butter and oil"]},
-{t:"Serve",d:"Serve hot with maple syrup, raspberry preserves, a dusting of confectioners' sugar, or all of them.",c:"hot toast with syrup running down the sides",n:["Pure maple syrup","Raspberry preserves (optional)","Confectioners' sugar (optional)"]}
+{t:"Night before: cube the bread",d:"The night before, cut the challah into 1-inch cubes until you have 10 cups. Leave them out overnight, loosely covered with a clean towel, or start with day-old bread.",c:"cubes that feel a little dry, so they soak up the custard without going mushy",n:["10 cups challah cubes","Bread knife","Clean kitchen towel"]},
+{t:"Next day: butter the dish",d:"Grease a large oval baking dish, 9 by 13 by 2 inches, with 1 tbsp softened butter.",c:"a thin film of butter over the bottom and up the sides",n:["Large oval baking dish","1 tbsp softened unsalted butter"]},
+{t:"Whisk the custard",d:"In a large bowl, whisk together the eggs, 2¾ cups half-and-half, ⅓ cup granulated sugar, ⅓ cup lightly packed light brown sugar, 1 tbsp vanilla, 1 tsp orange zest and ½ tsp kosher salt.",c:"a smooth custard with the sugar dissolved and no streaks of egg white",n:["10 extra-large eggs","2¾ cups half-and-half","⅓ cup granulated sugar","⅓ cup light brown sugar","1 tbsp vanilla","1 tsp orange zest","½ tsp kosher salt"]},
+{t:"Add the Disaronno",d:"Whisk 3 tbsp Disaronno into the custard.",c:"a light almond smell and an even colour",n:["3 tbsp Disaronno","Whisk"]},
+{t:"Layer bread and raspberries",d:"Spread half of the bread cubes in the dish, then scatter the raspberries evenly over them.",c:"raspberries spread right to the edges",n:["Half the challah cubes","12 oz fresh raspberries"]},
+{t:"Top and pour",d:"Cover with the rest of the bread cubes and pour the custard evenly over the top. Press down lightly so the bread soaks it up.",c:"every cube wet with custard, with no dry corners",n:["Rest of the challah cubes","Custard"]},
+{t:"Sugar and chill",d:"Sprinkle 2 tbsp granulated sugar over the top, cover the dish and refrigerate for 1 hour.",c:"most of the custard soaked into the bread",n:["2 tbsp granulated sugar","Plastic wrap or foil","Fridge"],tm:{l:"Chill",m:60,note:"1 hour in the fridge."}},
+{t:"Heat the oven",d:"Near the end of the chilling time, heat the oven to 350°F (180°C) and set out a sheet pan.",c:"the oven fully up to temperature",n:["Oven at 350°F (180°C)","Sheet pan"]},
+{t:"Bake",d:"Uncover the dish, set it on the sheet pan and bake for 45 minutes. Then check the top, and lay foil loosely over it if it is browning too fast.",c:"the top turning golden while the middle is still soft",n:["Oven at 350°F (180°C)","Sheet pan","Foil, if needed"],tm:{l:"Check the top",m:45,note:"45 min, then check the colour."}},
+{t:"Finish baking",d:"Bake for 15 to 25 minutes more, 60 to 70 minutes in all.",c:"a puffed, browned top and custard that is set in the middle",n:["Oven mitts"],tm:{l:"Finish baking",m:15,note:"15 to 25 min more. Check after 15."}},
+{t:"Cool a little",d:"Take the dish out of the oven and let it cool for 10 minutes.",c:"the puff settling slightly as the custard firms up",n:["Heatproof board or rack"],tm:{l:"Cool",m:10,note:"10 min."}},
+{t:"Icing sugar and orange zest",d:"Dust the top with icing sugar, scatter over fresh orange zest and serve warm with maple syrup.",c:"a snowy top with bright orange flecks",n:["Icing sugar","Orange zest","Pure maple syrup"]}
 ];
-const V={sheet:[5,9],dial:[5,9],warm:[9],board:[1],moon:[1],bowl:[2,3,4],eggs:[2],mix:[3,4],zest:[2,3,4],cinn:[2,3,4],whisk:[2],bottle:[3],soak:[4],pot:[6,7,8],glint:[6,7,8],butter:[6],raw:[7],bub:[7,8],gold:[8],steam:[7,8,10],plate:[10]};
+const V={board:[1],moon:[1],sheet:[8,9,10],dish:[2,5,6,7,9,10,11,12],smear:[2],bowl:[3,4],eggs:[3],mix:[4],zest:[3,4],whisk:[3],bottle:[4],cust:[6,7,9],low:[5,6,7,9],rasp:[5,6,7,9],high:[6,7,9],pourc:[6],sug:[7],film:[7],frost:[7],baked:[10,11,12],bub:[9,10],dial:[8,9,10],dust:[12],ozest:[12],steam:[10,11,12]};
 const $=id=>document.getElementById(id);
 const sv=$("scene");
 let seed=83;
@@ -224,53 +227,49 @@ const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` 
 const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
 const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
 /* shapes */
-const OUT="M-46 34C-57 12 -54 -14 -37 -22C-35 -42 -11 -47 0 -36C11 -47 35 -42 37 -22C54 -14 57 12 46 34C30 42 -30 42 -46 34Z";
-const slice=(crumb,crust,brown)=>`<path d="${OUT}" fill="#000" opacity=".18" transform="translate(4 6)"/><path d="${OUT}" fill="${crust}"/><path d="${OUT}" fill="${crumb}" transform="scale(.88)"/>`
- +(brown?`<path d="M-34 14Q-20 -18 -2 -8T32 -12M-28 24Q0 8 32 20" stroke="#a65f1c" stroke-width="9" fill="none" stroke-linecap="round" opacity=".35"/><path d="M-24 -16Q-12 -28 0 -22" stroke="#ffe2a0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`
- :`<path d="M0 -28Q-6 -6 -30 2M0 -28Q8 -4 32 0M-20 24Q0 8 22 24" stroke="#d8b260" stroke-width="2" fill="none" opacity=".55"/>`)
- +[[-22,-4],[14,-14],[4,12],[-10,22],[26,12],[-32,16]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.8" fill="${brown?"#9a5a1c":"#d9b468"}" opacity=".55"/>`).join("");
-const fresh=slice("#f8e8b4","#9c5420"),wet=slice("#f3cf6c","#a65c22"),gold=slice("#dd9c40","#8a4818",1);
 const sc=(k,x)=>`<g transform="scale(${k})">${x}</g>`;
-const CX=258,CY=228;
-let h=`<defs><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="enamel" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#d8433a"/><stop offset="1" stop-color="#8c1a1c"/></radialGradient><radialGradient id="cream" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8cab0"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient><radialGradient id="tray" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#d9dcdf"/><stop offset="1" stop-color="#9ea4aa"/></radialGradient><linearGradient id="amb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9731c"/><stop offset=".5" stop-color="#eda544"/><stop offset="1" stop-color="#b86416"/></linearGradient></defs>`;
-/* sheet pan and oven dial */
-h+=`<g id="g-sheet" class="L"><rect x="58" y="96" width="420" height="300" rx="18" fill="#000" opacity=".18"/><rect x="50" y="88" width="420" height="300" rx="18" fill="url(#tray)"/><rect x="66" y="104" width="388" height="268" rx="10" fill="none" stroke="#868c92" stroke-width="3"/></g>`;
-h+=`<g id="g-warm" class="L">${[[130,172],[260,168],[390,174],[132,302],[262,306],[388,300]].map((p,i)=>fall([p[0],p[1],-8+rnd()*16],sc(1.15,gold),.1+i*.14,.1)).join("")}</g>`;
-h+=`<g id="g-dial" class="L"><circle cx="531" cy="75" r="50" fill="#000" opacity=".18"/><circle cx="528" cy="70" r="50" fill="#2b2b2e"/><circle class="glint" cx="528" cy="70" r="44" fill="none" stroke="#ff8a2a" stroke-width="5"/><text x="528" y="72" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="20" fill="#fff">250°F</text><text x="528" y="92" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="13" fill="#ffc98f">120°C</text></g>`;
-/* cutting board */
+const CX=258,CY=228,DX=290,DY=236,RX=236,RY=164;
+const cube=(top,side,line)=>`<rect x="-17" y="-15" width="38" height="36" rx="7" fill="#5a2f0c" opacity=".28"/><rect x="-20" y="-20" width="40" height="38" rx="7" fill="${side}"/><rect x="-18" y="-19" width="35" height="31" rx="6" fill="${top}"/><path d="M-10 -10q5 4 1 8M3 -13q6 3 3 9M-4 5q6 -2 12 1" stroke="${line}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`;
+const pale=()=>cube("#fae9b8",rnd()>.5?"#a85a22":"#e3c078","#d8b260");
+const soaked=()=>cube("#f5d67c",rnd()>.5?"#a85a22":"#dcae52","#c9952f");
+const toasted=()=>{const t=["#d98f35","#e3a449","#cd7f2a","#e9b45c"][Math.floor(rnd()*4)];return cube(t,"#8f4c17","#8a4a14")+`<path d="M-12 -14Q-2 -18 9 -14" stroke="#ffe0a0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`};
+const berry=[[0,-6],[-6,-2],[6,-2],[-4,5],[4,5],[0,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#c2203f"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#f08a9c"/>`).join("");
+const inOval=(x,y,m)=>((x-DX)/(RX-m))**2+((y-DY)/(RY-m))**2<=1;
+const oval=(n,min,m)=>{const p=[];let k=0;while(p.length<n&&k<9000){k++;const x=DX-RX+rnd()*RX*2,y=DY-RY+rnd()*RY*2;if(inOval(x,y,m)&&p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const fill=(stepx,stepy,m)=>{const p=[];for(let y=DY-RY;y<=DY+RY;y+=stepy)for(let x=DX-RX+(p.length%2)*12;x<=DX+RX;x+=stepx)if(inOval(x,y,m))p.push([x+(rnd()-.5)*9,y+(rnd()-.5)*9,(rnd()-.5)*50]);return p};
+const el=(r,c,x)=>`<ellipse cx="${DX}" cy="${DY}" rx="${RX+r}" ry="${RY+r}" fill="${c}" ${x||""}/>`;
+let h=`<defs><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="enamel" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#d8433a"/><stop offset="1" stop-color="#8c1a1c"/></radialGradient><radialGradient id="cream" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8cab0"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient><radialGradient id="tray" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#d9dcdf"/><stop offset="1" stop-color="#9ea4aa"/></radialGradient><linearGradient id="amb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9731c"/><stop offset=".5" stop-color="#eda544"/><stop offset="1" stop-color="#b86416"/></linearGradient><linearGradient id="foilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfdde2"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`;
+/* cutting board: half a loaf and a pile of cubes */
 h+=`<g id="g-board" class="L"><rect x="58" y="72" width="490" height="330" rx="22" fill="#000" opacity=".18"/><rect x="50" y="62" width="490" height="330" rx="22" fill="url(#wood)"/>${[110,170,230,290,350].map(y=>`<path d="M64 ${y}Q190 ${y-8} 290 ${y}T526 ${y}" stroke="#a8743f" stroke-width="1.4" fill="none" opacity=".35"/>`).join("")}`
  +fall([200,150,-4],`<path d="M-118 8C-122 -30 -96 -44 -70 -38C-50 -58 -18 -56 0 -44C24 -58 56 -52 70 -38L106 -34V38C60 52 -60 54 -98 42C-112 36 -118 24 -118 8Z" fill="#a85a22"/>${[-82,-34,14,60].map(x=>`<path d="M${x-22} 34C${x-26} -4 ${x+2} -34 ${x+30} -32C${x+40} -8 ${x+20} 30 ${x-22} 34Z" fill="#c9782f" stroke="#7f3f14" stroke-width="2"/><path d="M${x-6} 10Q${x} -14 ${x+18} -20" stroke="#f0b563" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`).join("")}<path d="M100 -35Q116 0 102 40Q92 0 100 -35Z" fill="#f8e8b4"/>`,.1,0)
- +[[120,308,-6],[240,312,5],[360,304,-4]].map((p,i)=>fall(p,sc(1.08,fresh),.6+i*.25,0)).join("")
+ +Array.from({length:21},(_,i)=>fall([90+(i%7)*46+(rnd()-.5)*14,262+Math.floor(i/7)*46+(rnd()-.5)*12,(rnd()-.5)*60],pale(),.5,1.1)).join("")
  +fall([452,214,78],`<path d="M-110 -10H40V12H-96Q-112 8 -110 -10Z" fill="#dfe4e8" stroke="#9aa3a9" stroke-width="1.5"/><rect x="40" y="-12" width="86" height="25" rx="10" fill="#3a2b22"/>`,1.3,0)+`</g>`;
 /* shallow bowl */
 h+=`<g id="g-bowl" class="L"><circle cx="${CX+10}" cy="${CY+14}" r="186" fill="#000" opacity=".18"/><circle cx="${CX}" cy="${CY}" r="184" fill="url(#dish)"/><circle cx="${CX}" cy="${CY}" r="160" fill="#d9d3c6"/><circle cx="${CX}" cy="${CY}" r="154" fill="#fbf4e2"/></g>`;
 h+=`<g id="g-eggs" class="L"><g class="yolk">${[[-70,-50],[10,-80],[74,-22],[-84,36],[-6,10],[54,66]].map(([x,y],i)=>fall([CX+x,CY+y,0],`<ellipse rx="42" ry="37" fill="#fff" opacity=".7"/><circle r="21" fill="#f3a21f"/><circle cx="-6" cy="-7" r="6" fill="#ffd98a"/>`,.1+i*.12,0)).join("")}</g><circle class="mixed" cx="${CX}" cy="${CY}" r="154" fill="#f7dc8c"/></g>`;
 h+=`<g id="g-mix" class="L"><circle cx="${CX}" cy="${CY}" r="154" fill="#f5d583"/><ellipse cx="${CX-50}" cy="${CY-72}" rx="60" ry="22" fill="#fff" opacity=".25"/></g>`;
 h+=`<g id="g-zest" class="L">${disc(46,142,CX,CY,14).map(p=>fall(p,`<path d="M-5 0Q0 -4 5 1" stroke="#e8801c" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,.6,1.2)).join("")}</g>`;
-h+=`<g id="g-cinn" class="L">${disc(70,146,CX,CY,9).map(p=>fall(p,`<circle r="${f(1.3+rnd()*1.3)}" fill="#9a5426" opacity=".8"/>`,.9,1.2)).join("")}</g>`;
 h+=`<g id="g-moon" class="L"><circle cx="531" cy="75" r="50" fill="#000" opacity=".18"/><circle cx="528" cy="70" r="50" fill="#16242d"/><path d="M534 36A22 22 0 1 0 550 66A18 18 0 0 1 534 36Z" fill="#ffe2a0"/><text x="528" y="100" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="#fff">Night before</text></g>`;
 h+=`<g id="g-whisk" class="L"><g class="whisk"><g transform="translate(300 230) rotate(-38)"><g fill="none" stroke="#8f989e" stroke-width="3.5"><ellipse cx="0" cy="0" rx="62" ry="34"/><ellipse cx="0" cy="0" rx="62" ry="20"/><path d="M-62 0H62"/></g><rect x="58" y="-9" width="150" height="18" rx="9" fill="#5f676c"/></g></g></g>`;
 /* square amber bottle tipped over the bowl, no brand marks */
 h+=`<g id="g-bottle" class="L"><path class="pour" d="M322 128C300 150 296 180 294 236" stroke="#d98a2b" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(440 92) rotate(-108)"><rect x="-54" y="-40" width="108" height="150" rx="16" fill="#f3e6cf" opacity=".55"/><path d="M-48 10L48 -22V96Q48 104 40 104H-40Q-48 104 -48 96Z" fill="url(#amb)"/><rect x="-54" y="-40" width="108" height="150" rx="16" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="-34" y="0" width="68" height="70" rx="4" fill="#efe3c4"/><path d="M-22 22H22M-16 36H16M-22 50H22" stroke="#8a6a35" stroke-width="4" stroke-linecap="round"/><rect x="-17" y="-92" width="34" height="54" rx="5" fill="#f3e6cf" opacity=".8"/><rect x="-20" y="-98" width="40" height="10" rx="4" fill="#c9a24a"/></g></g>`;
-const tri=[[CX-76,CY-44,-10],[CX+74,CY-50,8],[CX,CY+80,2]];
-h+=`<g id="g-soak" class="L">${tri.map((p,i)=>fall([p[0],p[1]*.98,p[2]],sc(1.2,wet)+`<path d="${OUT}" fill="#f7dc8c" opacity=".3" transform="scale(1.2)"/>`,.2+i*.35,0)).join("")}</g>`;
-/* Dutch oven, cherry red */
-h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="184" fill="#000" opacity=".18"/>`
- +[-1,1].map(k=>`<path d="M${CX+k*176} ${CY-34}C${CX+k*236} ${CY-38} ${CX+k*236} ${CY+38} ${CX+k*176} ${CY+34}" stroke="#7d1517" stroke-width="16" fill="none" stroke-linecap="round"/>`).join("")
- +`<circle cx="${CX}" cy="${CY}" r="180" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="166" fill="#2a2321"/><circle cx="${CX}" cy="${CY}" r="161" fill="url(#cream)"/><path d="M${CX-150} ${CY-80}A172 172 0 0 1 ${CX+20} ${CY-172}" stroke="#ffc2b8" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
-h+=`<g id="g-glint" class="L"><circle cx="${CX}" cy="${CY}" r="146" fill="#efc65a" opacity=".45"/>${[[-50,-60,46],[40,30,64],[-20,90,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${r*.5}" fill="#fff3d6"/>`).join("")}</g>`;
-h+=`<g id="g-butter" class="L">${[[CX-40,CY-20,10],[CX+45,CY+34,-14]].map(p=>fall(p,`<g class="melt"><rect x="-26" y="-18" width="52" height="36" rx="5" fill="#f9e59c" stroke="#e0c066" stroke-width="2"/></g>`,.1,.4)).join("")}</g>`;
-h+=`<g id="g-raw" class="L">${tri.map((p,i)=>fall(p,sc(1.2,wet),.2+i*.35,0)).join("")}</g>`;
-h+=`<g id="g-gold" class="L">${tri.map((p,i)=>`<g ${at(...p)}><g class="flip" style="animation-delay:${.3+i*.5}s">${sc(1.2,gold)}</g></g>`).join("")}</g>`;
-h+=`<g id="g-bub" class="L">${disc(60,150,CX,CY,14).filter(p=>tri.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>58)).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3+rnd()*3)}" fill="#fff7d8" fill-opacity=".5" stroke="#fff" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
-/* plate */
-const PX=292,PY=234;
-const berry=[[0,-6],[-6,-2],[6,-2],[-4,5],[4,5],[0,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#c2203f"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#f08a9c"/>`).join("");
-h+=`<g id="g-plate" class="L"><circle cx="${PX+10}" cy="${PY+14}" r="202" fill="#000" opacity=".18"/><circle cx="${PX}" cy="${PY}" r="200" fill="url(#dish)"/><circle cx="${PX}" cy="${PY}" r="156" fill="none" stroke="#d3ccbd" stroke-width="2"/>`
- +[[PX-62,PY-44,-16],[PX+62,PY-34,12],[PX,PY+42,-3]].map((p,i)=>fall(p,sc(1.62,gold),.1+i*.3,0)).join("")
- +fall([PX,PY,0],`<path d="M-64 4C-60 -28 -20 -34 10 -28C50 -30 70 -4 62 20C60 34 66 62 56 74C46 82 42 60 38 50C28 42 14 50 10 66C6 92 -8 90 -10 68C-14 50 -34 54 -42 44C-54 38 -66 24 -64 4Z" fill="#a4500f" opacity=".72"/><path d="M-44 -4Q-20 -20 16 -16" stroke="#ffd79a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>`,1.1,0)
- +[[PX-6,PY+2,0],[PX+20,PY-8,40],[PX+10,PY+20,80],[PX-128,PY+70,10],[PX-104,PY+92,50],[PX+126,PY+72,20]].map(p=>fall(p,sc(1.5,berry),1.5,.5)).join("")
- +disc(120,140,PX,PY,8).map(p=>fall(p,`<circle r="${f(1.2+rnd()*1.6)}" fill="#fff" opacity=".85"/>`,2,1)).join("")+`</g>`;
+/* sheet pan, then the oval baking dish */
+h+=`<g id="g-sheet" class="L"><rect x="30" y="60" width="536" height="364" rx="20" fill="#000" opacity=".18"/><rect x="22" y="50" width="536" height="364" rx="20" fill="url(#tray)"/><rect x="36" y="64" width="508" height="336" rx="12" fill="none" stroke="#868c92" stroke-width="3"/></g>`;
+h+=`<g id="g-dish" class="L"><ellipse cx="${DX+9}" cy="${DY+13}" rx="${RX+18}" ry="${RY+18}" fill="#000" opacity=".18"/>${el(18,"url(#dish)")}${el(2,"#cfc8b8")}${el(-3,"#f7f2e6")}</g>`;
+h+=`<g id="g-smear" class="L">${el(-8,"#f7dd82",'opacity=".5"')}<path class="glint" d="M120 210Q200 130 300 150T470 220M130 280Q240 340 340 310T460 280" stroke="#fff3c0" stroke-width="16" fill="none" stroke-linecap="round"/>${fall([330,240,-18],`<rect x="-34" y="-22" width="68" height="44" rx="6" fill="#f9e59c" stroke="#e0c066" stroke-width="2"/><path d="M-34 8H34" stroke="#e8cd78" stroke-width="2"/>`,.2,0)}</g>`;
+h+=`<g id="g-cust" class="L">${el(-3,"#f3cf72")}</g>`;
+h+=`<g id="g-low" class="L">${fill(43,42,22).map(p=>fall(p,pale(),.1,.8)).join("")}</g>`;
+h+=`<g id="g-rasp" class="L">${oval(44,34,24).map(p=>fall(p,sc(1.15,berry),.9,.9)).join("")}</g>`;
+h+=`<g id="g-high" class="L">${fill(47,46,26).filter(()=>rnd()>.2).map(p=>fall(p,soaked(),.1,.8)).join("")}</g>`;
+h+=`<g id="g-pourc" class="L"><path class="pour" d="M330 -10C330 60 338 130 330 230" stroke="#f3cf72" stroke-width="20" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-sug" class="L">${oval(170,8,14).map(p=>fall(p,`<rect x="-1.6" y="-1.6" width="3.2" height="3.2" fill="#fff"/>`,.1,1)).join("")}</g>`;
+h+=`<g id="g-film" class="L"><g class="fall" style="animation-delay:1.6s">${el(14,"url(#foilg)",'opacity=".45"')}<path d="M110 170l110 50l-30 90M300 90l-30 90l110 60M470 200l-100 40l-20 90" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g></g>`;
+h+=`<g id="g-frost" class="L"><circle cx="528" cy="70" r="50" fill="#16242d"/><g stroke="#bfe3f2" stroke-width="4" stroke-linecap="round">${[0,60,120].map(a=>`<path transform="translate(528 58) rotate(${a})" d="M0 -22V22M-6 -17L0 -11L6 -17M-6 17L0 11L6 17" fill="none"/>`).join("")}</g><text x="528" y="102" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#fff">1 hour</text></g>`;
+h+=`<g id="g-baked" class="L">${el(-3,"#b8651f")}${fill(40,38,20).map(p=>`<g ${at(...p)}>${toasted()}</g>`).join("")}${oval(26,46,30).map(p=>`<g ${at(...p)}>${sc(1.15,berry)}</g>`).join("")}</g>`;
+h+=`<g id="g-bub" class="L">${oval(34,24,8).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3+rnd()*3)}" fill="#fff7d8" fill-opacity=".5" stroke="#fff" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
+h+=`<g id="g-dial" class="L"><circle cx="531" cy="75" r="50" fill="#000" opacity=".18"/><circle cx="528" cy="70" r="50" fill="#2b2b2e"/><circle class="glint" cx="528" cy="70" r="44" fill="none" stroke="#ff8a2a" stroke-width="5"/><text x="528" y="72" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="20" fill="#fff">350°F</text><text x="528" y="92" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="13" fill="#ffc98f">180°C</text></g>`;
+h+=`<g id="g-dust" class="L">${oval(520,5,12).map(p=>fall(p,`<circle r="${f(1.2+rnd()*2)}" fill="#fff" opacity=".88"/>`,.1,1.2)).join("")}</g>`;
+h+=`<g id="g-ozest" class="L">${oval(48,24,24).map(p=>fall(p,`<path d="M-9 1Q0 -8 9 2" stroke="#f07f13" stroke-width="3.6" fill="none" stroke-linecap="round"/>`,1.3,1)).join("")}</g>`;
 h+=`<g id="g-steam" class="L">${[180,225,270,315,355].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
 sv.innerHTML=h;
 
@@ -295,7 +294,7 @@ function go(i,auto){
   if(play)strip[cur].classList.add("run");
   if(!auto)stop();
   const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
-  store("challah-toast-step",cur);
+  store("raspberry-toast-step",cur);
 }
 function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
 function start(){
@@ -328,10 +327,10 @@ $("play").addEventListener("click",()=>play?stop():start());
 strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 const boxes=[...document.querySelectorAll("#ing input")];
-let saved=[];try{saved=JSON.parse(load("challah-toast-ing2")||"[]")}catch(e){}
-boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("challah-toast-ing2",JSON.stringify(boxes.map(x=>x.checked))))});
+let saved=[];try{saved=JSON.parse(load("raspberry-toast-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("raspberry-toast-ing",JSON.stringify(boxes.map(x=>x.checked))))});
 if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
-else go(+load("challah-toast-step")||0);
+else go(+load("raspberry-toast-step")||0);
 }
 </script>
 <script src="../portions.js"></script>

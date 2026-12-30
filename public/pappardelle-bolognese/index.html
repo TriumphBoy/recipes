@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Pappardelle Bolognese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen, slow Sunday sauce (companion to the minestrone and lasagna soup pages)
+   IDEA a recipe card propped beside the stove, a red Dutch oven seen from above
+   PICTURE an animated top-down scene that changes with every step: cutting board first, plate of pasta last
+   COLOUR sage-green ground, red enamel pot, brick-red sauce, egg-yellow ribbons, basil green
+   TYPE Young Serif display + Figtree text
+   LAYOUT laptop: title across, scene left, step card right, step strip under; phone: title, scene, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121811);--ink:light-dark(#1c241a,#e9efe4);--mut:light-dark(#56634f,#a4b39d);--sage:light-dark(#4d6844,#1c2919);--sage2:light-dark(#5c7952,#253622);--card:light-dark(#ffffff,#192316);--line:light-dark(#dbe3d5,#34442f);--soft:light-dark(#eef3ea,#212e1d);--amber:#e09a35;--tom:light-dark(#c8321c,#e8503a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.thumb body{background:transparent}.thumb body>:not(header){display:none}.thumb .hero{padding:0;background:none}.thumb .hero .wrap>:not(.stage){display:none}.thumb .stage{display:block}.thumb .card{display:none}.thumb .fig{border-radius:0}.thumb *,.thumb *::before,.thumb *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sage);color:#f4f7f0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(18px,3vw,30px)}
+.top h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch}
+.top p{margin:0;max-width:36ch;color:#dbe6d3}
+.stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2.6vw,36px);align-items:stretch}
+.fig{position:relative;width:100%;aspect-ratio:600/460;background:var(--sage2);border-radius:24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.count{color:var(--mut);font-weight:600}
+.card h2{font-size:clamp(28px,3vw,38px)}
+.card p{margin:0}
+.cue{background:var(--soft);border-radius:12px;padding:10px 14px}
+.need{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.need li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.trow[hidden]{display:none}
+.trow span{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default;background:transparent}
+.btn.pri{background:var(--tom);border-color:var(--tom);color:#fff;margin-left:auto}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.amb{border-color:var(--amber);color:var(--ink)}
+.dock{display:grid;gap:8px}
+.dock:empty{display:none}
+.tm{position:relative;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 14px;overflow:hidden}
+.tm .tl{flex:1;font-weight:600;font-size:15px}
+.tm .tt{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.tm button{min-height:36px;min-width:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0 10px}
+.tm i{position:absolute;left:0;bottom:0;height:3px;background:var(--amber)}
+.tm.done{background:var(--amber);color:#2a1a05;animation:ding 1s ease-in-out infinite alternate}
+.tm.done .tt{color:#2a1a05}
+@keyframes ding{to{filter:brightness(1.15)}}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:8px;margin-top:clamp(16px,2.4vw,28px);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.strip button{position:relative;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;border:0;border-radius:14px;padding:8px 12px;background:rgba(255,255,255,.1);color:#f4f7f0;text-align:left;font-size:14px;font-weight:600;line-height:1.2;overflow:hidden}
+.strip button:hover{background:rgba(255,255,255,.18)}
+.strip b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);font-size:14px}
+.strip button.on{background:var(--card);color:var(--ink)}
+.strip button.on b{background:var(--tom);color:#fff}
+.strip button.past b{background:var(--amber);color:#2a1a05}
+.strip button.run::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--tom);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.home{display:inline-flex;align-items:center;gap:6px;color:#dbe6d3;text-decoration:none;font-weight:600;font-size:15px;margin-bottom:14px;min-height:32px}
+.home:hover{color:#fff;text-decoration:underline}
+#scene .fall,#scene .steam,#scene .bub,#liq{transform-box:fill-box;transform-origin:center}
+.L{opacity:0;transition:opacity .6s}
+.L.on{opacity:1}
+.oni{stroke:#e6cf8e}
+#scene[data-s="3"] .oni{animation:oni 6s 1s ease-in both}
+@keyframes oni{from{stroke:#f6efda}to{stroke:#e6cf8e}}
+.pat{transform-box:fill-box;transform-origin:center;animation:melt 5s .8s ease-in both}
+@keyframes melt{from{transform:none;opacity:1}to{transform:scale(1.7);opacity:.25}}
+.mt{fill:#80492f}
+#scene[data-s="5"] .mt{animation:brown 6s 1.2s ease-in both}
+@keyframes brown{from{fill:#d9776f}to{fill:#80492f}}
+.smear{transform-box:fill-box;transform-origin:center;animation:smear 4s 1.4s ease-in-out both}
+@keyframes smear{from{transform:none}to{transform:scale(1.9) rotate(50deg)}}
+#liq{fill:#a83a20}
+#scene[data-s="8"] #liq{animation:spread 2.4s ease-out both,mix 6s 1.4s ease-in both}
+@keyframes spread{from{transform:scale(.12)}to{transform:none}}
+@keyframes mix{from{fill:#df7a55}to{fill:#b8452a}}
+#scene[data-s="9"] #liq{animation:thick 7s ease-in both}
+@keyframes thick{from{fill:#b8452a}to{fill:#a83a20}}
+.pour{stroke-dasharray:260;stroke-dashoffset:260;opacity:0}
+#scene[data-s="7"] .pour,#scene[data-s="8"] .pour{animation:pour 3s ease-in-out forwards}
+@keyframes pour{0%{opacity:1}40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.bub{animation:pop 1.3s ease-out infinite}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.steam{animation:rise 3s linear infinite}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
+.glint{animation:glint 1.6s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+#scene[data-s="3"] .lidin{animation:lidin 1.1s 3.2s cubic-bezier(.3,.7,.4,1) both}
+@keyframes lidin{from{transform:translate(420px,-320px)}to{transform:none}}
+.spoon{transform-box:view-box;transform-origin:258px 228px}
+#scene .L.on .spoon{animation:stir 3.6s ease-in-out infinite alternate}
+@keyframes stir{from{transform:rotate(-24deg) translateX(-34px)}to{transform:rotate(26deg) translateX(30px)}}
+#scene[data-s="10"] .sway{animation:sway 3s ease-in-out infinite alternate}
+.sway{transform-box:fill-box;transform-origin:center}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+#scene[data-s="1"] #g-board .fall,#scene[data-s="3"] #g-soff .fall,#scene[data-s="4"] #g-spice .fall,#scene[data-s="5"] #g-meat .fall,#scene[data-s="6"] #g-paste .fall,#scene[data-s="8"] #g-herb .fall,#scene[data-s="8"] #g-bay .fall,#scene[data-s="10"] #g-water .fall,#scene[data-s="11"] #g-toss .fall,#scene[data-s="12"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+@keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <a class="home" href="../index.html">← All recipes</a>
+    <div class="top">
+      <h1>Pappardelle Bolognese</h1>
+      <p>Serves 6. A little over 3 hours, mostly simmering. Wide ribbons of pasta in a slow-cooked beef, veal and pork sauce with tomatoes, white wine and milk.</p>
+    </div>
+    <div class="portions" id="portions" role="group" aria-label="Portions"><span class="pl">Portions</span><button type="button" data-k="0.5" aria-pressed="false">½×</button><button type="button" data-k="1" aria-pressed="true">1×</button><button type="button" data-k="2" aria-pressed="false">2×</button></div>
+    <div class="stage">
+      <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
+      <article class="card" aria-live="polite">
+        <div class="count" id="cn">Step 1 of 12</div>
+        <h2 id="ct">Prep everything</h2>
+        <p id="cd"></p>
+        <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
+        <ul class="need" id="cl"></ul>
+        <div class="trow" id="tr" hidden><button class="btn amb" id="tb" type="button">Start timer</button><span id="tn"></span></div>
+        <div class="dock" id="dock"></div>
+        <div class="nav">
+          <button class="btn" id="prev" type="button">Back</button>
+          <button class="btn" id="play" type="button">Play all</button>
+          <button class="btn pri" id="next" type="button">Next step</button>
+        </div>
+      </article>
+    </div>
+    <nav class="strip" id="strip" aria-label="Steps">
+      <button type="button" data-i="0"><b>1</b>Prep</button>
+      <button type="button" data-i="1"><b>2</b>Butter</button>
+      <button type="button" data-i="2"><b>3</b>Soffritto</button>
+      <button type="button" data-i="3"><b>4</b>Garlic</button>
+      <button type="button" data-i="4"><b>5</b>Meat</button>
+      <button type="button" data-i="5"><b>6</b>Tomato paste</button>
+      <button type="button" data-i="6"><b>7</b>Wine</button>
+      <button type="button" data-i="7"><b>8</b>Tomatoes</button>
+      <button type="button" data-i="8"><b>9</b>Simmer</button>
+      <button type="button" data-i="9"><b>10</b>Pasta</button>
+      <button type="button" data-i="10"><b>11</b>Toss</button>
+      <button type="button" data-i="11"><b>12</b>Serve</button>
+    </nav>
+  </div>
+</header>
+
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.cols h2{font-size:clamp(28px,3vw,36px);margin-bottom:6px}
+.mut{color:var(--mut);margin:0 0 16px}
+.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(260px,calc(50% - 14px)),1fr));column-gap:28px}
+.ing li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.ing input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+.ing b{display:block;font-weight:700}
+.ing input:checked+span{opacity:.45;text-decoration:line-through}
+.grp{grid-column:1/-1;border:0!important;padding:14px 0 2px;color:var(--mut);font-weight:700;font-size:14px}
+.grp:first-child{padding-top:0}
+.notes{display:grid;gap:14px;align-content:start}
+.note{background:var(--soft);border-radius:16px;padding:16px 18px}
+.note h3{font-size:20px;margin-bottom:4px}
+.note p{margin:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Ingredients</h2>
+      <p class="mut">Tick things off as you prep.</p>
+      <ul class="ing" id="ing">
+        <li class="grp">Soffritto</li>
+        <li><label><input type="checkbox" id="i0"><span><b>¼ cup (60 ml)</b>butter</span></label></li>
+        <li><label><input type="checkbox" id="i1"><span><b>1 large</b>onion, diced</span></label></li>
+        <li><label><input type="checkbox" id="i2"><span><b>2 large</b>carrots, diced</span></label></li>
+        <li><label><input type="checkbox" id="i3"><span><b>3</b>celery stalks, diced</span></label></li>
+        <li><label><input type="checkbox" id="i4"><span><b>3 cloves</b>garlic, finely chopped</span></label></li>
+        <li><label><input type="checkbox" id="i5"><span><b>1 tsp</b>fennel seeds</span></label></li>
+        <li><label><input type="checkbox" id="i6"><span><b>½ tsp</b>red pepper flakes</span></label></li>
+        <li class="grp">Sauce</li>
+        <li><label><input type="checkbox" id="i7"><span><b>1½ lb (675 g)</b>mix of ground beef, veal and pork</span></label></li>
+        <li><label><input type="checkbox" id="i8"><span><b>¼ cup (60 ml)</b>tomato paste</span></label></li>
+        <li><label><input type="checkbox" id="i9"><span><b>1 cup (250 ml)</b>white wine</span></label></li>
+        <li><label><input type="checkbox" id="i10"><span><b>786 ml (28 oz)</b>can San Marzano tomatoes, crushed, with their juice</span></label></li>
+        <li><label><input type="checkbox" id="i11"><span><b>1 cup (250 ml)</b>chicken stock</span></label></li>
+        <li><label><input type="checkbox" id="i12"><span><b>1 cup (250 ml)</b>milk</span></label></li>
+        <li><label><input type="checkbox" id="i13"><span><b>3</b>bay leaves</span></label></li>
+        <li><label><input type="checkbox" id="i14"><span><b>¼ cup (60 ml)</b>chopped basil</span></label></li>
+        <li><label><input type="checkbox" id="i15"><span><b>1 tbsp</b>dried oregano</span></label></li>
+        <li><label><input type="checkbox" id="i16"><span><b>To taste</b>salt and pepper</span></label></li>
+        <li class="grp">Pasta and to serve</li>
+        <li><label><input type="checkbox" id="i17"><span><b>1 lb (450 g)</b>pappardelle</span></label></li>
+        <li><label><input type="checkbox" id="i18"><span><b>A little</b>olive oil</span></label></li>
+        <li><label><input type="checkbox" id="i19"><span><b>To taste</b>freshly grated Parmesan</span></label></li>
+        <li><label><input type="checkbox" id="i20"><span><b>A few</b>extra basil leaves</span></label></li>
+      </ul>
+    </div>
+    <div class="notes">
+      <h2>Notes</h2>
+      <div class="note"><h3>Time the pasta</h3><p>Boil the pasta near the end of the simmer, so it goes into the sauce freshly drained. Stop while it is still quite firm, because it finishes cooking in the sauce.</p></div>
+      <div class="note"><h3>If the sauce gets too thick</h3><p>Our tip, not in the original recipe: save a mugful of the pasta water before you drain, and stir in a splash to loosen the sauce.</p></div>
+      <div class="note"><h3>The pot</h3><p>Le Creuset makes this in a 5.3 L round Dutch oven. Any heavy pot with a lid that is about that size will do. You also need a second big pot for the pasta.</p></div>
+      <div class="note"><h3>Source</h3><p>Pappardelle Pasta with Bolognese Sauce from <a href="https://www.lecreuset.ca/en_CA/pappardelle-pasta-with-bolognese-sauce/LCRCA-0295.html">Le Creuset Canada</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+{t:"Prep everything",d:"Dice the onion, carrots and celery. Finely chop the garlic and chop the basil. Crush the tomatoes and keep all their juice.",c:"everything cut and ready next to the stove",n:["1 large onion","2 large carrots","3 celery stalks","3 cloves garlic","¼ cup (60 ml) chopped basil","786 ml (28 oz) can tomatoes","Cutting board"]},
+{t:"Melt the butter",d:"Melt ¼ cup (60 ml) butter in a Dutch oven over medium heat until it foams.",c:"butter fully melted and foaming, not browned",n:["¼ cup (60 ml) butter","Dutch oven","Medium heat"]},
+{t:"Cook the soffritto",d:"Add the onion, carrots and celery. Cover and cook until tender, about 15 minutes, lifting the lid to stir often.",c:"soft vegetables, with no hard bite left in the carrots",n:["Diced onion","Diced carrots","Diced celery","Lid"],tm:{l:"Soffritto",m:15,note:"About 15 min. Stir often."}},
+{t:"Garlic and spices",d:"Stir in the garlic, 1 tsp fennel seeds and ½ tsp red pepper flakes. Cook for about 2 minutes.",c:"the garlic and fennel smelling fragrant",n:["Chopped garlic","1 tsp fennel seeds","½ tsp red pepper flakes"],tm:{l:"Garlic and spices",m:2,note:"About 2 min."}},
+{t:"Brown the meat",d:"Turn the heat up to medium-high. Add 1½ lb (675 g) ground beef, veal and pork, break it up and stir to coat it in the vegetables. Season with salt and pepper and cook for about 8 minutes.",c:"no pink left in the meat",n:["1½ lb (675 g) ground beef, veal and pork","Salt and pepper","Medium-high heat"],tm:{l:"Meat",m:8,note:"About 8 min."}},
+{t:"Stir in the tomato paste",d:"Stir in ¼ cup (60 ml) tomato paste and cook for about 2 minutes.",c:"the meat evenly coated in brick red",n:["¼ cup (60 ml) tomato paste","Wooden spoon"],tm:{l:"Tomato paste",m:2,note:"About 2 min."}},
+{t:"Add the wine",d:"Pour in 1 cup (250 ml) white wine and simmer for about 2 minutes. Scrape up anything stuck to the bottom of the pot.",c:"the wine bubbling and the pot bottom clean",n:["1 cup (250 ml) white wine","Wooden spoon"],tm:{l:"Wine",m:2,note:"About 2 min."}},
+{t:"Tomatoes, stock and milk",d:"Add the crushed tomatoes with their juice, 1 cup (250 ml) chicken stock, 1 cup (250 ml) milk, the bay leaves, chopped basil and 1 tbsp dried oregano. Season generously with salt and pepper.",c:"everything stirred into one loose, orange-red sauce",n:["786 ml (28 oz) can tomatoes","1 cup (250 ml) chicken stock","1 cup (250 ml) milk","3 bay leaves","¼ cup (60 ml) chopped basil","1 tbsp dried oregano","Salt and pepper"]},
+{t:"Simmer low and slow",d:"Simmer over medium-low heat for about 2 hours, stirring now and then, until the sauce thickens.",c:"a thick, glossy sauce with small, lazy bubbles",n:["Medium-low heat","Wooden spoon"],tm:{l:"Simmer",m:120,k:"2 hour",note:"About 2 hours. Stir now and then."}},
+{t:"Boil the pasta",d:"Near the end of the simmer, cook 1 lb (450 g) pappardelle in a big pot of well-salted boiling water until very al dente. Drain it and toss with a little olive oil so it doesn't stick.",c:"pasta that bends but is still quite firm in the middle",n:["1 lb (450 g) pappardelle","Big pot of salted water","Strainer","A little olive oil"]},
+{t:"Toss with the sauce",d:"Take the bay leaves out of the sauce. Add the pasta and toss well so it finishes cooking in the sauce. Taste, and add more salt and pepper if it needs it.",c:"every ribbon coated, and tender with a little bite",n:["Drained pappardelle","Salt and pepper to taste","Tongs"]},
+{t:"Serve",d:"Pile the pasta into bowls and top with freshly grated Parmesan and more basil.",c:"glossy ribbons under a snowfall of Parmesan",n:["Grated Parmesan","Basil leaves","Pasta bowls"]}
+];
+const V={board:[1],pot:[2,3,4,5,6,7,8,9,11],butter:[2],soff:[3,4,5,6,7],spice:[4,5,6,7],meat:[5,6,7],paste:[6],wine:[7],liq:[8,9,11],float:[8,9,11],herb:[8,9,11],bay:[8,9],toss:[11],bub:[7,8,9],pour:[8],spoon:[6,9],lid:[3],water:[10],steam:[4,5,9,10,11,12],bowl:[12]};
+const $=id=>document.getElementById(id);
+const sv=$("scene");
+let seed=61;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f=v=>v.toFixed(1);
+const disc=(n,rad,cx,cy,min)=>{const p=[];let k=0;while(p.length<n&&k<6000){k++;const r=rad*Math.sqrt(rnd()),a=rnd()*6.2832,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>=min))p.push([x,y,rnd()*360])}return p};
+const at=(x,y,r,s)=>`transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})${s?` scale(${s})`:""}"`;
+const dl=(a,b)=>`style="animation-delay:${f(a+rnd()*b)}s"`;
+const fall=(p,shape,a,b)=>`<g ${at(p[0],p[1],p[2])}><g class="fall" ${dl(a??0.2,b??1.4)}>${shape}</g></g>`;
+/* shapes */
+const onion=`<path class="oni" d="M-8 2Q0 -6 8 2" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+const dice=(a,b,cls)=>`<rect ${cls?`class="${cls}"`:`fill="${a}"`} x="-5.5" y="-5.5" width="11" height="11" rx="2.2"/><rect x="-2.5" y="-2.5" width="5" height="5" rx="1" fill="${b}" opacity=".6"/>`;
+const carrot=c=>dice("#e57a24","#f5a447",c);
+const celery=dice("#9cc25a","#cfe59a");
+const garlic=`<ellipse rx="4.5" ry="3.4" fill="#f3e6bd" stroke="#cdb57a" stroke-width=".8"/>`;
+const oreg=i=>`<rect x="-1.6" y="-.8" width="3.2" height="1.6" fill="${["#5d7a2e","#7a8f3a","#4b6626"][i%3]}"/>`;
+const flake=`<path d="M-2 -1L2 0L-1 1.4Z" fill="#c22a12"/>`;
+const bay=`<path d="M-17 0Q0 -9 17 0Q0 9 -17 0Z" fill="#6f8f3c" stroke="#4f6c28" stroke-width="1"/><path d="M-15 0H15" stroke="#a7bf72" stroke-width="1"/>`;
+const crumb=(c,z)=>`<path ${c?`fill="${c}"`:'class="mt"'} transform="scale(${z||1})" d="M-8 -2Q-7 -8 -1 -7Q5 -9 8 -3Q10 4 4 7Q-3 9 -7 5Q-10 2 -8 -2Z"/><path d="M-4 -3Q0 -5 4 -3" stroke="#fff" stroke-width="1.6" fill="none" opacity=".2" stroke-linecap="round"/>`;
+const fennel=`<ellipse rx="3.4" ry="1.4" fill="#9aa65a" stroke="#6d7a35" stroke-width=".6"/>`;
+/* one wide pasta ribbon curving across a circle of radius R */
+const ribbon=(cx,cy,R,c,w)=>{const a=rnd()*6.2832,p=(r,t)=>`${f(cx+r*Math.cos(t))} ${f(cy+r*Math.sin(t))}`,d=`M${p(R*(.7+rnd()*.25),a)}C${p(R*.95,a+.9+rnd()*.5)} ${p(R*(.1+rnd()*.5),a+4+rnd())} ${p(R*(.7+rnd()*.25),a+2.2+rnd()*1.3)}`;return `<path d="${d}" stroke="${c[1]}" stroke-width="${w+2.5}" fill="none"/><path d="${d}" stroke="${c[0]}" stroke-width="${w}" fill="none"/><path d="${d}" stroke="#fff" stroke-width="${f(w*.2)}" fill="none" opacity=".28"/>`};
+const PALE=["#f3dc98","#cfae5c"],SAUCED=["#e9bd6c","#b4793a"];
+const parm=`<path d="M-7 -1.6L6 -2.4L7 .8L-6 2Z" fill="#fbf0c8" stroke="#e2cf8e" stroke-width=".5"/>`;
+const basil=`<path d="M-8 0Q0 -8 8 0Q0 8 -8 0Z" fill="#3e8e36"/><path d="M-7 0H7" stroke="#79bd5e" stroke-width=".9"/>`;
+const oni2=onion.replace('class="oni"','stroke="#e9c98a"');
+const CX=258,CY=228;
+let h=`<defs><radialGradient id="dish" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3dfd6"/></radialGradient><radialGradient id="enamel" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#e0503f"/><stop offset="1" stop-color="#8f1610"/></radialGradient><radialGradient id="cream" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#f6f0e2"/><stop offset="1" stop-color="#d8cab0"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b077"/><stop offset="1" stop-color="#c99158"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dde1e3"/><stop offset="1" stop-color="#8e959a"/></linearGradient></defs>`;
+/* cutting board with the prepped vegetables */
+let bd=`<g id="g-board" class="L"><rect x="68" y="92" width="440" height="290" rx="22" fill="#000" opacity=".18"/><rect x="60" y="84" width="440" height="290" rx="22" fill="url(#wood)"/>`;
+for(let i=0;i<9;i++){const y=104+i*30+rnd()*10;bd+=`<path d="M64 ${f(y)}Q190 ${f(y-8+rnd()*16)} 280 ${f(y)}T496 ${f(y+rnd()*6)}" stroke="#a8743f" stroke-width="1.4" fill="none" opacity=".35"/>`}
+const piles=[[150,160,onion.replace('class="oni"','stroke="#efe2b8"')],[280,160,carrot()],[410,160,celery],[150,290,garlic],[280,290,`<g transform="scale(1.3)">${basil}</g>`],[410,290,`<ellipse rx="14" ry="10" fill="#cf3a22" stroke="#a82a17"/><ellipse cx="-4" cy="-3" rx="5" ry="2.4" fill="#fff" opacity=".3"/>`]];
+piles.forEach(([x,y,s],j)=>{bd+=disc(14,42,x,y,14).map(p=>fall(p,s,.1+j*.2,.8)).join("")});
+bd+=`</g>`;
+h+=bd;
+/* Dutch oven */
+h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="184" fill="#000" opacity=".18"/>`
+ +`<path d="M${CX-176} ${CY-34}C${CX-236} ${CY-38} ${CX-236} ${CY+38} ${CX-176} ${CY+34}" stroke="#86140e" stroke-width="16" fill="none" stroke-linecap="round"/>`
+ +`<path d="M${CX+176} ${CY-34}C${CX+236} ${CY-38} ${CX+236} ${CY+38} ${CX+176} ${CY+34}" stroke="#86140e" stroke-width="16" fill="none" stroke-linecap="round"/>`
+ +`<circle cx="${CX}" cy="${CY}" r="180" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="166" fill="#2a2321"/><circle cx="${CX}" cy="${CY}" r="161" fill="url(#cream)"/>`
+ +`<path d="M${CX-150} ${CY-80}A172 172 0 0 1 ${CX+20} ${CY-172}" stroke="#ffc9bf" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+h+=`<g id="g-butter" class="L"><circle cx="${CX+6}" cy="${CY+6}" r="128" fill="#efc95e" opacity=".5"/><rect class="pat" x="${CX-34}" y="${CY-24}" width="68" height="48" rx="8" fill="#f9e08a" stroke="#e3bf57" stroke-width="2"/>${disc(46,120,CX,CY,11).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3+rnd()*4)}" fill="#fff8dc" stroke="#ecd27c" ${dl(1,1.6)}/>`).join("")}${[[-50,-60,46],[40,30,64]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
+h+=`<g id="g-soff" class="L">${disc(84,140,CX,CY,14).map((p,i)=>fall(p,[onion,carrot(),celery][i%3],.1,1.3)).join("")}</g>`;
+h+=`<g id="g-spice" class="L">${disc(80,134,CX,CY,9).map((p,i)=>fall(p,[garlic,fennel,flake,fennel][i%4],.1,1.4)).join("")}</g>`;
+h+=`<g id="g-meat" class="L">${disc(74,140,CX,CY,17).map(p=>fall(p,crumb("",1.15),.1,1.3)).join("")}</g>`;
+h+=`<g id="g-paste" class="L">${fall([CX-34,CY-10,0],`<g class="smear"><path d="M-26 -4C-26 -22 -5 -29 10 -23C26 -17 30 0 23 12C14 26 -8 28 -19 19C-26 12 -26 5 -26 -4Z" fill="#b3271a" opacity=".92"/><path d="M-12 -8Q0 -16 12 -8" stroke="#e2604d" stroke-width="4" fill="none" stroke-linecap="round"/></g>`,.2,0)}</g>`;
+h+=`<g id="g-wine" class="L"><circle cx="${CX}" cy="${CY}" r="150" fill="#ecd98a" opacity=".3"/><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#f0e2a0" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-liq" class="L"><circle id="liq" cx="${CX}" cy="${CY}" r="156"/><circle cx="${CX}" cy="${CY}" r="156" fill="none" stroke="#7d2814" stroke-width="6" opacity=".5"/><ellipse cx="${CX-50}" cy="${CY-62}" rx="62" ry="24" fill="#fff" opacity=".12"/></g>`;
+h+=`<g id="g-float" class="L">${disc(52,140,CX,CY,19).map(p=>`<g ${at(p[0],p[1],p[2])}>${crumb("#7f3d24",.95)}</g>`).join("")}${disc(30,138,CX,CY,24).map((p,i)=>`<g ${at(p[0],p[1],p[2],.85)}>${[oni2,carrot(),celery][i%3]}</g>`).join("")}</g>`;
+h+=`<g id="g-herb" class="L">${disc(70,140,CX,CY,8).map((p,i)=>fall(p,i%5?oreg(i):`<g transform="scale(.8)">${basil}</g>`,.8,1.2)).join("")}</g>`;
+h+=`<g id="g-bay" class="L">${[[CX-60,CY-30,20],[CX+50,CY+40,-35],[CX+30,CY-80,70]].map(p=>fall(p,bay,1,.6)).join("")}</g>`;
+/* pasta tossed through the sauce */
+let ts="";for(let i=0;i<13;i++)ts+=`<g class="fall" ${dl(.1,1.3)}>${ribbon(CX,CY,138,SAUCED,17)}</g>`;
+ts+=disc(30,122,CX,CY,20).map(p=>`<g ${at(p[0],p[1],p[2])}>${crumb("#84401f",.85)}</g>`).join("");
+h+=`<g id="g-toss" class="L">${ts}</g>`;
+h+=`<g id="g-bub" class="L">${disc(26,140,CX,CY,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#f3b08a" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
+h+=`<g id="g-pour" class="L"><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#c63f22" stroke-width="15" fill="none" stroke-linecap="round"/><path class="pour" style="animation-delay:.7s" d="M${CX-50} -10C${CX-50} 60 ${CX-44} 130 ${CX-50} 190" stroke="#e3b45e" stroke-width="9" fill="none" stroke-linecap="round"/><path class="pour" style="animation-delay:1.4s" d="M${CX-5} -10C${CX-5} 60 ${CX+1} 130 ${CX-5} 220" stroke="#fffdf6" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+h+=`<g id="g-spoon" class="L"><g class="spoon"><path d="M${CX+30} ${CY-40}L${CX+150} ${CY-215}" stroke="#b07c45" stroke-width="13" stroke-linecap="round"/><ellipse cx="${CX+14}" cy="${CY-16}" rx="21" ry="34" fill="#c08a50" transform="rotate(34 ${CX+14} ${CY-16})"/><ellipse cx="${CX+14}" cy="${CY-16}" rx="13" ry="24" fill="#a87340" transform="rotate(34 ${CX+14} ${CY-16})"/></g></g>`;
+h+=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX+6}" cy="${CY+8}" r="178" fill="#000" opacity=".2"/><circle cx="${CX}" cy="${CY}" r="176" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#5e0c08" stroke-width="3" opacity=".6"/><circle cx="${CX}" cy="${CY}" r="120" fill="none" stroke="#5e0c08" stroke-width="2" opacity=".4"/><path d="M${CX-140} ${CY-78}A164 164 0 0 1 ${CX-10} ${CY-160}" stroke="#ffc9bf" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="${CX+5}" cy="${CY+7}" r="30" fill="#000" opacity=".25"/><circle cx="${CX}" cy="${CY}" r="30" fill="#c79a4a"/><circle cx="${CX}" cy="${CY}" r="22" fill="#e6c277"/><circle cx="${CX-8}" cy="${CY-9}" r="7" fill="#fff" opacity=".6"/></g></g>`;
+/* steel pot of boiling water with the pasta */
+let wt=`<g id="g-water" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="184" fill="#000" opacity=".18"/><path d="M${CX-176} ${CY-30}C${CX-232} ${CY-34} ${CX-232} ${CY+34} ${CX-176} ${CY+30}M${CX+176} ${CY-30}C${CX+232} ${CY-34} ${CX+232} ${CY+34} ${CX+176} ${CY+30}" stroke="#7f878c" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="${CX}" cy="${CY}" r="180" fill="url(#metal)"/><circle cx="${CX}" cy="${CY}" r="167" fill="#79848a"/><circle cx="${CX}" cy="${CY}" r="160" fill="#b9d5d9"/><g class="sway">`;
+for(let i=0;i<11;i++)wt+=`<g class="fall" ${dl(.1,1.3)}>${ribbon(CX,CY,132,PALE,17)}</g>`;
+wt+=`</g><circle cx="${CX}" cy="${CY}" r="160" fill="#cfe8ec" opacity=".28"/>${disc(44,146,CX,CY,14).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3+rnd()*5)}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
+h+=wt;
+/* pasta bowl */
+const PX=292,PY=232;
+let bw=`<g id="g-bowl" class="L"><ellipse cx="${PX+10}" cy="${PY+16}" rx="198" ry="194" fill="#000" opacity=".18"/><circle cx="${PX}" cy="${PY}" r="196" fill="url(#dish)"/><circle cx="${PX}" cy="${PY}" r="152" fill="#ece7dd"/><circle cx="${PX}" cy="${PY}" r="138" fill="#a83a20"/>`;
+for(let i=0;i<30;i++)bw+=ribbon(PX,PY,138,i%3?SAUCED:PALE,19);
+bw+=`<path d="M${PX-62} ${PY-20}C${PX-66} ${PY-66} ${PX-8} ${PY-74} ${PX+30} ${PY-60}C${PX+80} ${PY-48} ${PX+76} ${PY+8} ${PX+58} ${PY+38}C${PX+36} ${PY+72} ${PX-24} ${PY+66} ${PX-48} ${PY+42}C${PX-70} ${PY+22} ${PX-60} ${PY} ${PX-62} ${PY-20}Z" fill="#a83a20"/>`;
+bw+=disc(34,62,PX+4,PY-4,12).map(p=>`<g ${at(p[0],p[1],p[2])}>${crumb(rnd()>.5?"#7f3d24":"#93492b",1)}</g>`).join("");
+bw+=disc(10,58,PX+4,PY-4,22).map((p,i)=>`<g ${at(p[0],p[1],p[2],.8)}>${i%2?carrot():celery}</g>`).join("");
+bw+=disc(18,116,PX,PY,26).map(p=>`<g ${at(p[0],p[1],p[2])}>${crumb("#84401f",.75)}</g>`).join("");
+bw+=disc(60,88,PX,PY,9).map(p=>fall(p,parm,.6,1)).join("");
+bw+=[[-14,-14,-30],[14,-18,35],[2,10,95]].map(([x,y,r])=>fall([PX+x,PY+y,r],`<g transform="scale(2.5)">${basil}</g>`,1.4,.5)).join("");
+bw+=`</g>`;
+h+=bw;
+h+=`<g id="g-steam" class="L">${[180,225,270,315,355].map(x=>`<path class="steam" ${dl(0,3)} d="M${x} 150q-10 -15 0 -30t0 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>`).join("")}</g>`;
+sv.innerHTML=h;
+
+let cur=0,play=null;
+const T=[];
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const strip=[...document.querySelectorAll("#strip button")];
+function go(i,auto){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur],n=cur+1;
+  sv.setAttribute("data-s",n);
+  for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(n));
+  $("cn").textContent=`Step ${n} of ${S.length}`;
+  $("ct").textContent=s.t;$("cd").textContent=s.d;$("cc").textContent=s.c;
+  $("cl").innerHTML=s.n.map(x=>`<li>${x}</li>`).join("");
+  $("tr").hidden=!s.tm;
+  if(s.tm){$("tb").textContent=`Start ${s.tm.k||s.tm.m+" min"} timer`;$("tn").textContent=s.tm.note}
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===S.length-1?"Start over":"Next step";
+  strip.forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("past",j<cur);b.classList.remove("run");b.setAttribute("aria-current",j===cur?"step":"false")});
+  if(play)strip[cur].classList.add("run");
+  if(!auto)stop();
+  const st=$("strip");st.scrollLeft+=strip[cur].getBoundingClientRect().left-st.getBoundingClientRect().left-8;
+  store("bolognese-step",cur);
+}
+function stop(){if(play){clearInterval(play);play=null}$("play").textContent="Play all";strip.forEach(b=>b.classList.remove("run"))}
+function start(){
+  if(cur===S.length-1)go(0,true);
+  $("play").textContent="Pause";
+  play=setInterval(()=>{if(cur>=S.length-1){stop();return}go(cur+1,true);if(cur>=S.length-1)setTimeout(stop,50)},7000);
+  strip[cur].classList.add("run");
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+function dock(){
+  $("dock").innerHTML=T.map(t=>`<div class="tm${t.done?" done":""}" data-id="${t.id}"><span class="tl">${t.l}</span><span class="tt">${t.done?"Done":mmss((t.end-Date.now())/1000)}</span><button type="button" data-a="add" aria-label="Add one minute">+1</button><button type="button" data-a="x" aria-label="Clear timer">✕</button><i></i></div>`).join("");
+  tick();
+}
+function tick(){
+  const now=Date.now();
+  for(const t of T){
+    const el=$("dock").querySelector(`[data-id="${t.id}"]`);if(!el)continue;
+    const left=(t.end-now)/1000;
+    if(!t.done&&left<=0){t.done=true;if(window.timerSound)timerSound.ring();el.classList.add("done")}
+    el.querySelector(".tt").textContent=t.done?"Done":mmss(left);
+    el.querySelector("i").style.width=t.done?"100%":`${f(100*(1-left/t.total))}%`;
+  }
+}
+setInterval(tick,500);
+$("tb").addEventListener("click",()=>{const s=S[cur];if(!s.tm)return;if(window.timerSound)timerSound.start(tick);T.push({id:Date.now()+"",l:s.tm.l,total:s.tm.m*60,end:Date.now()+s.tm.m*60000,done:false});dock()});
+$("dock").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.closest(".tm").dataset.id,i=T.findIndex(t=>t.id===id);if(i<0)return;if(b.dataset.a==="x")T.splice(i,1);else{const t=T[i];if(t.done){t.done=false;t.end=Date.now()}t.end+=60000;t.total=Math.max(t.total,(t.end-Date.now())/1000)}dock()});
+$("prev").addEventListener("click",()=>go(cur-1));
+$("next").addEventListener("click",()=>go(cur===S.length-1?0:cur+1));
+$("play").addEventListener("click",()=>play?stop():start());
+strip.forEach((b,j)=>b.addEventListener("click",()=>go(j)));
+document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+const boxes=[...document.querySelectorAll("#ing input")];
+let saved=[];try{saved=JSON.parse(load("bolognese-ing")||"[]")}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener("change",()=>store("bolognese-ing",JSON.stringify(boxes.map(x=>x.checked))))});
+if(location.hash==="#thumb"){document.documentElement.classList.add("thumb");sv.setAttribute("data-s",S.length);for(const k in V)$("g-"+k).classList.toggle("on",V[k].includes(S.length))}
+else go(+load("bolognese-step")||0);
+}
+</script>
+<script src="../portions.js"></script>
+</body>
+</html>

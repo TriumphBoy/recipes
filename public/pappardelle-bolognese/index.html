@@ -84,23 +84,24 @@ button{font:inherit;cursor:pointer}
 .L{opacity:0;transition:opacity .6s}
 .L.on{opacity:1}
 .oni{stroke:#e6cf8e}
-#scene[data-s="3"] .oni{animation:oni 6s 1s ease-in both}
+#scene[data-s="5"] .oni{animation:oni 6s 1s ease-in both}
 @keyframes oni{from{stroke:#f6efda}to{stroke:#e6cf8e}}
+#scene[data-s="3"] #g-side .fall,#scene[data-s="7"] #g-meat .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
 .pat{transform-box:fill-box;transform-origin:center;animation:melt 5s .8s ease-in both}
 @keyframes melt{from{transform:none;opacity:1}to{transform:scale(1.7);opacity:.25}}
 .mt{fill:#80492f}
-#scene[data-s="5"] .mt{animation:brown 6s 1.2s ease-in both}
+#scene[data-s="2"] .mt{animation:brown 6s 1.2s ease-in both}
 @keyframes brown{from{fill:#d9776f}to{fill:#80492f}}
 .smear{transform-box:fill-box;transform-origin:center;animation:smear 4s 1.4s ease-in-out both}
 @keyframes smear{from{transform:none}to{transform:scale(1.9) rotate(50deg)}}
 #liq{fill:#a83a20}
-#scene[data-s="8"] #liq{animation:spread 2.4s ease-out both,mix 6s 1.4s ease-in both}
+#scene[data-s="9"] #liq{animation:spread 2.4s ease-out both,mix 6s 1.4s ease-in both}
 @keyframes spread{from{transform:scale(.12)}to{transform:none}}
 @keyframes mix{from{fill:#df7a55}to{fill:#b8452a}}
-#scene[data-s="9"] #liq{animation:thick 7s ease-in both}
+#scene[data-s="10"] #liq{animation:thick 7s ease-in both}
 @keyframes thick{from{fill:#b8452a}to{fill:#a83a20}}
 .pour{stroke-dasharray:260;stroke-dashoffset:260;opacity:0}
-#scene[data-s="7"] .pour,#scene[data-s="8"] .pour{animation:pour 3s ease-in-out forwards}
+#scene[data-s="8"] .pour,#scene[data-s="9"] .pour{animation:pour 3s ease-in-out forwards}
 @keyframes pour{0%{opacity:1}40%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .bub{animation:pop 1.3s ease-out infinite}
 @keyframes pop{0%{transform:scale(.3);opacity:0}40%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
@@ -108,15 +109,15 @@ button{font:inherit;cursor:pointer}
 @keyframes rise{0%{transform:translateY(10px);opacity:0}30%{opacity:.6}100%{transform:translateY(-40px);opacity:0}}
 .glint{animation:glint 1.6s ease-in-out infinite alternate}
 @keyframes glint{from{opacity:.15}to{opacity:.45}}
-#scene[data-s="3"] .lidin{animation:lidin 1.1s 3.2s cubic-bezier(.3,.7,.4,1) both}
+#scene[data-s="5"] .lidin{animation:lidin 1.1s 3.2s cubic-bezier(.3,.7,.4,1) both}
 @keyframes lidin{from{transform:translate(420px,-320px)}to{transform:none}}
 .spoon{transform-box:view-box;transform-origin:258px 228px}
 #scene .L.on .spoon{animation:stir 3.6s ease-in-out infinite alternate}
 @keyframes stir{from{transform:rotate(-24deg) translateX(-34px)}to{transform:rotate(26deg) translateX(30px)}}
-#scene[data-s="10"] .sway{animation:sway 3s ease-in-out infinite alternate}
+#scene[data-s="11"] .sway{animation:sway 3s ease-in-out infinite alternate}
 .sway{transform-box:fill-box;transform-origin:center}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
-#scene[data-s="1"] #g-board .fall,#scene[data-s="3"] #g-soff .fall,#scene[data-s="4"] #g-spice .fall,#scene[data-s="5"] #g-meat .fall,#scene[data-s="6"] #g-paste .fall,#scene[data-s="8"] #g-herb .fall,#scene[data-s="8"] #g-bay .fall,#scene[data-s="10"] #g-water .fall,#scene[data-s="11"] #g-toss .fall,#scene[data-s="12"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
+#scene[data-s="1"] #g-board .fall,#scene[data-s="5"] #g-soff .fall,#scene[data-s="6"] #g-spice .fall,#scene[data-s="2"] #g-meat .fall,#scene[data-s="7"] #g-paste .fall,#scene[data-s="9"] #g-herb .fall,#scene[data-s="9"] #g-bay .fall,#scene[data-s="11"] #g-water .fall,#scene[data-s="12"] #g-toss .fall,#scene[data-s="13"] #g-bowl .fall{animation:fall 1s cubic-bezier(.3,.7,.4,1) both}
 @keyframes fall{from{transform:translateY(-170px);opacity:0}to{transform:none;opacity:1}}
 </style>
 <header class="band hero">
@@ -130,7 +131,7 @@ button{font:inherit;cursor:pointer}
     <div class="stage">
       <div class="fig"><svg id="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated illustration of the current step"></svg></div>
       <article class="card" aria-live="polite">
-        <div class="count" id="cn">Step 1 of 12</div>
+        <div class="count" id="cn">Step 1 of 13</div>
         <h2 id="ct">Prep everything</h2>
         <p id="cd"></p>
         <p class="cue"><b>Look for:</b> <span id="cc"></span></p>
@@ -146,17 +147,18 @@ button{font:inherit;cursor:pointer}
     </div>
     <nav class="strip" id="strip" aria-label="Steps">
       <button type="button" data-i="0"><b>1</b>Prep</button>
-      <button type="button" data-i="1"><b>2</b>Butter</button>
-      <button type="button" data-i="2"><b>3</b>Soffritto</button>
-      <button type="button" data-i="3"><b>4</b>Garlic</button>
-      <button type="button" data-i="4"><b>5</b>Meat</button>
-      <button type="button" data-i="5"><b>6</b>Tomato paste</button>
-      <button type="button" data-i="6"><b>7</b>Wine</button>
-      <button type="button" data-i="7"><b>8</b>Tomatoes</button>
-      <button type="button" data-i="8"><b>9</b>Simmer</button>
-      <button type="button" data-i="9"><b>10</b>Pasta</button>
-      <button type="button" data-i="10"><b>11</b>Toss</button>
-      <button type="button" data-i="11"><b>12</b>Serve</button>
+      <button type="button" data-i="1"><b>2</b>Brown meat</button>
+      <button type="button" data-i="2"><b>3</b>Drain</button>
+      <button type="button" data-i="3"><b>4</b>Butter</button>
+      <button type="button" data-i="4"><b>5</b>Soffritto</button>
+      <button type="button" data-i="5"><b>6</b>Garlic</button>
+      <button type="button" data-i="6"><b>7</b>Meat and paste</button>
+      <button type="button" data-i="7"><b>8</b>Wine</button>
+      <button type="button" data-i="8"><b>9</b>Tomatoes</button>
+      <button type="button" data-i="9"><b>10</b>Simmer</button>
+      <button type="button" data-i="10"><b>11</b>Pasta</button>
+      <button type="button" data-i="11"><b>12</b>Toss</button>
+      <button type="button" data-i="12"><b>13</b>Serve</button>
     </nav>
   </div>
 </header>
@@ -187,7 +189,7 @@ button{font:inherit;cursor:pointer}
       <p class="mut">Tick things off as you prep.</p>
       <ul class="ing" id="ing">
         <li class="grp">Soffritto</li>
-        <li><label><input type="checkbox" id="i0"><span><b>¼ cup (60 ml)</b>butter</span></label></li>
+        <li><label><input type="checkbox" id="i0"><span><b>2 tbsp</b>butter</span></label></li>
         <li><label><input type="checkbox" id="i1"><span><b>1 large</b>onion, diced</span></label></li>
         <li><label><input type="checkbox" id="i2"><span><b>2 large</b>carrots, diced</span></label></li>
         <li><label><input type="checkbox" id="i3"><span><b>3</b>celery stalks, diced</span></label></li>
@@ -214,6 +216,7 @@ button{font:inherit;cursor:pointer}
     </div>
     <div class="notes">
       <h2>Notes</h2>
+      <div class="note"><h3>Miv's addition: less fat</h3><p>The meat is browned and drained first, and the butter is cut to 2 tbsp, so the sauce isn't greasy. The original uses ¼ cup of butter and browns the meat on top of the vegetables without draining it. Leave a spoonful or two of fat for flavour.</p></div>
       <div class="note"><h3>Time the pasta</h3><p>Boil the pasta near the end of the simmer, so it goes into the sauce freshly drained. Stop while it is still quite firm, because it finishes cooking in the sauce.</p></div>
       <div class="note"><h3>If the sauce gets too thick</h3><p>Our tip, not in the original recipe: save a mugful of the pasta water before you drain, and stir in a splash to loosen the sauce.</p></div>
       <div class="note"><h3>The pot</h3><p>Le Creuset makes this in a 5.3 L round Dutch oven. Any heavy pot with a lid that is about that size will do. You also need a second big pot for the pasta.</p></div>
@@ -226,11 +229,12 @@ button{font:inherit;cursor:pointer}
 {
 const S=[
 {t:"Prep everything",d:"Dice the onion, carrots and celery. Finely chop the garlic and chop the basil. Crush the tomatoes and keep all their juice.",c:"everything cut and ready next to the stove",n:["1 large onion","2 large carrots","3 celery stalks","3 cloves garlic","¼ cup (60 ml) chopped basil","786 ml (28 oz) can tomatoes","Cutting board"]},
-{t:"Melt the butter",d:"Melt ¼ cup (60 ml) butter in a Dutch oven over medium heat until it foams.",c:"butter fully melted and foaming, not browned",n:["¼ cup (60 ml) butter","Dutch oven","Medium heat"]},
+{t:"Brown the meat",d:"Heat a Dutch oven over medium-high heat. Add 1½ lb (675 g) ground beef, veal and pork, season with salt and pepper, and break it up as it cooks, about 8 minutes.",c:"no pink left in the meat",n:["1½ lb (675 g) ground beef, veal and pork","Salt and pepper","Dutch oven","Medium-high heat"],tm:{l:"Meat",m:8,note:"About 8 min."}},
+{t:"Drain the fat",d:"Scoop the meat into a strainer set over a bowl and let the fat drip off. Pour off the fat left in the pot, but keep the browned bits on the bottom. Don't drain it bone dry, because a spoonful or two of fat adds flavour.",c:"meat that looks moist, not swimming in fat",n:["Strainer","Heatproof bowl","Slotted spoon"]},
+{t:"Melt the butter",d:"Turn the heat down to medium. Melt 2 tbsp butter in the same pot until it foams.",c:"butter fully melted and foaming, not browned",n:["2 tbsp butter","Medium heat"]},
 {t:"Cook the soffritto",d:"Add the onion, carrots and celery. Cover and cook until tender, about 15 minutes, lifting the lid to stir often.",c:"soft vegetables, with no hard bite left in the carrots",n:["Diced onion","Diced carrots","Diced celery","Lid"],tm:{l:"Soffritto",m:15,note:"About 15 min. Stir often."}},
 {t:"Garlic and spices",d:"Stir in the garlic, 1 tsp fennel seeds and ½ tsp red pepper flakes. Cook for about 2 minutes.",c:"the garlic and fennel smelling fragrant",n:["Chopped garlic","1 tsp fennel seeds","½ tsp red pepper flakes"],tm:{l:"Garlic and spices",m:2,note:"About 2 min."}},
-{t:"Brown the meat",d:"Turn the heat up to medium-high. Add 1½ lb (675 g) ground beef, veal and pork, break it up and stir to coat it in the vegetables. Season with salt and pepper and cook for about 8 minutes.",c:"no pink left in the meat",n:["1½ lb (675 g) ground beef, veal and pork","Salt and pepper","Medium-high heat"],tm:{l:"Meat",m:8,note:"About 8 min."}},
-{t:"Stir in the tomato paste",d:"Stir in ¼ cup (60 ml) tomato paste and cook for about 2 minutes.",c:"the meat evenly coated in brick red",n:["¼ cup (60 ml) tomato paste","Wooden spoon"],tm:{l:"Tomato paste",m:2,note:"About 2 min."}},
+{t:"Meat back in, then tomato paste",d:"Return the drained meat to the pot and stir to coat it in the vegetables. Stir in ¼ cup (60 ml) tomato paste and cook for about 2 minutes.",c:"the meat evenly coated in brick red",n:["Drained meat","¼ cup (60 ml) tomato paste","Wooden spoon"],tm:{l:"Tomato paste",m:2,note:"About 2 min."}},
 {t:"Add the wine",d:"Pour in 1 cup (250 ml) white wine and simmer for about 2 minutes. Scrape up anything stuck to the bottom of the pot.",c:"the wine bubbling and the pot bottom clean",n:["1 cup (250 ml) white wine","Wooden spoon"],tm:{l:"Wine",m:2,note:"About 2 min."}},
 {t:"Tomatoes, stock and milk",d:"Add the crushed tomatoes with their juice, 1 cup (250 ml) chicken stock, 1 cup (250 ml) milk, the bay leaves, chopped basil and 1 tbsp dried oregano. Season generously with salt and pepper.",c:"everything stirred into one loose, orange-red sauce",n:["786 ml (28 oz) can tomatoes","1 cup (250 ml) chicken stock","1 cup (250 ml) milk","3 bay leaves","¼ cup (60 ml) chopped basil","1 tbsp dried oregano","Salt and pepper"]},
 {t:"Simmer low and slow",d:"Simmer over medium-low heat for about 2 hours, stirring now and then, until the sauce thickens.",c:"a thick, glossy sauce with small, lazy bubbles",n:["Medium-low heat","Wooden spoon"],tm:{l:"Simmer",m:120,k:"2 hour",note:"About 2 hours. Stir now and then."}},
@@ -238,7 +242,7 @@ const S=[
 {t:"Toss with the sauce",d:"Take the bay leaves out of the sauce. Add the pasta and toss well so it finishes cooking in the sauce. Taste, and add more salt and pepper if it needs it.",c:"every ribbon coated, and tender with a little bite",n:["Drained pappardelle","Salt and pepper to taste","Tongs"]},
 {t:"Serve",d:"Pile the pasta into bowls and top with freshly grated Parmesan and more basil.",c:"glossy ribbons under a snowfall of Parmesan",n:["Grated Parmesan","Basil leaves","Pasta bowls"]}
 ];
-const V={board:[1],pot:[2,3,4,5,6,7,8,9,11],butter:[2],soff:[3,4,5,6,7],spice:[4,5,6,7],meat:[5,6,7],paste:[6],wine:[7],liq:[8,9,11],float:[8,9,11],herb:[8,9,11],bay:[8,9],toss:[11],bub:[7,8,9],pour:[8],spoon:[6,9],lid:[3],water:[10],steam:[4,5,9,10,11,12],bowl:[12]};
+const V={board:[1],pot:[2,3,4,5,6,7,8,9,10,12],fat:[2,3],bits:[3,4],butter:[4],soff:[5,6,7,8],spice:[6,7,8],meat:[2,7,8],paste:[7],wine:[8],liq:[9,10,12],float:[9,10,12],herb:[9,10,12],bay:[9,10],toss:[12],bub:[8,9,10],pour:[9],spoon:[2,7,10],side:[3,4,5,6],lid:[5],water:[11],steam:[2,6,10,11,12,13],bowl:[13]};
 const $=id=>document.getElementById(id);
 const sv=$("scene");
 let seed=61;
@@ -280,6 +284,8 @@ h+=`<g id="g-pot" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="18
  +`<path d="M${CX+176} ${CY-34}C${CX+236} ${CY-38} ${CX+236} ${CY+38} ${CX+176} ${CY+34}" stroke="#86140e" stroke-width="16" fill="none" stroke-linecap="round"/>`
  +`<circle cx="${CX}" cy="${CY}" r="180" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="166" fill="#2a2321"/><circle cx="${CX}" cy="${CY}" r="161" fill="url(#cream)"/>`
  +`<path d="M${CX-150} ${CY-80}A172 172 0 0 1 ${CX+20} ${CY-172}" stroke="#ffc9bf" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+h+=`<g id="g-fat" class="L"><circle cx="${CX}" cy="${CY}" r="146" fill="#d99a4a" opacity=".32"/>${[[-50,-60,46],[40,30,64],[-20,80,32]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
+h+=`<g id="g-bits" class="L">${disc(60,138,CX,CY,8).map(p=>`<g ${at(p[0],p[1],p[2],f(.18+rnd()*.22))}>${crumb("#6b3a20")}</g>`).join("")}</g>`;
 h+=`<g id="g-butter" class="L"><circle cx="${CX+6}" cy="${CY+6}" r="128" fill="#efc95e" opacity=".5"/><rect class="pat" x="${CX-34}" y="${CY-24}" width="68" height="48" rx="8" fill="#f9e08a" stroke="#e3bf57" stroke-width="2"/>${disc(46,120,CX,CY,11).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(3+rnd()*4)}" fill="#fff8dc" stroke="#ecd27c" ${dl(1,1.6)}/>`).join("")}${[[-50,-60,46],[40,30,64]].map(([x,y,r],i)=>`<ellipse class="glint" style="animation-delay:${i*.5}s" cx="${CX+x}" cy="${CY+y}" rx="${r}" ry="${f(r*.5)}" fill="#fff3d6"/>`).join("")}</g>`;
 h+=`<g id="g-soff" class="L">${disc(84,140,CX,CY,14).map((p,i)=>fall(p,[onion,carrot(),celery][i%3],.1,1.3)).join("")}</g>`;
 h+=`<g id="g-spice" class="L">${disc(80,134,CX,CY,9).map((p,i)=>fall(p,[garlic,fennel,flake,fennel][i%4],.1,1.4)).join("")}</g>`;
@@ -297,6 +303,9 @@ h+=`<g id="g-toss" class="L">${ts}</g>`;
 h+=`<g id="g-bub" class="L">${disc(26,140,CX,CY,16).map(p=>`<circle class="bub" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2+rnd()*3)}" fill="none" stroke="#f3b08a" stroke-width="1.5" ${dl(0,1.3)}/>`).join("")}</g>`;
 h+=`<g id="g-pour" class="L"><path class="pour" d="M${CX+40} -10C${CX+40} 60 ${CX+46} 130 ${CX+40} 200" stroke="#c63f22" stroke-width="15" fill="none" stroke-linecap="round"/><path class="pour" style="animation-delay:.7s" d="M${CX-50} -10C${CX-50} 60 ${CX-44} 130 ${CX-50} 190" stroke="#e3b45e" stroke-width="9" fill="none" stroke-linecap="round"/><path class="pour" style="animation-delay:1.4s" d="M${CX-5} -10C${CX-5} 60 ${CX+1} 130 ${CX-5} 220" stroke="#fffdf6" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
 h+=`<g id="g-spoon" class="L"><g class="spoon"><path d="M${CX+30} ${CY-40}L${CX+150} ${CY-215}" stroke="#b07c45" stroke-width="13" stroke-linecap="round"/><ellipse cx="${CX+14}" cy="${CY-16}" rx="21" ry="34" fill="#c08a50" transform="rotate(34 ${CX+14} ${CY-16})"/><ellipse cx="${CX+14}" cy="${CY-16}" rx="13" ry="24" fill="#a87340" transform="rotate(34 ${CX+14} ${CY-16})"/></g></g>`;
+/* strainer over a bowl, holding the drained meat */
+const WX=524,WY=378;
+h+=`<g id="g-side" class="L"><circle cx="${WX+4}" cy="${WY+7}" r="72" fill="#000" opacity=".18"/><circle cx="${WX}" cy="${WY}" r="72" fill="url(#dish)"/><path d="M${WX} ${WY-60}V${WY-128}" stroke="#8e959a" stroke-width="9" stroke-linecap="round"/><circle cx="${WX}" cy="${WY}" r="60" fill="url(#metal)"/><circle cx="${WX}" cy="${WY}" r="53" fill="#c4c9cc"/>${disc(60,50,WX,WY,9).map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="1.6" fill="#7f878c"/>`).join("")}${disc(24,42,WX,WY,13).map(p=>fall(p,crumb("#80492f",.95),.2,1.2)).join("")}</g>`;
 h+=`<g id="g-lid" class="L"><g class="lidin"><circle cx="${CX+6}" cy="${CY+8}" r="178" fill="#000" opacity=".2"/><circle cx="${CX}" cy="${CY}" r="176" fill="url(#enamel)"/><circle cx="${CX}" cy="${CY}" r="150" fill="none" stroke="#5e0c08" stroke-width="3" opacity=".6"/><circle cx="${CX}" cy="${CY}" r="120" fill="none" stroke="#5e0c08" stroke-width="2" opacity=".4"/><path d="M${CX-140} ${CY-78}A164 164 0 0 1 ${CX-10} ${CY-160}" stroke="#ffc9bf" stroke-width="6" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="${CX+5}" cy="${CY+7}" r="30" fill="#000" opacity=".25"/><circle cx="${CX}" cy="${CY}" r="30" fill="#c79a4a"/><circle cx="${CX}" cy="${CY}" r="22" fill="#e6c277"/><circle cx="${CX-8}" cy="${CY-9}" r="7" fill="#fff" opacity=".6"/></g></g>`;
 /* steel pot of boiling water with the pasta */
 let wt=`<g id="g-water" class="L"><ellipse cx="${CX+10}" cy="${CY+14}" rx="186" ry="184" fill="#000" opacity=".18"/><path d="M${CX-176} ${CY-30}C${CX-232} ${CY-34} ${CX-232} ${CY+34} ${CX-176} ${CY+30}M${CX+176} ${CY-30}C${CX+232} ${CY-34} ${CX+232} ${CY+34} ${CX+176} ${CY+30}" stroke="#7f878c" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="${CX}" cy="${CY}" r="180" fill="url(#metal)"/><circle cx="${CX}" cy="${CY}" r="167" fill="#79848a"/><circle cx="${CX}" cy="${CY}" r="160" fill="#b9d5d9"/><g class="sway">`;
